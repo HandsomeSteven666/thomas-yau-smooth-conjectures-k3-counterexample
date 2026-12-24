@@ -1,0 +1,10 @@
+/build/
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.zip
+*.bundle
+.DS_Store
+__pycache__/
+.venv/

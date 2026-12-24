@@ -1,0 +1,7 @@
+Symbolic tests passed: weighted Jacobian, cusp, K3 periods, integral variant.
+Symbolic tests passed: type of Omega, tameness, and vanishing on complex lines.
+B(0) = -0.3388852339175916346426  B(1) = 0.5757826231072679942695
+c = 0.4620527968540813310854653748500561263871179
+Double integral along chord to 1i: (-7.20143857838423137008370694e-62 + 1.17233773217932648415338993j)
+Double integral along chord to -1i: (-7.20143857838423137008370694e-62 - 1.17233773217932648415338993j)
+Real periods below 1e-46 at 55 decimal digits. Numerical diagnostic only.

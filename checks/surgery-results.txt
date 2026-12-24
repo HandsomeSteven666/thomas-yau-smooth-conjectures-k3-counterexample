@@ -1,0 +1,12 @@
+points circles partitions connected_outputs minimal_disconnecting_sets
+0 1 4 3 3
+0 2 225 119 163
+0 3 41209 19905 32285
+1 0 1 1 1
+1 1 25 15 23
+1 2 2704 1343 2541
+2 0 4 3 5
+2 1 225 119 259
+3 0 25 15 37
+Totals: 44422 21523 35317
+Every minimal disconnection had two components and no internal crossing.

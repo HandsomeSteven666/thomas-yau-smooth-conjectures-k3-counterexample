@@ -1,0 +1,417 @@
+% !TeX program = xelatex
+\documentclass[11pt,UTF8,fontset=none,scheme=plain]{ctexart}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\newcommand{\hdr}{尖点纤维与特殊拉格朗日代表}
+\newcommand{\ftr}{复核修订稿\quad 2026 年 12 月 24 日\quad ·\quad 未经同行评审}
+\input{common}
+\hypersetup{pdftitle={Thomas–Yau 原始光滑猜想的一个 K3 反例}}
+\ctexset{section={format=\large\sffamily\bfseries\color{deepblue},beforeskip=13pt,afterskip=6pt},
+subsection={format=\normalsize\sffamily\bfseries\color{accent},beforeskip=9pt,afterskip=4pt}}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proof}[1][\proofname]{\par\noindent{\bfseries #1}\quad\pushQED{\qed}\ignorespaces}
+\renewcommand{\endproof}{\popQED\par}
+\linespread{1.12}
+\begin{document}
+\noindent{\color{accent}\sffamily\small 辛几何与几何分析\enspace / \enspace 研究手稿}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\LARGE Thomas--Yau 原始光滑猜想的一个 K3 反例}\par
+\vspace{6pt}
+\noindent{\large 尖点三次曲线的精确拉格朗日平滑与哈密顿同位类}\par
+\vspace{7pt}\hrule\vspace{8pt}
+
+\noindent\textbf{摘要}\quad
+在一个射影 K3 曲面上，我们构造一个哈密顿同位类。它含有相位振幅任意小的光滑嵌入拉格朗日环面，不能分解为任何非平凡的分次拉格朗日连通和，却不含光滑特殊拉格朗日代表。构造先将一条仿射椭圆曲线的两个实辛作用量同时调为零，再在尖点附近缩放并截断。不可移位性排除了所有光滑候选。所得反例针对 Thomas 猜想 5.2 和 Thomas--Yau 猜想 7.3 的光滑表述。若平均曲率流全时保持光滑嵌入，则必趋于这条尖点曲线且第二基本形式的最大范数趋于无穷。正文还给出整辛类例子、复维数 $n\ge3$ 的乘积例子，以及对只允许光滑浸入代表的范畴表述的障碍。
+
+\section{原命题与结论}
+设 $(X,J,\omega,\Omega)$ 为紧 Calabi--Yau 流形，度量 Ricci 平坦，平行全纯体积形式已归一化。对闭、有向的拉格朗日子流形 $L$，写
+\[
+ \Omega|_L=e^{\ii\theta_L}\,\dd V_L,\qquad Z(L)=\int_L\Omega .
+\]
+分次是相位的实值提升。相位振幅小于 $\pi$ 时称为几乎校准，此时 $Z(L)\ne0$，其辐角 $\phi(L)$ 可在相位值域的闭凸包内唯一选取。特殊拉格朗日指相位恒定。$L\simeq_H L'$ 表示环境哈密顿同位，下文所有连通和均按原文在光滑嵌入子流形上进行。
+
+Thomas \cite[定义 5.1、猜想 5.2]{Th} 称 $L$ 稳定，若不存在
+$L\simeq_H L_1\# L_2$ 使 $\phi(L_1)\ge\phi(L_2)$。检验包括点手术及沿干净相交子流形的相对手术。他猜想稳定等价于该同位类含特殊拉格朗日代表，并另断言代表唯一。
+
+Thomas--Yau \cite[第 7 节、猜想 7.3]{TY} 在 $\phi(L)=0$ 下给出两个充分条件，任一条件均要求对所有这类分解成立。沿用原文编号，
+\begin{align}
+ [\phi(L_1),\phi(L_2)]&\not\subseteq (\inf_L\theta_L,\sup_L\theta_L),\tag{7.1}\\
+ \vol(L)&\le |Z(L_1)|+|Z(L_2)|.\tag{7.2}
+\end{align}
+其预言为平均曲率流全时存在，并收敛到该哈密顿同位类中的特殊拉格朗日。这里采用 \cite[期刊版第 1076、1101 页，预印本第 2、25--26 页]{TY} 明说的光滑范围。Thomas 在猜想前后讨论了奇异对象的等价关系、Floer 上同调、相位界及大复结构极限附近的适用性。我们只检验猜想正文的光滑解释，不为这些可能的修正作结论。Thomas 的编号据 \cite[第 25--26 页]{Th} 预印本。
+
+\paragraph{检验的量词}
+设 $\mathcal S(L)$ 为所有有序分次手术数据，其结果与 $L$ 哈密顿同位。定义 5.1 的稳定性要求其中不存在违反严格相位次序的分解。猜想 7.3 的前件是
+\[
+ \bigl(\forall D\in\mathcal S(L),\ (7.1)_D\bigr)
+ \quad\text{或}\quad
+ \bigl(\forall D\in\mathcal S(L),\ (7.2)_D\bigr).
+\]
+在 $Z_i=Z(L_i)\ne0$ 时，原式中的 $e^{-\ii\phi(L_i)}Z_i$ 等于 $|Z_i|$。本文不把因子预先限制为几乎校准。主例有 $\mathcal S(L_s)=\varnothing$，因此不涉及逆序区间、振幅较大时的辐角提升或零荷的相位。对 $L_s$ 自身，$\int_{L_s}\Omega=1$ 且相位靠近零，确有 $\phi(L_s)=0$。
+\newpage
+
+\begin{thm}\label{main}
+存在一射影 K3 曲面 $X$、其上的 Ricci 平坦 Kähler 形式 $\omega$ 和归一化全纯二形式 $\Omega$，以及一族闭连通光滑嵌入的分次拉格朗日环面 $L_s$，$0<s<s_0$，满足以下各条。
+\begin{enumerate}
+\item 全部 $L_s$ 属于同一个哈密顿同位类，$Z(L_s)=1$，$\|\theta_{L_s}\|_\infty\to0$，$\area(L_s)\to1$。
+\item 该类没有非平凡分次连通和分解，允许干净相交、多个相交分支及不连通的因子。
+\item 该类没有光滑特殊拉格朗日代表。该类面积下确界为 $1$，未由光滑成员达到。$L_s$ 在 Hausdorff 意义和积分流意义下趋于同一条带尖点的校准曲线。
+\end{enumerate}
+\end{thm}
+
+因此 Thomas 猜想中从稳定到存在的方向为假。猜想 7.3 两个充分条件的结论也都为假，因为其要求的光滑极限不存在。这一逻辑不需要断言流一定在有限时间爆破。下文各节依次证明环境的周期性质、局部精确平滑、分解障碍和代表不存在。
+
+\section{有尖点纤维且周期受控的 K3 曲面}\label{ambient}
+\subsection{从一条椭圆纤维化出发}
+先用复结构 $I_0$。取 $b\in H^0(\PP^1,\mathcal O(12))$ 有十二个互异单零点，在
+$\PP(\mathcal O(4)\oplus\mathcal O(6)\oplus\mathcal O)$ 中取 Weierstrass 曲面
+\[
+                 Y^2W=X_1^3+b(t)W^3,\qquad p:X\longrightarrow\PP^1 .
+\]
+这里射影化取直线约定。无穷远截面为 $[0:1:0]$。仿射图的奇纤维方程是 $y^2=x^3$，由于 $b$ 的零点单，总空间在尖点也光滑。无穷远处由对 $W$ 求导可见光滑。每条纤维既约且约化。此为标准 K3 模型，见 \cite[引理 7 及其后的表]{Saw}。具体地，环境的典范丛为 $\mathcal O_{\PP}(-3)\otimes p^*\mathcal O(-12)$，方程为反典范截面，故伴随公式给出 $K_X$ 平凡。由反典范除子的正合列及环境的 Serre 对偶得 $H^1(X,\mathcal O_X)=0$，故为 K3。
+
+用 Poincaré 对偶将整二同调与整二上同调等同，点号表示交叉配对。记纤维类 $F$、截面类 $S$，置 $G=S+F$。有
+\[
+ F^2=G^2=0,\qquad F\cdot G=1.
+\]
+确实，不同纤维不交，截面与一般纤维横交一次，伴随公式给出 $S^2=-2$。特别地 $F$ 本原，底上归一化面积类的拉回为 $F$，可在正则值附近取支集验证。即使之后更改复结构，仍以这些字母记固定的拓扑类。
+
+\subsection{改变周期而保持尖点的复解析模型}
+取全纯辛形式 $\sigma_0$，调整模长使 $u_0=[\re\sigma_0],\ v_0=[\im\sigma_0]$ 正交且平方均为 $1$。令 $\rho$ 是 $\PP^1$ 上积分为 $1$ 的光滑实二形式，其支集避开全部临界值的小邻域。允许在选定相位前将 $\sigma_0$ 乘以一个单位复数。设
+\begin{equation}\label{period}
+ \sigma=\sigma_0+\sqrt3\,p^*\rho,\qquad
+ u=[\re\sigma]=u_0+\sqrt3 F,\quad v=[\im\sigma]=v_0 .
+\end{equation}
+可以同时保证对每个 $A\in H_2(X;\Z)$ 都有
+\begin{equation}\label{kernel}
+ u\cdot A=0 \quad\Longrightarrow\quad
+ F\cdot A=v\cdot A=u_0\cdot A=0 .
+\end{equation}
+事实上，旋转前若 $\int_A\sigma_0\ne0$，则
+$\re(e^{\ii\alpha}\int_A\sigma_0)+\sqrt3 F\cdot A=0$
+在一周内至多有两个解。避开可数个角度即可。若原复周期为零，结论直接成立。
+
+形式 $\sigma$ 在同一光滑流形上定义新复结构 $I$。这是退化扭量变形的曲面情形，参见 \cite{Ver}。以下直接验证所用性质。$\sigma$ 闭，$\sigma^2=0$，$\sigma\wedge\bar\sigma=\sigma_0\wedge\bar\sigma_0>0$，因为混合项按 $I_0$ 的型别消失且 $(p^*\rho)^2=0$。故 $\sigma$ 的复核是复秩二的子丛，与其共轭互补。由 Cartan 公式，核中两向量场的括号仍在核中，因而它是可积复结构的 $T^{0,1}$，$\sigma$ 是处处非零的全纯二形式。底空间的局部全纯坐标 $t$ 满足 $p^*\dd t\wedge\sigma=0$，所以 $p$ 仍全纯。临界纤维附近 $I=I_0$。其余各处 $p$ 仍是光滑浸没，故不会新出现多重、可约或其他奇异纤维。新的紧复曲面仍单连通且典范丛平凡，故为 K3，特别是 Kähler 的。
+
+\begin{lem}\label{lattice}
+若 $A$ 为整类，$u\cdot A=0$ 且 $A^2\ge-2$，则 $A=mF$，$m\in\Z$。此外 $(X,I)$ 没有平方为 $-2$ 的整 $(1,1)$ 类。
+\end{lem}
+\begin{proof}
+由 \eqref{kernel}，$A$ 对 $I$ 是 $(1,1)$ 类且垂直于 $F$。Hodge 指标定理说明 $\smash{F^\perp}$ 在实 $(1,1)$ 空间内负半定，零方向恰为 $\R F$。K3 的交叉格为偶格，故只要排除 $A^2=-2$ 即可。若有这样的整 $(1,1)$ 类，它也满足 \eqref{kernel}，由 Lefschetz $(1,1)$ 定理取线丛 $\mathcal L$ 使 $c_1(\mathcal L)=A$。Riemann--Roch 及 Serre 对偶给出
+$h^0(\mathcal L)+h^0(\mathcal L^{-1})\ge\chi(\mathcal L)=2+A^2/2=1$，
+故 $A$ 或 $-A$ 是有效除子类。它与纤维交数为零，故每个不可约分支都包含在一条纤维中。所有纤维均既约且约化，故该类为 $F$ 的倍数，与平方 $-2$ 矛盾。最后 $A\in\R F$ 时其系数为整数 $A\cdot G$。
+\end{proof}
+
+\subsection{超凯勒旋转}
+令
+\[
+ a=G+2F-\sqrt3\,u,\qquad h=G+F.
+\]
+由 $u^2=v^2=1$、$G\cdot u=\sqrt3$ 和 $G\cdot v=0$ 得
+\[
+ a\cdot u=a\cdot v=0,\quad a^2=1,\quad a\cdot F=1,\quad
+ h^2=2,\quad h\cdot a=h\cdot v=0 .
+\]
+$a$ 为 $I$ 的实 $(1,1)$ 类，与有效纤维 $F$ 配对为正，故在包含 Kähler 类的正锥分支内。由引理 \ref{lattice} 和 K3 的 Kähler 锥定理 \cite[第 8 章定理 5.2]{Huy}，$a$ 是 Kähler 类。用 Yau 定理 \cite{Yau} 取此类中的 Ricci 平坦 Kähler 形式 $\omega_I$。全纯二形式 $\sigma$ 平行，三个实形式的平方积分相同，因此在标准超凯勒约定下
+\[
+ \omega_J=\re\sigma,\qquad\omega_K=\im\sigma,\qquad IJ=K .
+\]
+这里使用的线性代数是，自对偶的三个正交平行二形式 $\omega_I,\re\sigma,\im\sigma$ 的逐点范数均为 $\sqrt2$，从而对应一组四元数复结构。最终取
+\begin{equation}\label{CY}
+       (X,J),\qquad \omega=\omega_J,\qquad
+       \Omega=\omega_I-\ii\omega_K .
+\end{equation}
+按 $\omega_A(\xi,\eta)=g(A\xi,\eta)$，由 $IJ=K$、$KJ=-I$ 得 $\Omega(J\xi,\eta)=\ii\Omega(\xi,\eta)$，故平行的 $\Omega$ 是 $J$ 的全纯体积形式。又 $\Omega\wedge\bar\Omega=2\omega_J^2$，故已按校准归一化。$h$ 是 $J$ 的整 $(1,1)$ 类且 $h^2=2>0$，故由射影性判据 \cite[第 8 章注 1.3]{Huy}，$(X,J)$ 是射影的。$G\cdot u=\sqrt3$ 表明 $[\omega]$ 无理。下文在结构 $I$ 下用纤维化，在结构 $J$ 下讨论猜想。
+
+任何闭有向拉格朗日浸入的类 $A$ 都满足 $u\cdot A=0$，故
+\begin{equation}\label{charge}
+ Z(A)=(a-\ii v)\cdot A=(G+2F)\cdot A\in\Z,\qquad F\cdot A=0 .
+\end{equation}
+特别地 $Z(F)=1$。每条 $I$-全纯曲线的光滑部分都是相位零的特殊拉格朗日，因为 $\sigma$ 在曲线上消失，而 $\omega_I$ 给出面积形式。
+
+
+\section{尖点的精确平滑}\label{local}
+固定一个尖点纤维 $C=p^{-1}(b_*)$，尖点为 $o$。我们将局部替换限制在一个坐标球内。关键是替换带来的两个独立一维周期均为零。
+
+\subsection{同时归一化曲线与辛形式}
+初始局部全纯坐标中 $C=\{y^2=x^3\}$，$\sigma=f(x,y)\,\dd x\wedge\dd y$，$f(0)\ne0$。令
+\[
+ E=2x\partial_x+3y\partial_y,\qquad
+ g(x,y)=5\int_0^1 t^4 f(t^2x,t^3y)\,\dd t .
+\]
+由微积分基本定理 $(1+E/5)g=f$。缩小坐标球，取 $q^5=g$ 的全纯分支。变换
+$(x,y)\mapsto(xq^2,yq^3)$ 保持尖点方程，其雅可比行列式为
+$q^5(1+E q/q)=(1+E/5)g=f$。故在新坐标中，可同时写成
+\begin{equation}\label{normal}
+ C=\{y^2=x^3\},\qquad \sigma=\dd x\wedge\dd y,\qquad
+ \lambda=\re(y\,\dd x),\qquad \dd\lambda=-\omega .
+\end{equation}
+
+\subsection{两条实周期同时消失}
+\begin{lem}\label{realperiod}
+存在 $0<c<1$ 使光滑仿射曲线
+\[
+ D=\{Y^2=(X+c)(X^2+1)\}\subset\C^2
+\]
+上 $\re(Y\,\dd X)$ 为恰当一形式。
+\end{lem}
+\begin{proof}
+考虑从 $-c$ 经 $0$ 到 $\ii$ 的折线，平方根在 $(-c,0]$ 上取正并连续延拓。单程积分的实部为
+\[
+ B(c)=\int_{-c}^{0}\sqrt{(x+c)(1+x^2)}\,\dd x
+       -\int_0^1\im\sqrt{c+\ii t}\,\sqrt{1-t^2}\,\dd t .
+\]
+第二项的负号来自 $\dd X=\ii\,\dd t$。$B$ 连续延拓至 $[0,1]$，且
+$B(0)=-\int_0^1\sqrt{t/2}\sqrt{1-t^2}\,\dd t<0$。在 $c=1$ 时第一项至少为 $2/3$，又
+$\im\sqrt{1+\ii t}=t/(2\re\sqrt{1+\ii t})\le t/2$，
+故第二个积分至多为 $1/6$。故存在 $B(c)=0$ 的根。事实上根唯一，第一项可写成
+$c^{3/2}\int_0^1\sqrt{(1-t)(1+c^2t^2)}\,\dd t$，随 $c$ 严格递增，而对 $t>0$，
+$\im\sqrt{c+\ii t}=\sqrt{(\sqrt{c^2+t^2}-c)/2}$ 严格递减。
+
+沿上述折线在覆盖的一张上去，在另一张上返回，所得闭路实周期为 $2B(c)=0$。共轭折线从 $-c$ 至 $-\ii$，周期实部也为零。为核对它们生成一维同调，把折线分别变形为 $[-c,\ii]$ 与 $[-c,-\ii]$ 的直线段，端点固定。各自扫过的闭三角形除端点外不含分支值。沿弧的内部提升同伦，到端点因平方根趋于零可连续延拓，故所取双程环的同调类不变（换起始片至多改变符号）。两线段仅在 $-c$ 相遇且出射方向不同。二重分支覆盖在此处局部形如 $w\mapsto w^2$，故两闭路横交一次。三次曲线的光滑紧化是亏格一曲线，仿射部分只删去一个无穷远点，因而这两个交数为 $\pm1$ 的环给出 $H_1(D;\Z)$ 的一组基。形式在曲线上闭，所以结论成立。
+\end{proof}
+
+对 $s>0$ 作加权缩放 $(x,y)=(s^2 X,s^3Y)$，得到
+\begin{equation}\label{scaled}
+ D_s=\{y^2=(x+cs^2)(x^2+s^4)\}.
+\end{equation}
+$\lambda$ 拉回为 $s^5\re(Y\,\dd X)$。所以不论 $s$ 多小，局部模型的两实周期都精确等于零。
+
+\subsection{固定环带中的截断与嵌入}
+取小 $r>0$，使尖点在 $|x|\le 2r$ 的局部片及其一个邻域在 \eqref{normal} 的坐标图中。这里和下文的 $|x|$ 限制只作用在这一个局部分支邻域内。以 $D_s$ 的 $|x|\le r$ 部分替换原片的中心，外部 $|x|\ge2r$ 保持 $C$ 不动。中间环带使用参数 $w$，$x=w^2$，$r\le|w|^2\le2r$。两端的多值图在此二重覆盖上写成
+\[
+ y_0(w)=w^3,\qquad
+ y_s(w)=w^3\sqrt{(1+cs^2/w^2)(1+s^4/w^4)}
+\]
+且根取靠近 $1$ 的分支。对每个固定 $k$，有 $y_s-y_0=O_{C^k}(s^2)$。全纯形式
+$(y_s-y_0)\,2w\,\dd w$ 有单值原函数，因为其 Laurent 展开只含 $w$ 的偶次幂乘 $\dd w$，没有留数。记其原函数的实部为 $f_s$，在固定基点归零，则对每个 $k$ 也有 $f_s=O_{C^k}(s^2)$。
+
+取光滑截断 $\chi(|w|^2)$ 在内缘附近为 $1$、外缘附近为 $0$。定义唯一的复值函数 $\widehat y_s$ 满足
+\begin{equation}\label{cutoff}
+       \re\big((\widehat y_s-y_0)\,\dd x\big)=\dd(\chi f_s).
+\end{equation}
+确实，在 $x=x_1+\ii x_2$ 坐标中，$\re((A+\ii B)\dd x)=A\dd x_1-B\dd x_2$，而 $w\mapsto x$ 在环带上局部可逆。这样截断的是实原函数，故 $\lambda$ 在新环带上仍闭，所得图为拉格朗日。内外两端分别与 $D_s,C$ 在开领圈上一致。又 $\widehat y_s-y_0=O_{C^k}(s^2)$，两张的距离在 $s=0$ 时为 $2|w|^3\ge 2r^{3/2}$，所以小 $s$ 时仍为嵌入。取足够小的坐标邻域和 $s$ 可保证替换片不碰到曲线其余部分。
+
+记拼成的曲面为 $L_s$。内片是圆盘的二重覆盖，分支点 $-cs^2,\pm\ii s^2$ 均在内部。其 Euler 示性数为 $2-3=-1$。边界的单值化置换是三个对换之积，故边界连通，内片为去掉一圆盘的环面。尖点三次曲线的正规化是 $\PP^1$，原来删掉的是正规化中的一圆盘，剩余外片也是一圆盘。于是 $L_s$ 为闭连通环面，内片的一维同调映到 $H_1(L_s;\Z)$ 为同构。两曲面在坐标球外一致，差为球内的闭二链，所以
+\[
+                     [L_s]=[C]=F .
+\]
+
+内外片都是 $I$-全纯曲线，取复定向，环带定向与之相容。相位在内外片均为零，在固定环带上由 $C^1$ 估计有唯一靠近零的提升。故
+\begin{equation}\label{angle}
+ \|\theta_{L_s}\|_{\infty}=O(s^2),\qquad
+ 1=\int_{L_s}\cos\theta_{L_s}\,\dd V,\qquad
+ 1\le\area(L_s)\le\frac{1}{\cos\|\theta_{L_s}\|_\infty}=1+O(s^4).
+\end{equation}
+这里已缩小 $s_0$ 以使余弦为正。至此给出了一个全局分次，尤其 Maslov 类为零。
+
+
+\section{哈密顿同位与极限}\label{ham}
+\begin{prop}\label{same}
+全部 $L_s$，$0<s<s_0$，属于同一哈密顿同位类，且 $s\downarrow0$ 时它们以重数一趋于 $C$。
+\end{prop}
+\begin{proof}
+任取闭区间 $[s_1,s_2]\subset(0,s_0)$。局部模型及拼接光滑依赖于 $s$，在区间上给出一条光滑嵌入族 $i_s:T^2\to X$。具体地，分支点处 \eqref{scaled} 的空间微分非零，其余各处由局部图和拼接可见总族到区间的投影为浸没。由紧性及 Ehresmann 定理可作光滑平凡化。令 $V_s=\partial_s i_s$，其变形一形式是
+$\beta_s=i_s^*(\iota_{V_s}\omega)$。微分 $i_s^*\omega=0$ 得 $\dd\beta_s=0$。
+
+在内片取引理 \ref{realperiod} 两条闭路的缩放，记为 $\gamma_j(s)$，$j=1,2$。取上述直线段的双程提升，按分支坐标光滑参数化。其缩放像均满足 $|x|\le s^2<r$，且交数仍为 $\pm1$。填回外圆盘后两环仍横交一次，因此直接给出闭环面的整同调基。由于 $\dd\lambda=-\omega$，
+\[
+ 0=\frac{\dd}{\dd s}\int_{\gamma_j(s)}\lambda
+   =-\int_{i_s^{-1}\gamma_j(s)}\beta_s .
+\]
+右式允许闭路在参数环面中移动，因为额外速度切于 $L_s$，其与闭路切向量的辛配对为零。两环生成整个 $H_1$，故每一时刻 $\beta_s$ 都恰当。可在固定参数环面上指定基点，由该点作路径积分得到光滑依赖 $s$ 的原函数 $b_s$，令哈密顿量在 $L_s$ 上满足 $H_s\circ i_s=-b_s$，用随参管状邻域延拓。按 $\iota_{X_{H_s}}\omega=-\dd H_s$ 的约定，$X_{H_s}-V_s$ 沿 $L_s$ 切向，因为 $TL_s$ 等于自身的辛正交补。解参数域上由 $(\dd i_s)^{-1}(X_{H_s}-V_s)$ 确定的常微分方程作重参数化，得像恰为 $L_s$ 的哈密顿流。相位提升由连续性随同位输运。这里使用逐时恰当性，无须从总通量为零推断哈密顿同位。也无需把哈密顿流延拓到 $s=0$。
+
+由 \eqref{scaled} 和 \eqref{cutoff}，在 $o$ 之外局部光滑重数一收敛。若 $s\to0$ 同时内片上 $x\to0$，则 $y\to0$，且分支点趋于 $o$。这给出 Hausdorff 收敛。曲线 $C$ 的光滑部分受 $\omega_I$ 校准，故质量为 $a\cdot F=1$。由 \eqref{angle} 总面积也趋于 $1$，在 $o$ 外的光滑收敛已用尽全部极限质量。具体地，先在 $o$ 外取面积 $>1-\epsilon$ 的紧致光滑片，再令 $s\to0$，其余部分对任一有界二形式的积分绝对值至多为 $(\epsilon+o(1))$ 乘以该形式的余质量范数上界。令 $\epsilon\to0$ 即得积分流的弱收敛。
+\end{proof}
+
+\section{对所有分解的稳定性检验}\label{surgery}
+\subsection{检验集合的范围}
+Thomas \cite[第 2、3 节及预印本第 22--25 页]{Th} 采用光滑子流形、与两端分次相容的局部平滑以及环境哈密顿同位。他在定义 5.1 前把保留浸入交点和更广的等价关系列为后续推广。Thomas--Yau \cite[第 3 节、定义 5.3 及第 7 节]{TY} 沿用这一手术。我们允许先任意哈密顿移动两因子，允许任意合法次序、分次、颈尺度与局部模型。只需对真正施术时的两因子论证。
+
+若相交分支为 $N$，相对手术在法方向的秩为 $d=2-\dim N$，沿 $N$ 逐纤维用颈替换两张 $d$ 维圆盘。颈的截面是 $S^{d-1}$，故点手术 $d=2$ 和圆周手术 $d=1$ 穷尽曲面情形。$d=1$ 时局部有两条连接弧，不能假设颈连通。若 $\dim N=2$，该分支在两个闭嵌入因子中均为开闭的整分支，没有横向方向或待接合的边界。原文的颈模型在这里没有非平凡手术。任意删除重合的相反定向分支将是另一种操作。互不相交的两因子也不能经空手术产生连通结果。相交集紧且干净，各分支局部为子流形，故仅有有限多个。以下允许因子不连通，分次可作与接合领圈相容的任意平移。两个输入均非空。我们考察通常的闭子流形情形。在闭结果上撤销有限个有紧接合部位的局部手术也必恢复紧致无边界的参数域。
+
+\subsection{因子及局部手术}
+\begin{lem}\label{odd}
+$(X,\omega)$ 中每个闭连通光滑嵌入的分次拉格朗日曲面 $A$ 都是环面，且 $[A]=F$ 或 $-F$。
+\end{lem}
+\begin{proof}
+由拉格朗日条件，$J$ 将切丛送到法丛。在实四维中，复定向的基 $(e_1,Je_1,e_2,Je_2)$ 与 $(e_1,e_2,Je_1,Je_2)$ 相差一次对换，故诱导法丛定向给出
+\[
+                     [A]^2=-\chi(A)=2g(A)-2 .
+\]
+引理 \ref{lattice} 给出 $[A]=mF$，于是 $g(A)=1$。Entov--Verbitsky \cite[定理 1.1]{EV} 证明，在 Kähler 型辛 K3 中，每个嵌入的 Maslov 零拉格朗日环面都代表非零本原类。这里 $\omega$ 本身为 Kähler 形式，分次保证 Maslov 零，故 $m=\pm1$。若只要求下述奇偶矛盾，Smirnov \cite[定理 1(2)]{Sm} 的独立模二结论已足够，具体地，Smirnov 的 $\alpha$ 是用全局复行列式截面与有向切标架比较所得的绕数类，通常的 Maslov 类为 $2\alpha$。由 $\Omega$ 的对偶平凡化知 $\alpha$ 至多差一个符号等于相位绕数，分次使其为零。因 $X$ 单连通，平凡化的选取不影响此类。若 $m$ 为偶数，则 $[A]$ 模二为零，所引定理反而要求 $\alpha\bmod 2\ne0$。
+\end{proof}
+
+\begin{lem}\label{undo}
+设一个连通嵌入曲面 $T$ 是两闭嵌入分次拉格朗日曲面的非平凡分次连通和。允许因子不连通，也允许同时沿若干点及干净相交圆周实施相对手术。则有两个闭、连通、各自嵌入的分次拉格朗日曲面 $A,B$ 使得 $[T]=[A]+[B]$。
+\end{lem}
+\begin{proof}
+在手术模型中工作。每个因子本来就是嵌入。若保留两者之间的交点不作平滑，参数域上仍有两点映到同一点，环境微分同胚不可能使这个浸入成为嵌入。因此必须消解所有交叉。相交集的每个连通分支 $N$ 是一点或一个圆周，在两因子中各有一片连通的原始管状邻域。手术在互不相交的小邻域中把这些片换成相应的颈，分次在领圈上匹配。任意选一组分支，撤销相应手术，就是把这些颈换回两张原来的片。按参数曲面计连通分支，相互穿过的两张原片仍看成两张独立的片。所得参数曲面是闭的分次拉格朗日浸入，唯一可能的自交来自被撤销处的原片相交。总同调类不变，因为每次替换的差为支撑在收缩到 $N$ 的邻域中的闭二链，那里 $H_2=0$。
+
+全部撤销会还原不交并的参数域，故可取按包含关系极小的一组撤销操作使参数域不连通。对其中任何一个 $N$，重新装回这一处的颈将恢复连通。每一张原片连通，连同全部接合边界落在参数域的同一分支。不含这两张原片中任何一张的分支均原样保留，不能被此次操作接入。故断开后的参数域至多有两个分支，且两张原片不能同属一个分支。由于参数域已断开，恰有两个分支。这一推断允许删去原片本身使所在分支再断开。对每个已撤销的 $N$ 均如此，故没有任何一个分支与自身相交。两分支各为紧致单射浸入，即嵌入，分次由原片和保留的手术共同给出。取为 $A,B$ 即可。
+\end{proof}
+
+若 $L_s\simeq_H T=L_1\#L_2$，由引理 \ref{odd}、\ref{undo} 将有 $\pm F=(\pm1\pm1)F$（连结果的反定向也计入），与 $G\cdot F=1$ 矛盾。故不存在任何这样的分解。只用模二结论时，对等式两边与 $G$ 配对，左边奇而右边偶，结论不变。另可用 Euler 示性数核对点手术。两因子的所有分支均为环面，每个点手术使总 Euler 示性数减 $2$，圆周手术不改变它。因此要得到环面本就不能有点手术。仅凭这一步不能排除圆周手术。
+
+\subsection{独立的体积检验}
+即使只知道 $A+B=F$、$u\cdot A=u\cdot B=0$，其中 $A,B$ 为整二同调类，由 \eqref{charge} 也有 $Z(A),Z(B)\in\Z$ 且和为 $1$。两者若都非零，则一个至多 $-1$，另一个至少为 $2$。缩小 $s_0$ 后
+\[
+ \area(L_s)<2<3\le |Z(A)|+|Z(B)|.
+\]
+这给出不依赖手术分类的严格体积不等式，甚至适用于同调可加且两项荷均非零的浸入分解。若允许零荷，该数值论证即失效。原文手术范围内，引理 \ref{odd}、\ref{undo} 已排除全部分解，包括假设有一因子总荷为零的情形。
+
+
+\section{排除光滑代表}\label{obstruct}
+\subsection{列出全部可能的特殊拉格朗日}
+\begin{lem}\label{fibers}
+在 \eqref{CY} 的几何中，任何闭连通光滑浸入的特殊拉格朗日曲面，其像都是 $p$ 的一条光滑纤维。必要时反转定向后，该浸入是到这条纤维的有限无分支覆盖。
+\end{lem}
+\begin{proof}
+设浸入为 $j:\Sigma\to X$，同调类为 $A$。由 \eqref{charge} 和特殊性，$Z(A)=e^{\ii\theta}\area(\Sigma)$ 是非零实数。必要时反转定向，得 $\theta=0\bmod 2\pi$，于是 $j^*\omega_I=\dd V_\Sigma$。Wirtinger 不等式的等号条件说明切平面为 $I$-复直线。用诱导复结构后 $j$ 全纯。又 $F\cdot A=0$，故全纯映射 $p\circ j$ 的度为零，只能是常值。
+
+若像在尖点纤维中，则非常值全纯映射 $j$ 提升到该纤维的正规化。事实上，在经过尖点的源点附近可写 $x=x(z),y=y(z)$，$y^2=x^3$。$x$ 不恒为零，$y/x$ 在去心邻域全纯且其平方等于 $x$，所以可去奇并给出正规化坐标。紧连通曲面到正规化的非常值全纯映射满射，必经过尖点的原像。而正规化在此处形如 $w\mapsto(w^2,w^3)$，导数为零，与浸入矛盾。若纤维光滑，紧致浸入给出有限无分支覆盖。在类 $F$ 中，由 $F\cdot G=1$ 知覆盖度为一。
+\end{proof}
+
+对主定理还可直接从 $j_*[\Sigma]=F$ 得出相位零和投影度数为零，分别使用 $Z(F)=1$ 和 $F^2=0$ 即可。因此在类 $F$ 内排除光滑代表不需要先对所有拉格朗日类作分类。
+
+\subsection{不可移位性与证明的闭合}
+设 $P$ 是一条固定的光滑纤维。用 Chekanov 的位移能量下界 \cite{Che}，其准确形式见 \cite[定理 2.6，式 (28)]{Bre}。在闭辛流形 $(X,\omega)$ 中，对闭嵌入拉格朗日 $P$ 和 $\omega$ 驯服的几乎复结构 $J_*$，
+\[
+ e_\omega(P)\ \ge\ \min\{\lambda_D(X,P,J_*),\,\lambda_S(X,J_*)\}.
+\]
+右边分别取边界在 $P$ 上的非常值全纯盘、非常值全纯球的辛面积下确界，空集下确界为 $+\infty$。左边取所有满足 $\varphi_H^1(P)\cap P=\varnothing$ 的哈密顿量之 Hofer 长度下确界。闭环境满足几何有界性，且每个光滑哈密顿量在紧时间区间上长度有限。
+
+\paragraph{直接对候选纤维应用能量估计}
+取
+\[
+ J_\alpha=\cos\alpha\,J+\sin\alpha\,K,\quad
+ Q_\alpha=-\sin\alpha\,J+\cos\alpha\,K,\quad
+ \nu_\alpha=-\sin\alpha\,\omega_J+\cos\alpha\,\omega_K,
+ \qquad |\alpha|<\pi/2 .
+\]
+由四元数关系，对任意切向量 $\xi$，
+\[
+ \omega_J(\xi,J_\alpha\xi)=\cos\alpha\,|\xi|^2,\qquad
+ \nu_\alpha(\xi,J_\alpha\xi)=g(Q_\alpha\xi,J_\alpha\xi)=0 .
+\]
+因 $P$ 是 $I$-全纯曲线，闭形式 $\omega_J,\omega_K$ 在 $P$ 上都为零，故可配对相对类。记
+$A_\beta=\int_\beta\omega_J,\ B_\beta=\int_\beta\omega_K$，
+$\beta\in H_2(X,P;\Z)$。对任一非常值 $J_\alpha$-全纯盘，或取绝对类在相对群中的像的全纯球，必有
+\[
+ A_\beta>0,\qquad -A_\beta\sin\alpha+B_\beta\cos\alpha=0.
+\]
+第一式来自驯服性，第二式来自切平面恒等式。每个 $A_\beta>0$ 的类至多排除区间内一个角度。相对同调群可数，故可选一个角度同时排除全部非常值盘和球。能量下界给出 $e_{\omega_J}(P)=+\infty$。
+
+即使仅采用能量下界的相容版本也可推出相同结论。取趋于零的一列上述角度，令 $\omega_\alpha=\cos\alpha\,\omega_J+\sin\alpha\,\omega_K$。$P$ 对它仍为拉格朗日，$J_\alpha$ 与它相容，排除盘和球的论证仍成立。若某个固定 $H_t$ 对 $\omega_J$ 移开 $P$，则其哈密顿向量场对 $\omega_\alpha$ 光滑依赖于 $\alpha$，时间一映射一致趋于原映射。$P$ 与原来的移后像为不交紧集，距离正，故小角度时同一个 $H_t$ 对 $\omega_\alpha$ 也移开 $P$，矛盾。
+
+\paragraph{固定候选后再取极限}
+假设 $\varphi(L_{s_1})=P$ 为哈密顿微分同胚给出的光滑特殊代表。由引理 \ref{fibers}，$d=\operatorname{dist}(P,C)>0$。固定这条 $P$ 后，取 $s>0$ 使 $d_H(L_s,C)<d/2$。由命题 \ref{same} 有哈密顿微分同胚 $\psi$ 满足 $\psi(L_{s_1})=L_s$。于是
+\[
+ (\psi\circ\varphi^{-1})(P)=L_s,\qquad L_s\cap P=\varnothing ,
+\]
+这与 $P$ 的不可移位性矛盾。这里不需要对所有纤维统一的距离下界，也没有把尖点纤维当成光滑拉格朗日使用。
+
+校准不等式给出该类中面积至少为 $1$，且等号强制相位零。由 \eqref{angle} 下确界为 $1$，而上段已排除等号。定理 \ref{main} 证毕。\hfill$\square$
+
+\paragraph{对流的进一步限制}
+以下另需 $L_s$ 自身不可移位。由 Seidel \cite[引理 8.4]{Sei} 的正则性论证，亦见 Sheridan--Smith \cite[第 5 节及脚注 6]{SS}，对任意固定的分次嵌入拉格朗日曲面，可取相容几乎复结构使非常值全纯盘和球均不存在。具体地，$c_1(X)=0$ 和分次使单球面与单圆盘的非参数化期望维数分别为 $4-6=-2$ 与 $2-3=-1$。一般相容几乎复结构下，横截性排除单曲线。球面分解和 Kwon--Oh、Lazzarini 的圆盘分解排除其余非常值曲线。此论证与辛类的有理性无关。对每个固定 $L_s$ 应用能量下界即可，不必在整个族上选同一辅助结构。
+
+该同位类的每个成员都与 $C$ 相交。否则由命题 \ref{same} 它与同类中某个 $L_s$ 不交，违反不可移位性。只要分次拉格朗日平均曲率流保持光滑嵌入，它的法速度满足
+$H=J\nabla\theta$，故 $i_t^*(\iota_H\omega)=-\dd\theta$，流保持在同位类中。因此即使只要求像集按 Hausdorff 距离趋于某条光滑特殊拉格朗日，仍不可能。这个论证并未断定奇点形成的时间或类型。
+
+\subsection{与 Neves 反例的精确关系}
+Neves \cite[第 2--3 页，定义 1.1、注 1.2 及注 1.3]{Nev} 区分了两个命题。一是要求几乎校准且通过流稳定性检验的版本，检验时因子也几乎校准。二是只假定紧致嵌入且 Maslov 类为零的简化命题。其定理 6.1 直接反驳后者。取特殊拉格朗日为起点，他得到的初值并非几乎校准，但同位类中仍有原来的光滑特殊代表。Neves 早年的工作 \cite[第 4 节]{N07} 另有相位振幅可任意小的非紧 $\C^2$ 例子。Székelyhidi \cite[定理 2]{Sz} 的预印本在紧曲面上进一步构造了相位振幅任意小、同位于光滑特殊代表而有限时间形成颈缩的初值。这一陈述本身未检验所有分解。
+
+定理 \ref{main} 的 $L_s$ 通过 Neves 定义 1.1 的两项检验，也通过原文对一般分次因子的两项检验。它们所在类没有光滑特殊代表。作为另一应用，原文不额外要求几乎校准时，还可将上述不可分解性与 Neves 的有限时间定理结合。
+
+\begin{cor}\label{neves}
+在定理 \ref{main} 的同一环境中，存在满足 \cite[第 7 节]{TY} 两项分解检验且有限时间形成奇点的嵌入分次环面。可令其同位类含光滑特殊代表，也可令其不含。
+\end{cor}
+\begin{proof}
+分别取光滑纤维 $P$ 或 $L_{s_1}$ 作为 \cite[定理 6.1]{Nev} 中的初始曲面 $\Sigma$。所得新初值哈密顿同位于 $\Sigma$，故仍分次、同调类为 $F$。引理 \ref{odd}、\ref{undo} 仅用连通性、分次与这个同调类，因而两种新初值均无分解。有限时间奇点由所引定理保证。这里不主张新的初值几乎校准，也不把这些初值和显式构造的 $L_s$ 混同。
+\end{proof}
+
+\input{limit-zh}
+
+\section{任意复维数中的体积检验}\label{products}
+定理 \ref{main} 已经反驳全称命题。以下给出有实际分解的例子，避免结论只依赖于空的检验集合。
+\begin{prop}\label{alln}
+对每个 $k\ge1$，取标准方形复环面
+$E^k=(\C/(\Z+\ii\Z))^k$，坐标 $x_j+\ii y_j$，$P=\{y=0\}$。在乘积 Calabi--Yau 流形上取
+\[
+ X_k=X\times E^k,\quad
+ \omega_k=\omega+\sum_j\dd x_j\wedge\dd y_j,\quad
+ \Omega_k=\Omega\wedge\bigwedge_{j=1}^k(\dd x_j+\ii\dd y_j),\qquad
+ Q_s=L_s\times P.
+\]
+对充分小 $s$，$Q_s$ 对每个两项中心荷均非零的分解严格满足 \textup{(7.2)}，特别包括所有几乎校准的因子。这样的分解确实存在。但其哈密顿同位类没有光滑特殊拉格朗日。
+\end{prop}
+\begin{proof}
+对任一闭有向拉格朗日浸入 $j:N\to X_k$，从每对 $\dd x_\ell,\dd y_\ell$ 选一个，按顺序楔成 $\eta$。这是一整周期形式。令
+$A_\eta=(\mathrm{pr}_X\circ j)_*([N]\frown j^*\eta)$，约定取向使
+$\int_{A_\eta}\beta=\int_N j^*(\mathrm{pr}_X^*\beta\wedge\eta)$。
+因为 $(\sum_\ell\dd x_\ell\wedge\dd y_\ell)\wedge\eta=0$ 且 $j^*\omega_k=0$，有 $u\cdot A_\eta=0$。由 \eqref{kernel}，
+$\int_{A_\eta}\Omega=(G+2F)\cdot A_\eta\in\Z$。展开 $\Omega_k$ 得
+\[
+              \int_N\Omega_k\in\Z[\ii] .
+\]
+每项非零中心荷的模至少为 $1$。而 $Z(Q_s)=1$，$\vol(Q_s)=\area(L_s)<2$，故体积不等式严格成立。
+
+为见检验非空，在最后一个 $E$ 中取两条有向直线圈，方向依次为 $(1,-1)$ 和 $(0,1)$。它们只交于一点，相位差为 $-3\pi/4$，从第二条无向直线转向第一条的正角为 $\pi/4$，故 \cite[式 (3.4)--(3.5)]{TY} 的分次指标为 $1$。有向平滑是一条类为 $(1,0)$ 的简单闭曲线。它哈密顿同位于一条水平平移圈。确实，先按环面上本原简单闭曲线分类取通向水平圈的光滑同位，再逐时加竖直平移。若原变形一形式的周期为 $b(t)$，竖直平移速度取 $b(t)$，所加一形式为 $-b(t)\dd x$，恰消去周期。平移初始两因子可使终点就是 $y=0$。与 $L_s$ 和其余水平圈取积，得到沿公共因子的分次相对连通和。两项中心荷为 $1-\ii,\ii$，各自几乎校准。
+
+若 $S'$ 是 $[Q_s]$ 中的连通光滑特殊拉格朗日，则 $\vol(S')=1$。闭形式
+\[
+                \Psi=\omega_I\wedge\dd x_1\wedge\cdots\wedge\dd x_k
+\]
+在此类上的积分也为 $1$，其余质量范数为 $1$。为核对等号，在任一 $(k+2)$-平面上取到水平 $x$ 空间的正交投影。若秩不足 $k$，$\Psi$ 限制为零。否则取投影核的正交单位二标架，补成正交单位标架。$\Psi$ 在标架上的值为投影的 $k$ 个奇异值之积乘以 $\omega_I$ 在该二标架上的值，差一个定向符号。每因子绝对值至多为 $1$。等号要求水平空间包含在该平面内，核是完全位于 $X$ 中的 $I$-复直线。
+
+故 $S'$ 逐点包含水平平移向量，且全部 $y_j$ 恒定。由紧性，水平环面作用保持 $S'$，于是 $S'=D'\times(P+y')$，其中 $D'$ 是嵌入 $I$-全纯曲线。由与 $\dd x_1\wedge\cdots\wedge\dd x_k$ 的帽积知 $[D']=F$，故 $D'$ 是光滑纤维。对固定 $S'$，充分小的 $s$ 使 $Q_s$ 与其不交。全部 $Q_s$ 哈密顿同位，且不可移位，因为取第 \ref{obstruct} 节中对 $L_s$ 无圆盘、无球面的相容结构与环面标准复结构的乘积即可。环面因子没有球面，以 $P$ 为边界条件的圆盘提升到 $\C^k$ 后虚部在边界为常值，故也只能是常值。再用位移能量下界得矛盾。
+\end{proof}
+乘积例中对分解因子的非零中心荷要求已明确写出。若把零荷因子也纳入体积检验，这段乘积估计不处理该扩展。定理 \ref{main} 的 K3 例无此限制。$k>0$ 的乘积具有可约和乐群，K3 主例本身有完整 $\mathrm{SU}(2)$ 和乐群。
+
+
+\input{polarized-zh}
+
+\newpage
+\section{范畴表述中可以推出的结论}\label{cat}
+这里单独说明使用的范畴性质，以免在不同的 Fukaya 范畴之间偷换对象。定理 \ref{main} 与命题 \ref{alln} 的几何证明都不依赖本节。
+
+在严格无障碍的嵌入 Fukaya 范畴中，给 $L_s$ 配上分次、Spin 结构、平凡秩一局部系统和第 \ref{obstruct} 节的无盘辅助几乎复结构。使用 Novikov 域 $\Lambda$。所得对象 $T$ 非零，标准自 Floer 计算给出 $\HF^*(T,T)\cong H^*(T^2;\Lambda)$。无非常值圆盘和球面时可直接用 Morse 模型计算。关于这种对象和哈密顿作用，见 \cite[第 5 节、引理 5.10]{SS} 与 \cite[第 4.2 节]{SS2}。
+
+\begin{prop}\label{orth}
+设 $\cD$ 是包含上述非零对象的三角范畴。对所考虑的几何对象，假设沿环境哈密顿同位输运给出同构对象，且支撑不交的几何对象之间各次态射群为零。则 $T$ 与每个由闭光滑浸入特殊拉格朗日支撑的对象双向正交。这些特殊对象不能分裂生成 $\cD$。因而不可能有一种 Bridgeland 稳定性使所有半稳定对象都由这样的浸入代表。在局部有限性下，即便只对稳定对象提出该要求也不可能。
+\end{prop}
+\begin{proof}
+固定这样的对象 $B$。由引理 \ref{fibers}，其支撑在有限条光滑纤维内。取足够小的 $s$，就有 $L_s\cap\supp B=\varnothing$。用命题 \ref{same} 输运 $T$，得
+$\Hom^*_{\cD}(T,B)=\Hom^*_{\cD}(B,T)=0$。
+即使 $B$ 带有局部系统和边界上链，不交时也没有混合 Floer 生成元。$T$ 的右正交子范畴对平移、映射锥和直和因子封闭，而 $\id_T\ne0$，故不含 $T$。若所有半稳定对象都在其中，Harder--Narasimhan 有限分解便把 $T$ 也放入其中。局部有限的情形下，每个同相位的半稳定对象有有限稳定因子列，结论相同。
+\end{proof}
+
+另有一个直接的数值检验。按 Joyce \cite[定义 3.4]{Joy} 取 $\alpha=-1/2$。这里假设每个待检验的非零端项都同构于相位在 $(-\pi/2,\pi/2)$ 内的非空几何对象，其基本类为整二循环，辛周期为零，且几何中心荷在三角上可加。由 \eqref{charge}，这些对象的荷全是正整数。$Z(T)=1$，故不可能有两端均非零且同在该相位区间的三角 $A\to T\to B\to A[1]$。这符合该定义的稳定性检验，无须预先证明这类对象构成阿贝尔心。
+
+\begin{cor}\label{support}
+若某种扩充允许 $T$ 的特殊代表带奇异性，并保持积分同调类、哈密顿输运不变性和支撑不交时态射消失，则这样的代表所定义的校准积分流只能是 $C$，重数为一。这里要求代表的几何支撑等于相应积分流的支撑。
+\end{cor}
+\begin{proof}
+由 $Z(T)=1$，该积分流受 $\omega_I$ 校准，质量为 $1$。定理 \ref{compact} 中校准极限的分类只用闭整性、质量、校准条件及与 $F$ 的交数为零，故其支撑必须是整条纤维。若这条纤维与 $C$ 不同，可将 $T$ 输运到与之不交的 $L_s$ 上，得到 $\Hom(T,T)=0$，矛盾。
+\end{proof}
+
+\paragraph{同一支撑上的不同对象}
+取复系数的 Novikov 域。在同一个 $L_s$ 上改变酉秩一局部系统 $\xi:\Z^2\to U(1)$，记所得对象为 $T_\xi$。在保留这些对象和它们之间 Floer 群的扩充中，有
+\[
+ \HF^*(T_\xi,T_\eta)=H^*(T^2;\xi^\vee\otimes\eta)
+ =0\quad(\xi\ne\eta).
+\]
+第一步在同一无盘结构下用带局部系数的 Morse 模型计算。第二步可在两个圆周的胞腔复形上验证，至少一个方向的单值化因子 $z\ne1$，该方向的微分 $z-1$ 可逆，张量积可缩。因此这些非零对象两两不同构，荷均为 $1$。若它们都有推论 \ref{support} 中的特殊代表，则必须在同一重数一尖点上实现不可数多个同构类。正规化为球面且只需删去一点，所以 $C$ 的光滑部分同胚于 $\C$，其普通秩一局部系统本身无法区分这些对象。这不限制尚未指定的边界上链或尖点处的附加数据。
+
+\paragraph{边界}
+Joyce \cite[猜想 3.2(c)]{Joy} 允许真正奇异的特殊拉格朗日。尖点 $C$ 本身给出相位零的校准积分流，恰为命题 \ref{same} 的极限。它不能用闭光滑特殊拉格朗日浸入参数化，但这一点不会排除某种奇异支撑的范畴对象。本文没有把该积分流与特定 Fukaya 对象等同，也没有证伪允许一般奇异代表的猜想、带手术的流猜想或 Li \cite[第 5 节]{Li} 在精确 Stein 背景下的版本。
+\newpage
+\input{references}
+\end{document}

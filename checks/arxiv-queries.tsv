@@ -1,0 +1,22 @@
+name	query_at_2026_12_24	total	records_saved
+ty	"all:""Thomas-Yau"" OR all:""Thomas--Yau"" OR all:""Thomas–Yau"" OR all:""Thomas and Yau"""	22	22
+claims	"all:""counterexample"" AND (all:""special Lagrangian"" OR all:""Lagrangian mean curvature"" OR all:""Fukaya"")"	9	9
+sl	"all:""special Lagrangian"" AND submittedDate:""202601010000 TO 202612242359"""	50	50
+mcf	"all:""Lagrangian mean curvature"" AND submittedDate:""202607010000 TO 202612242359"""	13	13
+fuk	"all:""Fukaya"" AND (all:""stability"" OR all:""Bridgeland"") AND submittedDate:""202401010000 TO 202612242359"""	14	14
+ks	"all:""K3"" AND all:""Lagrangian"" AND (cat:math.SG OR cat:math.DG) AND submittedDate:""202501010000 TO 202612242359"""	7	7
+imp	"all:""Lagrangian"" AND (all:""Fukaya"" OR all:""Bridgeland"") AND submittedDate:""202611010000 TO 202612242359"""	10	10
+ham	"all:""Hamiltonian isotopy"" AND all:""Calabi-Yau"""	5	5
+sy	"ti:""Lagrangian"" AND (ti:""stable"" OR ti:""stability"") AND (cat:math.DG OR cat:math.SG)"	30	30
+stab2	"all:""Lagrangian"" AND (all:""flow-stability"" OR all:""flow-stable"" OR all:""Thomas--Yau"" OR all:""Thomas–Yau"")"	25	25
+cusp	"all:""cusp"" AND all:""special Lagrangian"""	0	0
+holo	"all:""Maslov"" AND (all:""K3 surface"" OR all:""Calabi-Yau surface"")"	4	4
+chek	"all:""displacement energy"" AND all:""Lagrangian"" AND (all:""Chekanov"" OR all:""holomorphic"")"	9	9
+twi	"all:""degenerate twistor"" OR all:""degenerate twistor deformation"""	5	5
+isot	"all:""isotrivial"" AND (all:""elliptic"" AND all:""K3"")"	8	8
+kt	"ti:""K3 surfaces"" AND (all:""order 3"" OR all:""order three"")"	17	17
+seids	"ti:""Lagrangian two-spheres"" AND au:Seidel"	1	1
+exact	"all:""exact Lagrangian"" AND (all:""curve"" OR all:""hyperkähler"") AND cat:math.SG"	12	12
+fill	"all:""trefoil"" AND all:""Lagrangian"""	6	6
+bou	"all:""Boutroux"" AND (all:""cubic"" OR all:""elliptic"" OR all:""Painlevé"")"	17	17
+n	"all:""special Lagrangians"" OR all:""Lagrangian mean curvature flow"" OR all:""Fukaya category"" AND all:""Lagrangian torus"""	571	200

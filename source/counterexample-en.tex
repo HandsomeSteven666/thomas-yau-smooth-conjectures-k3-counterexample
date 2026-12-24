@@ -1,0 +1,445 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\newcommand{\hdr}{Cuspidal fibres and special Lagrangian representatives}
+\newcommand{\ftr}{Revised manuscript\quad 24 December 2026\quad ·\quad Not peer reviewed}
+\input{common}
+\hypersetup{pdftitle={A K3 counterexample to the smooth Thomas–Yau conjectures}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-13pt plus -2pt minus -1pt}{6pt}{\large\sffamily\bfseries\color{deepblue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-10pt plus -2pt minus -1pt}{4pt}{\normalsize\sffamily\bfseries\color{accent}}}
+\makeatother
+\setlength{\parindent}{1.3em}
+\linespread{1.03}
+\begin{document}
+\noindent{\color{accent}\sffamily\small SYMPLECTIC GEOMETRY\enspace / \enspace GEOMETRIC ANALYSIS}\par
+\vspace{6pt}
+\noindent{\sffamily\bfseries\LARGE A K3 counterexample to the smooth\\[2pt] Thomas--Yau conjectures}\par
+\vspace{6pt}
+\noindent{\large Exact Lagrangian smoothing of a cusp in a fixed Hamiltonian class}\par
+\vspace{8pt}\hrule\vspace{8pt}
+\noindent\textbf{Abstract.}
+On a projective K3 we construct Hamiltonian isotopic embedded graded Lagrangian tori with phase oscillation tending to zero. Their class admits no graded connected sum decomposition and contains no smooth special Lagrangian. We make both real periods vanish in a smoothing of a cusp and use non-displaceability to exclude smooth representatives. This contradicts the smooth forms of Thomas's Conjecture 5.2 and Thomas--Yau's Conjecture 7.3. If the mean curvature flow remains smoothly embedded for all time, it converges to the cuspidal fibre and the maximum norm of its second fundamental form tends to infinity.
+
+\section{Statements and scope}
+Let $(X,J,\omega,\Omega)$ be a compact Calabi--Yau manifold with a Ricci-flat metric and normalized parallel holomorphic volume form. For a closed oriented Lagrangian $L$ write
+\[
+ \Omega|_L=e^{\ii\theta_L}\,\dd V_L,\qquad Z(L)=\int_L\Omega .
+\]
+A grading is a real lift of the phase. For an almost calibrated Lagrangian, meaning $\osc\theta_L<\pi$, the argument $\phi(L)$ of $Z(L)\ne0$ has a unique lift to the closed convex hull of the phase range. A special Lagrangian has constant phase. Write $\simeq_H$ for ambient Hamiltonian isotopy. We use the original graded surgeries on smooth embedded submanifolds.
+
+Thomas \cite[Definition 5.1 and Conjecture 5.2]{Th} calls $L$ stable if there is no $L\simeq_H L_1\# L_2$ with $\phi(L_1)\ge\phi(L_2)$. This includes point surgery and relative surgery along clean intersections. He conjectures that stability is equivalent to existence of a special Lagrangian in the Hamiltonian class, and that the representative is unique.
+
+With $\phi(L)=0$, Thomas and Yau \cite[Conjecture 7.3]{TY} give two alternative sufficient conditions for smooth long-time flow and convergence to a special Lagrangian in that Hamiltonian class. Each is tested against every such decomposition. In their numbering the conditions are
+\begin{align}
+ [\phi(L_1),\phi(L_2)]&\not\subseteq (\inf_L\theta_L,\sup_L\theta_L),\tag{7.1}\\
+ \vol(L)&\le |Z(L_1)|+|Z(L_2)|.\tag{7.2}
+\end{align}
+The scope is expressly smooth in \cite[pp.~1076, 1101, or preprint pp.~2, 25--26]{TY}. Thomas discusses singular equivalence, Floer cohomology, phase bounds and the large complex structure limit around his conjecture. We address the smooth reading of its stated hypotheses. Numbering follows the preprint \cite[pp.~25--26]{Th}.
+
+\paragraph{Quantifiers.}
+Let $\mathcal S(L)$ denote all ordered graded surgery data with result Hamiltonian isotopic to $L$. Stability in Definition 5.1 excludes data violating the strict phase order. The premise of Conjecture 7.3 is
+\[
+ \bigl(\forall D\in\mathcal S(L),\ (7.1)_D\bigr)
+ \quad\text{or}\quad
+ \bigl(\forall D\in\mathcal S(L),\ (7.2)_D\bigr).
+\]
+When $Z_i=Z(L_i)\ne0$, the original term $e^{-\ii\phi(L_i)}Z_i$ equals $|Z_i|$. We impose no almost calibration assumption on the factors. Our main example has $\mathcal S(L_s)=\varnothing$, so reversed intervals, lifts of arguments for large phase variation, and phases of zero charges play no role. For $L_s$ itself, the period is $1$ and the phase stays close to zero, giving $\phi(L_s)=0$.
+
+\newpage
+\begin{thm}\label{main}
+There exist a projective K3 surface $X$, a Ricci-flat Kähler form $\omega$, a normalized holomorphic two-form $\Omega$, and a family of closed connected embedded graded Lagrangian tori $L_s$, $0<s<s_0$, with the following properties.
+\begin{enumerate}
+\item The tori are all Hamiltonian isotopic, $Z(L_s)=1$, $\|\theta_{L_s}\|_\infty\to0$ and $\area(L_s)\to1$.
+\item Their Hamiltonian class admits no nontrivial graded connected sum decomposition, including clean relative surgeries, multiple components of intersection and disconnected factors.
+\item The class contains no smooth special Lagrangian. Its area infimum is $1$, unattained by any smooth member. The tori converge in Hausdorff distance and weakly as integral currents to the same calibrated cuspidal curve.
+\end{enumerate}
+\end{thm}
+
+Thus the implication from stability to smooth existence fails. The conclusion of Conjecture 7.3 fails under either test, since the required limit does not exist. This argument does not require a finite-time singularity. Sections \ref{ambient}--\ref{obstruct} prove Theorem \ref{main}.
+
+\section{An elliptic K3 surface with controlled periods}\label{ambient}
+\subsection{The initial surface}
+Start in complex structure $I_0$. Choose $b\in H^0(\PP^1,\mathcal O(12))$ with twelve distinct simple zeros. In the projectivization of lines in $\mathcal O(4)\oplus\mathcal O(6)\oplus\mathcal O$ over $\PP^1$, take
+\[
+ Y^2W=X_1^3+b(t)W^3,\qquad p:X\longrightarrow\PP^1 .
+\]
+The section at infinity is $[0:1:0]$. The singular fibres have affine equation $y^2=x^3$. The simple zeros ensure smoothness of the total space at the cusps. The derivative in $W$ gives smoothness at infinity. All fibres are reduced and irreducible. This is a standard K3 model \cite[Lemma 7 and subsequent table]{Saw}. Indeed, the ambient canonical bundle is $\mathcal O_{\PP}(-3)\otimes p^*\mathcal O(-12)$ and the equation is anticanonical. Thus $K_X$ is trivial by adjunction and $H^1(X,\mathcal O_X)=0$ by the divisor sequence and Serre duality on the ambient projective bundle.
+
+Use Poincaré duality to identify degree-two homology and cohomology. Denote the fibre and section by $F,S$ and set $G=S+F$. Then $F^2=G^2=0$ and $F\cdot G=1$. Indeed, distinct fibres are disjoint, the section meets a regular fibre transversely once and $S^2=-2$ by adjunction. In particular $F$ is primitive. It is the pullback of the normalized area class on the base, as seen by taking a representative supported near a regular value. These letters will continue to denote fixed topological classes as the complex structure varies.
+
+\subsection{Changing periods while keeping the local analytic model}
+Scale the holomorphic symplectic form $\sigma_0$ so that $u_0=[\re\sigma_0]$ and $v_0=[\im\sigma_0]$ have square one. They are orthogonal. Choose a smooth real two-form $\rho$ on the base with integral one, supported away from neighbourhoods of all critical values. We allow an initial phase rotation of $\sigma_0$ and set
+\begin{equation}\label{period}
+ \sigma=\sigma_0+\sqrt3\,p^*\rho,\qquad
+ u=[\re\sigma]=u_0+\sqrt3 F,\qquad v=[\im\sigma]=v_0.
+\end{equation}
+We can ensure simultaneously for all $A\in H_2(X;\Z)$ that
+\begin{equation}\label{kernel}
+ u\cdot A=0\quad\Longrightarrow\quad F\cdot A=v\cdot A=u_0\cdot A=0 .
+\end{equation}
+Indeed, for each nonzero initial period $\int_A\sigma_0$, the equation
+$\re(e^{\ii\alpha}\int_A\sigma_0)+\sqrt3 F\cdot A=0$
+excludes at most two angles per turn. Avoid a countable set. If the initial period is zero, the implication is automatic.
+
+The form $\sigma$ defines a new complex structure $I$. This is a surface case of the degenerate twistor deformation \cite{Ver}. Here is a direct check. The form is closed, $\sigma^2=0$ and $\sigma\wedge\bar\sigma=\sigma_0\wedge\bar\sigma_0>0$ by type and $(p^*\rho)^2=0$. Its complex kernel has rank two and is complementary to its conjugate. Cartan's formula gives involutivity, so the kernel is $T^{0,1}$ for an integrable structure and $\sigma$ is holomorphic. In a base coordinate $t$, $p^*\dd t\wedge\sigma=0$, so $p$ remains holomorphic. Near the critical fibres $I=I_0$. Elsewhere $p$ remains a submersion with the same connected fibres, so no new singular, reducible or multiple fibres appear. The compact simply connected complex surface has trivial canonical bundle, so is again a K3, in particular Kähler.
+
+\begin{lem}\label{lattice}
+If $A$ is integral, $u\cdot A=0$ and $A^2\ge-2$, then $A=mF$, $m\in\Z$. Also $(X,I)$ has no integral $(1,1)$-class of square $-2$.
+\end{lem}
+\begin{proof}
+By \eqref{kernel}, $A$ is of type $(1,1)$ for $I$ and perpendicular to $F$. In real $(1,1)$-cohomology the Hodge index theorem makes $F^\perp$ negative semidefinite with radical $\R F$. The K3 lattice is even. Any integral $(1,1)$-class of square $-2$ would itself satisfy \eqref{kernel}. Take $\mathcal L$ with $c_1(\mathcal L)=A$ by Lefschetz $(1,1)$. Riemann--Roch and Serre duality give $h^0(\mathcal L)+h^0(\mathcal L^{-1})\ge\chi(\mathcal L)=2+A^2/2=1$. Hence one sign is effective. Its intersection with $F$ is zero, so each irreducible component is vertical. Since every fibre is reduced and irreducible, the divisor class is a multiple of $F$, contradicting its square. This leaves the radical, with integral coefficient $A\cdot G$.
+\end{proof}
+
+\subsection{Hyperkähler rotation}
+Put $a=G+2F-\sqrt3\,u$ and $h=G+F$. Since $G\cdot u=\sqrt3$ and $G\cdot v=0$,
+\[
+ a\cdot u=a\cdot v=0,\quad a^2=1,\quad a\cdot F=1,\quad
+ h^2=2,\quad h\cdot a=h\cdot v=0 .
+\]
+The real $(1,1)$-class $a$ is in the component of the positive cone containing a Kähler class, since it pairs positively with the effective null class $F$. By Lemma \ref{lattice} and the K3 Kähler cone theorem \cite[Ch.~8, Theorem 5.2]{Huy}, $a$ is Kähler. Take its Ricci-flat representative $\omega_I$ by Yau's theorem \cite{Yau}. The form $\sigma$ is parallel. The three orthogonal parallel self-dual forms $\omega_I,\re\sigma,\im\sigma$ have equal integrated squares and hence pointwise norm $\sqrt2$. They give a quaternionic triple with $\omega_J=\re\sigma$, $\omega_K=\im\sigma$ and $IJ=K$. Our final data are
+\begin{equation}\label{CY}
+             (X,J),\qquad\omega=\omega_J,\qquad
+             \Omega=\omega_I-\ii\omega_K.
+\end{equation}
+With $\omega_A(\xi,\eta)=g(A\xi,\eta)$, the identities $IJ=K$, $KJ=-I$ give $\Omega(J\xi,\eta)=\ii\Omega(\xi,\eta)$. Thus the parallel $\Omega$ is $J$-holomorphic and normalized since $\Omega\wedge\bar\Omega=2\omega_J^2$. The class $h$ is integral of type $(1,1)$ for $J$ and has positive square, so $(X,J)$ is projective by the projectivity criterion \cite[Ch.~8, Remark 1.3]{Huy}. The class of $\omega$ is irrational since $G\cdot u=\sqrt3$. We use the fibration in structure $I$ and test the conjectures in structure $J$.
+
+Every closed oriented Lagrangian immersion has an integral class $A$ satisfying $u\cdot A=0$. Thus
+\begin{equation}\label{charge}
+ Z(A)=(a-\ii v)\cdot A=(G+2F)\cdot A\in\Z,\qquad F\cdot A=0.
+\end{equation}
+In particular $Z(F)=1$. The smooth locus of every $I$-holomorphic curve is special Lagrangian of phase zero, since $\sigma$ restricts to zero and $\omega_I$ restricts to the area form.
+
+\section{An exact local smoothing of the cusp}\label{local}
+Fix a cuspidal fibre $C$ with cusp $o$. We make a replacement in one coordinate ball. The essential point is to kill both independent real action periods of the new handle.
+
+\subsection{Simultaneous normal form}
+In initial local $I$-holomorphic coordinates $C=\{y^2=x^3\}$ and $\sigma=f(x,y)\,\dd x\wedge\dd y$, where $f(0)\ne0$. Put
+\[
+ E=2x\partial_x+3y\partial_y,\qquad
+ g(x,y)=5\int_0^1t^4 f(t^2x,t^3y)\,\dd t .
+\]
+The fundamental theorem of calculus gives $(1+E/5)g=f$. On a smaller ball take a holomorphic fifth root $q$ of $g$. The change $(x,y)\mapsto(xq^2,yq^3)$ preserves the cusp equation. Its Jacobian determinant is $q^5(1+Eq/q)=(1+E/5)g=f$. Hence we can arrange
+\begin{equation}\label{normal}
+ C=\{y^2=x^3\},\quad \sigma=\dd x\wedge\dd y,\quad
+ \lambda=\re(y\,\dd x),\quad\dd\lambda=-\omega.
+\end{equation}
+
+\subsection{Vanishing of two real periods}
+\begin{lem}\label{realperiod}
+For some $0<c<1$, the smooth affine curve $D=\{Y^2=(X+c)(X^2+1)\}$ carries the exact one-form $\re(Y\,\dd X)$.
+\end{lem}
+\begin{proof}
+On the broken line from $-c$ through $0$ to $\ii$, choose the root positive on $(-c,0]$ and continue it. The real part of the one-way integral is
+\[
+ B(c)=\int_{-c}^0\sqrt{(x+c)(1+x^2)}\,\dd x
+  -\int_0^1\im\sqrt{c+\ii t}\sqrt{1-t^2}\,\dd t .
+\]
+The minus sign comes from $\dd X=\ii\,\dd t$. The function is continuous on $[0,1]$, and
+$B(0)=-\int_0^1\sqrt{t/2}\sqrt{1-t^2}\,\dd t<0$. At $c=1$ the first integral is at least $2/3$ and the second at most $1/6$, since $\im\sqrt{1+\ii t}=t/(2\re\sqrt{1+\ii t})\le t/2$. The root is unique. Indeed the first integral is
+$c^{3/2}\int_0^1\sqrt{(1-t)(1+c^2t^2)}\,\dd t$, strictly increasing, while $\im\sqrt{c+\ii t}=\sqrt{(\sqrt{c^2+t^2}-c)/2}$ decreases for $t>0$.
+
+Go out on one sheet and return on the other. The real period is $2B(c)=0$. The conjugate arc from $-c$ to $-\ii$ also gives zero. Deform each broken line to the straight chord from $-c$ to its other endpoint, fixing the endpoints. The swept triangles contain no other branch value. The homotopies lift over the interiors of the arcs and extend continuously at the endpoints because the root vanishes there. Thus the double lifts retain their homology classes up to the initial choice of sign. The chords meet only at $-c$, with distinct outgoing directions. The local covering is $w\mapsto w^2$, hence the lifted closed curves intersect transversely once. The projective cubic has genus one, and the affine curve omits just one point. These two loops of intersection number $\pm1$ therefore generate $H_1(D;\Z)$. The form is closed on $D$, proving the assertion.
+\end{proof}
+
+Under $(x,y)=(s^2X,s^3Y)$ we obtain
+\begin{equation}\label{scaled}
+ D_s=\{y^2=(x+cs^2)(x^2+s^4)\}.
+\end{equation}
+The pullback of $\lambda$ is $s^5\re(Y\,\dd X)$. Both periods vanish identically for every $s>0$.
+
+\subsection{Cutting off the primitive}
+Choose $r>0$ small enough for the local cusp piece over $|x|\le2r$ and a neighbourhood to lie in the coordinate ball. All restrictions on $x$ apply only to this local piece. Use $D_s$ over $|x|\le r$ and leave $C$ unchanged outside $|x|<2r$. On the intervening annulus write $x=w^2$ and
+\[
+ y_0=w^3,\qquad y_s=w^3\sqrt{(1+cs^2/w^2)(1+s^4/w^4)}
+\]
+with the branch near $1$. For each fixed $k$, $y_s-y_0=O_{C^k}(s^2)$. The holomorphic form $(y_s-y_0)\,2w\,\dd w$ has a single-valued primitive, since the Laurent powers multiplying $\dd w$ are even, so there is no residue. Let $f_s$ be the real part of the primitive, normalized at a fixed point. Then $f_s=O_{C^k}(s^2)$ as well.
+
+Take a smooth $\chi(|w|^2)$ equal to $1$ near the inner edge and $0$ near the outer edge. Define $\widehat y_s$ uniquely by
+\begin{equation}\label{cutoff}
+       \re((\widehat y_s-y_0)\,\dd x)=\dd(\chi f_s).
+\end{equation}
+Indeed $\re((A+\ii B)\,\dd x)=A\,\dd x_1-B\,\dd x_2$ and $w\mapsto x$ is locally invertible. Thus $\lambda$ is closed on the new graph, which is Lagrangian and agrees on open collars with the desired pieces. We have $\widehat y_s-y_0=O_{C^k}(s^2)$. The separation between sheets at $s=0$ is $2|w|^3\ge2r^{3/2}$, so the new annulus remains embedded. By shrinking the neighbourhood and then $s$, the replacement misses the remaining curve.
+
+Call the resulting surface $L_s$. The inner piece double covers a disc with three interior branch points $-cs^2,\pm\ii s^2$. Its Euler characteristic is $2-3=-1$. Boundary monodromy is the product of three transpositions on two sheets, so the boundary is connected and the piece is a torus with an open disc removed. The normalization of $C$ is $\PP^1$. Removing the cusp neighbourhood removes a single disc from the normalization, leaving an exterior disc. Thus $L_s$ is a torus, and inclusion of the inner piece induces an isomorphism on $H_1$. The difference between $L_s$ and $C$ is a cycle in the ball, so $[L_s]=F$.
+
+The complex orientations agree with the annulus orientation. The two holomorphic pieces have phase zero and on the fixed annulus the $C^1$ estimate gives a unique nearby lift. In particular the Maslov class vanishes. For $s_0$ sufficiently small we have
+\begin{equation}\label{angle}
+ \|\theta_{L_s}\|_\infty=O(s^2),\qquad
+ 1=\int_{L_s}\cos\theta_{L_s}\,\dd V,\qquad
+ 1\le\area(L_s)\le(\cos\|\theta_{L_s}\|_\infty)^{-1}=1+O(s^4).
+\end{equation}
+
+\section{Hamiltonian isotopy and the limit}\label{ham}
+\begin{prop}\label{same}
+All $L_s$, $0<s<s_0$, are Hamiltonian isotopic and converge with multiplicity one to $C$ as $s\downarrow0$.
+\end{prop}
+\begin{proof}
+On any compact interval $[s_1,s_2]\subset(0,s_0)$ we have a smooth family of embeddings $i_s:T^2\to X$. At the branch points the spatial differential of the equation in \eqref{scaled} is nonzero. Together with the gluing description this gives a proper submersion onto the interval, which can be trivialized by Ehresmann's theorem. Put $V_s=\partial_s i_s$ and $\beta_s=i_s^*(\iota_{V_s}\omega)$. Differentiating $i_s^*\omega=0$ shows $\dd\beta_s=0$.
+
+Use the double lifts of the chords in Lemma \ref{realperiod}, parametrized smoothly in branch coordinates. Their scaled loops $\gamma_j(s)$, $j=1,2$, lie in $|x|\le s^2<r$ and retain intersection number $\pm1$ after capping by the exterior disc. Hence they form an integral homology basis on the closed torus itself. Since $\dd\lambda=-\omega$,
+\[
+ 0=\frac{\dd}{\dd s}\int_{\gamma_j(s)}\lambda
+   =-\int_{i_s^{-1}\gamma_j(s)}\beta_s .
+\]
+Moving the loops in the parameter torus only adds a velocity tangent to $L_s$, whose symplectic pairing with the loop tangent vanishes. The loops generate all of $H_1$. Thus $\beta_s$ is exact at each instant. Integrating from a fixed base point in the parameter torus gives smoothly varying primitives $b_s$. Extend $H_s\circ i_s=-b_s$ via tubular neighbourhoods. With $\iota_{X_{H_s}}\omega=-\dd H_s$, the difference $X_{H_s}-V_s$ is tangent along $L_s$. Indeed the symplectic orthogonal of $TL_s$ is $TL_s$. Reparametrizing by the time-dependent vector field $(\dd i_s)^{-1}(X_{H_s}-V_s)$ on the torus realizes the family by the ambient Hamiltonian flow. The continuous phase lifts are transported by this isotopy. This uses instantaneous exactness and requires no extension to $s=0$.
+
+Equations \eqref{scaled} and \eqref{cutoff} give smooth multiplicity-one convergence away from $o$. If $s\to0$ and $x\to0$ on the inner piece, then $y\to0$, and the branch points tend to $o$. This gives Hausdorff convergence. The smooth locus of $C$ is calibrated by $\omega_I$ and has area $a\cdot F=1$. By \eqref{angle} this exhausts the limiting mass. Indeed, take a compact smooth piece away from $o$ of area $>1-\epsilon$. The remainder contributes at most $(\epsilon+o(1))$ times the supremum of the comass to any test integral. Letting $\epsilon\to0$ gives weak convergence of integral currents.
+\end{proof}
+
+\section{Testing every decomposition}\label{surgery}
+\subsection{Range of the test}
+Thomas \cite[Sections 2 and 3, preprint pp.~22--25]{Th} uses smooth submanifolds, local smoothings compatible with the two gradings and ambient Hamiltonian isotopy. Immediately before Definition 5.1 he discusses leaving immersed intersections and allowing broader equivalences as possible refinements. Thomas--Yau \cite[Section 3, Definition 5.3 and Section 7]{TY} use the same surgery. Allow arbitrary prior Hamiltonian motions of the factors and all permitted orders, gradings, neck scales and local models. It suffices to treat the factors at the instant of surgery.
+
+Over an intersection component $N$, relative surgery replaces two families of $d$-discs by necks in transverse rank $d=2-\dim N$. The neck cross section is $S^{d-1}$, leaving point surgery ($d=2$) and circle surgery ($d=1$). In the latter case there are locally two joining arcs. We do not assume the neck is connected. A common component of dimension two would be open and closed in each of the two closed embedded factors, with no transverse direction or attaching boundary. There is no nontrivial neck in the cited model there. Arbitrary cancellation of coincident oppositely oriented components would be a different operation. A disjoint pair with no surgery cannot give a connected output either. The clean intersection is compact and locally a submanifold, hence has finitely many components. We allow disconnected factors, any collection of neck sizes, and any grading shifts compatible on the attaching collars. The two inputs are nonempty. In the usual compact setting they are closed. Equivalently, undoing finitely many surgeries with compact attaching loci on a closed output recovers compact domains without boundary.
+
+\subsection{Factors and local surgeries}
+\begin{lem}\label{odd}
+Every closed connected embedded graded Lagrangian surface $A$ in $(X,\omega)$ is a torus of class $F$ or $-F$.
+\end{lem}
+\begin{proof}
+The map $J$ identifies the tangent and normal bundles. The complex orientation $(e_1,Je_1,e_2,Je_2)$ differs by a transposition from $(e_1,e_2,Je_1,Je_2)$, so the induced normal orientation gives
+\[
+                      [A]^2=-\chi(A)=2g(A)-2.
+\]
+Lemma \ref{lattice} gives $[A]=mF$, so $g(A)=1$. By Entov--Verbitsky \cite[Theorem 1.1]{EV}, on a K3 with a symplectic form of Kähler type every embedded Maslov-zero Lagrangian torus represents a nonzero primitive class. Our $\omega$ is Kähler and the grading gives Maslov zero, so $m=\pm1$. For the parity argument below, Smirnov's independent mod-two result \cite[Theorem 1(2)]{Sm} already suffices. His $\alpha$ is the winding class comparing an oriented tangent frame in the complex determinant with a global trivialization, the usual Maslov class being $2\alpha$. Using the trivialization dual to $\Omega$ identifies $\alpha$ up to sign with the phase winding, zero by grading. The choice of trivialization is immaterial since $H^1(X;\Z)=0$. If $m$ were even, the mod-two homology class would vanish, forcing $\alpha\bmod 2\ne0$ by that theorem.
+\end{proof}
+
+\begin{lem}\label{undo}
+Let a connected embedded surface $T$ be a nontrivial graded connected sum of two closed embedded graded Lagrangian surfaces. Allow disconnected factors and simultaneous surgeries at points and along clean intersection circles. Then there are two closed connected individually embedded graded Lagrangian surfaces $A,B$ such that $[T]=[A]+[B]$.
+\end{lem}
+\begin{proof}
+Work in the surgery model. Both initial factors are embedded. Leaving any crossing unresolved would leave two distinct points of the domain with the same image, a defect no ambient diffeomorphism could remove. Thus every crossing must be resolved. Each intersection component $N$ is a point or circle with a connected tubular piece in each factor. In disjoint small neighbourhoods these pairs are replaced by necks, with gradings matching on the collars. Undoing surgery on any subset of components means reinstating the two original pieces at each chosen component. Count components of the parameter surface, keeping crossing sheets separate. The result is a closed graded Lagrangian immersion, with possible self-intersections only at the reinstated pieces. The total class is unchanged, since each difference is a two-cycle in a neighbourhood retracting onto $N$, with zero second homology.
+
+Undoing all surgeries restores the disjoint union of the domains. Choose an inclusion-minimal set of surgeries to undo so as to disconnect the domain. Reinstalling any one of the removed necks must restore connectivity. Each original piece is connected and lies, with all its attaching collars, in one component of the domain. Any component containing neither piece would survive untouched and could not be attached by that operation. Thus there are at most two components and both pieces cannot lie in the same one. Since the domain is disconnected, there are exactly two. This reasoning allows removal of a piece itself to disconnect its component. This holds for each undone surgery. Thus neither component intersects itself. Each is a compact injective immersion, hence an embedding, graded by the restored pieces and retained surgeries. Take these as $A,B$.
+\end{proof}
+
+If $L_s\simeq_H T=L_1\#L_2$, the two lemmas give $\pm F=(\pm1\pm1)F$ even allowing reversal of the output orientation, impossible since $G\cdot F=1$. Using only the mod-two conclusion, pairing with $G$ gives an odd left side and an even right side. As a separate check, each original component is a torus, each point surgery decreases total Euler characteristic by two, and each circle surgery preserves it. A torus output therefore already excludes point surgery. This count alone does not exclude circle surgery.
+
+\subsection{An independent volume test}
+Even if we know only $A+B=F$ and $u\cdot A=u\cdot B=0$ for integral two-classes, \eqref{charge} gives integers $Z(A),Z(B)$ summing to one. If both are nonzero, one is at most $-1$ and the other at least $2$. Decreasing $s_0$ if needed,
+\[
+ \area(L_s)<2<3\le |Z(A)|+|Z(B)|.
+\]
+This strict volume estimate is independent of the surgery classification. It even covers homologically additive immersed decompositions with two nonzero charges. The estimate fails if a zero charge is allowed. For the original surgeries, Lemmas \ref{odd} and \ref{undo} already exclude all decompositions, including any with a factor of total charge zero.
+
+\section{Obstruction to smooth representatives}\label{obstruct}
+\subsection{All smooth special candidates}
+\begin{lem}\label{fibers}
+In \eqref{CY} every closed connected immersed special Lagrangian surface has image a smooth fibre of $p$. Up to orientation reversal it is an unbranched finite cover of that fibre.
+\end{lem}
+\begin{proof}
+Let the immersion be $j:\Sigma\to X$ of class $A$. By \eqref{charge}, $Z(A)=e^{\ii\theta}\area(\Sigma)$ is real and nonzero. Reverse orientation if necessary. Then $\theta=0\bmod 2\pi$, so $j^*\omega_I=\dd V_\Sigma$. Equality in Wirtinger's inequality makes every tangent plane an $I$-complex line. With the induced complex structure, $j$ is holomorphic. Since $F\cdot A=0$, the holomorphic map $p\circ j$ has degree zero and is constant.
+
+If the fibre were cuspidal, $j$ would lift to its normalization. Indeed, near any preimage of the cusp the holomorphic coordinates $x=x(z),y=y(z)$ satisfy $y^2=x^3$. Since $x$ is not identically zero, $y/x$ is holomorphic on a punctured neighbourhood. Its square equals $x$, so it extends across the puncture and gives the normalization coordinate. The nonconstant map of compact connected curves to the normalization is surjective. The normalization has local form $w\mapsto(w^2,w^3)$ over the cusp and its derivative vanishes there, contradicting immersion. For a smooth fibre a compact immersion gives a finite unbranched cover. In class $F$ it has degree one by $F\cdot G=1$.
+\end{proof}
+
+For Theorem \ref{main} alone, phase zero and degree zero of the projection follow directly from $j_*[\Sigma]=F$ using $Z(F)=1$ and $F^2=0$, respectively. Excluding smooth representatives in class $F$ does not require a classification of all Lagrangian classes.
+
+\subsection{Non-displaceability}
+Fix a smooth fibre $P$. Use Chekanov's displacement energy bound \cite{Che} in the precise form \cite[Theorem 2.6, (28)]{Bre}. In a closed symplectic manifold $(X,\omega)$, for a closed embedded Lagrangian $P$ and an $\omega$-tame almost complex structure $J_*$,
+\[
+ e_\omega(P)\ \ge\ \min\{\lambda_D(X,P,J_*),\,\lambda_S(X,J_*)\}.
+\]
+On the right take infima of areas of nonconstant holomorphic discs with boundary on $P$ and of nonconstant holomorphic spheres, respectively, with empty infimum $+\infty$. The left side is the infimum of the Hofer lengths of Hamiltonians with $\varphi_H^1(P)\cap P=\varnothing$. The closed ambient manifold is geometrically bounded and every smooth Hamiltonian has finite length over a compact interval.
+
+\paragraph{A direct argument for the candidate fibre.}
+Take
+\[
+ J_\alpha=\cos\alpha\,J+\sin\alpha\,K,\quad
+ Q_\alpha=-\sin\alpha\,J+\cos\alpha\,K,\quad
+ \nu_\alpha=-\sin\alpha\,\omega_J+\cos\alpha\,\omega_K,
+ \qquad |\alpha|<\pi/2.
+\]
+The quaternionic identities give, for every tangent vector $\xi$,
+\[
+ \omega_J(\xi,J_\alpha\xi)=\cos\alpha\,|\xi|^2,\qquad
+ \nu_\alpha(\xi,J_\alpha\xi)=g(Q_\alpha\xi,J_\alpha\xi)=0.
+\]
+As $P$ is an $I$-holomorphic curve, $\omega_J,\omega_K$ are closed and vanish on $P$, hence pair with relative classes. Set
+$A_\beta=\int_\beta\omega_J,\ B_\beta=\int_\beta\omega_K$
+for $\beta\in H_2(X,P;\Z)$. A nonconstant $J_\alpha$-holomorphic disc, or a nonconstant sphere with its class mapped to relative homology, would satisfy
+\[
+ A_\beta>0,\qquad -A_\beta\sin\alpha+B_\beta\cos\alpha=0.
+\]
+The first assertion follows from tameness and the second from the tangent plane identity. Each class with $A_\beta>0$ excludes at most one angle in this interval. Relative homology is countable, so one angle excludes all nonconstant discs and spheres simultaneously. Hence $e_{\omega_J}(P)=+\infty$.
+
+Even the compatible version of the energy bound suffices. Take a sequence of such angles tending to zero and let $\omega_\alpha=\cos\alpha\,\omega_J+\sin\alpha\,\omega_K$. The fibre $P$ is still Lagrangian, $J_\alpha$ is compatible with $\omega_\alpha$, and the same exclusions of discs and spheres hold. If a fixed $H_t$ displaced $P$ for $\omega_J$, its Hamiltonian vector fields for $\omega_\alpha$ would depend smoothly on $\alpha$, giving uniform convergence of time-one maps. Since the original displaced image is a positive distance from $P$, the same $H_t$ would displace $P$ for all sufficiently small such angles, a contradiction.
+
+\paragraph{Fix the candidate before taking the limit.}
+Suppose a Hamiltonian diffeomorphism $\varphi$ sends $L_{s_1}$ to a smooth special representative $P$. By Lemma \ref{fibers}, $d=\operatorname{dist}(P,C)>0$. With this $P$ fixed, choose $s>0$ such that $d_H(L_s,C)<d/2$. By Proposition \ref{same} a Hamiltonian diffeomorphism $\psi$ sends $L_{s_1}$ to $L_s$. Thus
+\[
+ (\psi\circ\varphi^{-1})(P)=L_s,\qquad L_s\cap P=\varnothing,
+\]
+contradicting non-displaceability of $P$. This uses neither a uniform separation over all fibres nor a displacement theorem for the singular fibre.
+
+The calibration inequality bounds area below by $1$ and equality forces phase zero. Equation \eqref{angle} shows the infimum is $1$, while the preceding argument rules out equality. This proves Theorem \ref{main}.\hfill$\square$
+
+\paragraph{A further constraint on the flow.}
+For this we also use non-displaceability of $L_s$ itself. By the regularity argument of Seidel \cite[Lemma 8.4]{Sei}, see also Sheridan--Smith \cite[Section 5 and footnote 6]{SS}, there exists a compatible almost complex structure without nonconstant spheres or discs for any fixed embedded graded Lagrangian surface here. Indeed, $c_1(X)=0$ and grading give expected unparametrized dimensions $4-6=-2$ and $2-3=-1$ for simple spheres and discs respectively. Transversality excludes simple curves for generic compatible structures. Sphere factorization and the disc decomposition results of Kwon--Oh and Lazzarini then exclude all nonconstant curves. This is independent of rationality of the symplectic form. Apply the energy estimate for each fixed $L_s$ without requiring a common auxiliary structure over the family.
+
+Every member of this Hamiltonian class meets $C$. Otherwise it would miss some $L_s$ in the same class, contradicting non-displaceability. As long as a graded Lagrangian mean curvature flow stays smoothly embedded, its normal velocity satisfies $H=J\nabla\theta$, so $i_t^*(\iota_H\omega)=-\dd\theta$ and the flow stays in the class. Even Hausdorff convergence to a smooth special Lagrangian is impossible. This alone does not determine the time or type of a singularity.
+
+\subsection{Relation to the example of Neves}
+Neves \cite[pp.~2--3, Definition 1.1, Remarks 1.2 and 1.3]{Nev} distinguishes an almost calibrated flow-stability conjecture, testing almost calibrated factors, from a simplified conjecture assuming only a compact embedded Maslov-zero initial condition. His Theorem 6.1 directly refutes the latter. Starting from a special Lagrangian, he produces an initial condition outside the almost calibrated range, while its class retains the original special representative. Neves also gives noncompact examples in $\C^2$ with arbitrarily small phase oscillation in \cite[Section 4]{N07}. On a compact surface Székelyhidi's preprint \cite[Theorem 2]{Sz} gives finite-time neck pinches with arbitrarily small phase oscillation and a smooth special representative in the Hamiltonian class. That theorem by itself does not test all decompositions.
+
+The $L_s$ of Theorem \ref{main} pass both tests in Neves's Definition 1.1 and both tests with the original graded factors. Their class has no smooth special representative. We can also combine indecomposability with Neves's finite-time theorem when no separate almost calibration requirement is imposed.
+
+\begin{cor}\label{neves}
+In the same ambient space as Theorem \ref{main}, there are embedded graded tori passing both decomposition tests of \cite[Section 7]{TY} and developing finite-time singularities. Their class can be chosen either to contain or to lack a smooth special representative.
+\end{cor}
+\begin{proof}
+Use a smooth fibre $P$ or $L_{s_1}$ as $\Sigma$ in \cite[Theorem 6.1]{Nev}. The new initial condition is Hamiltonian isotopic to $\Sigma$, hence is graded and represents $F$. Lemmas \ref{odd} and \ref{undo} use only connectedness, grading and this class to rule out every decomposition in either case. Finite-time singularity follows from the cited theorem. We make no almost calibration assertion about the new initial conditions and do not identify them with the explicit $L_s$.
+\end{proof}
+
+\section{Uniqueness of the limiting current and long-time behaviour}\label{limit}
+Smooth special fibres are homologous to $C$. The Hamiltonian class distinguishes them. Combining non-displaceability with a local area bound gives the following stronger statement.
+
+\begin{thm}\label{compact}
+Write $\mathcal H_C$ for the Hamiltonian class in Theorem \ref{main}, oriented in class $F$. Suppose $M_j\in\mathcal H_C$ and $\cos\theta_{M_j}\ge c_0>0$ uniformly. Assume either
+\begin{enumerate}
+\item $\area(M_j)\to1$, or
+\item $\int_{M_j}|H_j|^2\,\dd V_j\to0$, where $H_j$ is the mean curvature vector.
+\end{enumerate}
+Then $\area(M_j)\to1$, the $M_j$ converge weakly as integral currents and in Hausdorff distance to $C$, and $\max_{M_j}|\mathrm{II}|\to\infty$. If the flow starting from $L_s$ stays smoothly embedded at every finite time, all these conclusions hold for the entire flow as $t\to\infty$.
+\end{thm}
+\begin{proof}
+\textbf{Phase control.}
+Choose lifts $|\theta_j|\le\arccos c_0<\pi/2$. Since $\int_{M_j}\omega_I=1$, the areas are bounded by $1/c_0$. Under the second hypothesis, $H_j=J\nabla\theta_j$ and Cauchy--Schwarz imply $\int_{M_j}|\nabla\theta_j|\,\dd V_j\to0$. Fix $0<\epsilon<\pi/2$. By coarea choose regular values $q_j\in(\epsilon/2,\epsilon)$ so that the total boundary length of $U_j=\{\theta_j>q_j\}$ tends to zero. Regard $U_j$ as oriented integral currents. By Federer--Fleming compactness \cite{Fed}, every subsequence has a further subsequence converging weakly to an integral two-cycle $R$, whose integral homology class pairs with cohomology by integration. As $\int_{U_j}\omega_J=0$, we get $u\cdot[R]=0$. Thus \eqref{kernel} yields $\int_R\im\Omega=-v\cdot[R]=0$. Along this subsequence
+\[
+      \sin(\epsilon/2)\,\area(U_j)
+      \le\int_{U_j}\im\Omega\longrightarrow0.
+\]
+Consequently the area of $\{\theta_j\ge\epsilon\}$ tends to zero along the full sequence. Use $-\theta_j$ and $-\im\Omega$ for the negative end. Now
+$\area(M_j)-1=\int_{M_j}(1-\cos\theta_j)\,\dd V_j$.
+Letting $j\to\infty$ and then $\epsilon\to0$ gives the first hypothesis.
+
+\textbf{Classification of calibrated limits.}
+Every subsequential weak limit $R$ is now an integral cycle satisfying
+\[
+      1=\int_R\omega_I\le\mathbf M(R)\le1,\qquad
+      \int_Rp^*\rho_+=0,
+\]
+where $\mathbf M$ denotes mass and $\rho_+$ is a positive area form of total area $1$ on the base. The last equality follows from $F^2=0$. Almost every approximate tangent plane is a positive $I$-complex line. The form $p^*\rho_+$ is nonnegative on these lines and hence vanishes almost everywhere. At regular points of $p$ the lines are therefore vertical.
+
+For clarity, in product coordinates $(z,t)$ with $p=t$ and $z=x+\ii y$, the current acts by integrating the coefficient of $\dd x\wedge\dd y$ against a positive measure $\mu$. Closedness gives $\partial_x\mu=\partial_y\mu=0$ distributionally, so $\mu=\dd x\,\dd y\otimes\nu(t)$. Indeed, after pairing against a fixed test function on the base, a distribution with zero derivatives in the fibre variables is constant. At a non-atom of $\nu$, mass in a ball of radius $r$ is at most $O(r^2)\nu(B_{O(r)}(t))=o(r^2)$. Since an integral current has positive two-dimensional density almost everywhere for its mass measure, $\nu$ is purely atomic, and each plaque has positive integral multiplicity. The regular part of each fibre is connected, so multiplicity is constant along it. The finitely many critical points carry no two-dimensional mass. Every complete fibre has mass $1$, hence $R$ is one fibre of multiplicity one.
+
+\textbf{Retention of support.}
+For $M=M_j$, $x_0\in M$ and sufficiently small $r$, put $A(r)=\area(M\cap B_r(x_0))$. Choose a primitive $\lambda_I$ for $\omega_I$ on a coordinate ball of uniform radius, with a uniform $C^1$ bound. For almost every $r$ the boundary is a finite collection of smooth loops $\gamma_\ell$. On each loop subtract the constant-coefficient one-form with value $\lambda_I$ at its starting point, leaving the integral unchanged. Stokes' theorem gives
+\[
+ c_0 A(r)\le\int_{M\cap B_r(x_0)}\omega_I
+ \le D\sum_\ell\operatorname{length}(\gamma_\ell)^2
+ \le D\,A'(r)^2 .
+\]
+The last inequality follows from coarea and the gradient bound one for the restricted distance function. The constant $D$ depends only on the ambient geometry. Integrating the almost everywhere derivative bound for the monotone function $\sqrt{A(r)}$ gives $A(r)\ge c_0r^2/(4D)$.
+
+If $x_j\in M_j$ tend to $x_*$, test weak convergence against $\omega_I$ times a nonnegative cutoff supported in any small neighbourhood of $x_*$ and equal to one on a smaller ball. The area bound and $\cos\theta_j\ge c_0$ imply $x_*\in\supp R$. Conversely every neighbourhood of any point in the support eventually meets the surfaces. This gives Hausdorff convergence along the subsequence. Each $M_j$ meets $C$, so $\supp R$ meets $C$. Distinct fibres are disjoint, forcing $R=C$. Subsequence compactness gives convergence of the whole sequence.
+
+\textbf{Curvature and flow.}
+If the second fundamental forms were uniformly bounded along a subsequence, choose $x_j\in M_j$ tending to $o$. There are local graphs about $x_j$ over tangent discs of uniform radius with bounded slopes and second derivatives. Indeed, in a fixed chart Euclidean second fundamental forms are bounded as well, controlling tangent rotation by intrinsic length. Up to a uniform small length, projection to the initial tangent plane has least singular value above $1/2$. Lift radial segments from the centre. Their lifts have at most twice the segment length, and completeness gives a uniform radius. The slope and curvature bounds now give the claimed second derivative bound. A subsequence gives a $C^1$ limit graph through $o$ contained in $C$. Since $|y|=|x|^{3/2}$, its tangent plane at zero must be the $x$-plane. It yields a continuous function $y(x)$ on a disc with $y(x)^2=x^3$. Winding numbers on a small circle give an even integer equal to three, a contradiction.
+
+Along an all-time smoothly embedded flow, the phase solves the heat equation \cite[(2.5)]{TY}. The maximum principle preserves a uniform positive cosine bound. The flow stays in $\mathcal H_C$, and
+$\frac{\dd}{\dd t}\area(M_t)=-\int_{M_t}|H|^2\,\dd V_t$.
+The lower bound one for area gives a sequence of times tending to infinity satisfying the second hypothesis. Hence area tends to one along that sequence and, by monotonicity, along the entire flow. Apply the first hypothesis to every sequence of times tending to infinity.
+\end{proof}
+
+\section{The volume test in higher dimensions}\label{products}
+Theorem \ref{main} suffices to refute the universal statement. We now give examples where there are decompositions to test.
+\begin{prop}\label{alln}
+For $k\ge1$ take $E^k=(\C/(\Z+\ii\Z))^k$ with coordinates $x_j+\ii y_j$ and $P=\{y=0\}$. On the product Calabi--Yau take
+\[
+ X_k=X\times E^k,\quad
+ \omega_k=\omega+\sum_j\dd x_j\wedge\dd y_j,\quad
+ \Omega_k=\Omega\wedge\bigwedge_{j=1}^k(\dd x_j+\ii\dd y_j),\quad
+ Q_s=L_s\times P.
+\]
+For small $s$, $Q_s$ satisfies \textup{(7.2)} strictly for all decompositions with both charges nonzero, including every decomposition into almost calibrated factors. Such decompositions exist. The Hamiltonian class contains no smooth special Lagrangian.
+\end{prop}
+\begin{proof}
+For a closed oriented Lagrangian immersion $j:N\to X_k$, choose one form from each pair $\dd x_\ell,\dd y_\ell$, and wedge them in order to get an integral form $\eta$. Put
+$A_\eta=(\mathrm{pr}_X\circ j)_*([N]\frown j^*\eta)$, using the convention
+$\int_{A_\eta}\beta=\int_N j^*(\mathrm{pr}_X^*\beta\wedge\eta)$.
+The identities $(\sum_\ell\dd x_\ell\wedge\dd y_\ell)\wedge\eta=0$ and $j^*\omega_k=0$ give $u\cdot A_\eta=0$. By \eqref{kernel}, $\int_{A_\eta}\Omega=(G+2F)\cdot A_\eta\in\Z$. Expanding $\Omega_k$ gives $\int_N\Omega_k\in\Z[\ii]$. Each nonzero charge has modulus at least one. Since $Z(Q_s)=1$ and $\vol(Q_s)=\area(L_s)<2$, the strict inequality follows.
+
+For a decomposition take oriented straight circles of directions $(1,-1)$ and $(0,1)$ on the last $E$. They meet once, with phase difference $-3\pi/4$ and positive unoriented angle $\pi/4$ from the second to the first. Thus the index in \cite[(3.4)--(3.5)]{TY} is one. The oriented smoothing is a simple closed curve of class $(1,0)$ Hamiltonian isotopic to a horizontal translate. Indeed, start with a smooth isotopy to a horizontal circle by the classification of simple essential loops on a torus. If the deformation one-form has period $b(t)$, add a vertical translation at speed $b(t)$, contributing $-b(t)\dd x$ and killing the period. Translate the starting pair to arrange that the endpoint is $y=0$. Taking products with $L_s$ and the other horizontal circles realizes relative graded surgery along the common factor. The two charges are $1-\ii,\ii$ and both factors are almost calibrated.
+
+Suppose $S'$ is a connected embedded special Lagrangian of class $[Q_s]$. It has volume one. The closed form
+$\Psi=\omega_I\wedge\dd x_1\wedge\cdots\wedge\dd x_k$
+also has integral one on this class and has comass one. To see equality, project any $(k+2)$-plane onto the horizontal $x$-space. If the rank is less than $k$, the form vanishes. Otherwise complete an orthonormal basis of the two-dimensional kernel to an orthonormal basis. Up to sign the value is the product of the $k$ singular values of the projection times $\omega_I$ on the kernel basis. Equality in absolute value requires that the plane contain the whole horizontal space and that the kernel be an $I$-complex line entirely in $X$.
+
+Thus the horizontal translations are tangent and the $y_j$ are constant. By compactness $S'$ is invariant under horizontal translation, so $S'=D'\times(P+y')$ for an embedded $I$-holomorphic curve $D'$. Capping with $\dd x_1\wedge\cdots\wedge\dd x_k$ gives $[D']=F$, so $D'$ is a smooth fibre. For small $s$ this fixed $S'$ misses $Q_s$. All $Q_s$ are Hamiltonian isotopic and non-displaceable. Indeed, take the product of a disc-free and sphere-free compatible structure for $L_s$ from Section \ref{obstruct} with the standard torus structure. Spheres in the torus are constant. A disc with boundary on $P$ lifts to $\C^k$ with constant boundary imaginary part and is also constant. The energy estimate again gives a contradiction.
+\end{proof}
+The nonzero-charge qualification in this product estimate is explicit. Theorem \ref{main} needs no such qualification. The products have reducible holonomy, while the K3 in Theorem \ref{main} has full $\mathrm{SU}(2)$ holonomy.
+
+\section{An integral symplectic class and an actual point surgery}\label{polar}
+We change the ambient geometry to test the role of irrationality. Here we use only the volume condition, independently of Lemma \ref{lattice}.
+
+\begin{prop}\label{integral}
+There exists a projective K3 with an integral Kähler class and embedded graded tori of arbitrarily small phase oscillation whose Hamiltonian class has no smooth special representative. They satisfy \textup{(7.2)} strictly for all two-term decompositions with nonzero charges, including all connected embedded graded factors and all almost calibrated factors. At least one graded point surgery decomposition into connected factors exists.
+\end{prop}
+\begin{proof}
+\textbf{Periods.}
+Use the Weierstrass family of Section \ref{ambient} in structure $I_0$, omitting the addition of $p^*\rho$. We choose a member with holomorphic two-form $\sigma'$ whose real part has integral class $u'$ and imaginary part has class $v'\in\frac1{\sqrt3}H^2(X;\Z)$. For the related order-three automorphism family see \cite[Proposition 4.2 and Section 5]{AS}.
+
+The map $g:(x,y,t)\mapsto(\zeta x,y,t)$, $\zeta=e^{2\pi\ii/3}$, acts on the holomorphic two-form by $\zeta$, as seen from $\dd t\wedge\dd x/y$. The fixed set consists of the section $S$ and $y^2=b(t)$, a double cover branched in twelve points of genus five. Its Euler characteristic, the topological Lefschetz number, is $2+(2-10)=-6$. If the invariant rank in $H^2$ is $r$, each other eigenvalue has multiplicity $(22-r)/2$. Thus $2+r-(22-r)/2=-6$, giving $r=2$. The invariant space is spanned by $F,G$.
+
+Fix three ordered branch values at $0,1,\infty$ and vary the other nine, locally fixing the scalar of $b$. After local marking the periods lie in the positive open subset of $\PP(\ker(g^*-\zeta))$, of complex dimension nine. Their image contains an open set. Indeed, on a positive-dimensional local isoperiodic subfamily, local Torelli for K3 surfaces \cite[Ch.~6, Proposition 2.8]{Huy} would give locally isomorphic marked fibres preserving $F$. The complete pencil $|F|$ gives $p$ by $p_*\mathcal O_X=\mathcal O_{\PP^1}$ and the projection formula. The twelve critical values would therefore be projectively equivalent. Fixing three values leaves only finitely many possibilities up to permutations, precluding continuous variation. The constant rank theorem at a point of maximal rank now gives full rank somewhere.
+
+Write $W=\langle F,G\rangle^\perp$. Real part is a real linear isomorphism from the $\zeta$-eigenspace to $W_\R$, with inverse
+\[
+              q\longmapsto q-\frac{\ii}{\sqrt3}(2g^*q+q).
+\]
+By density one can choose a period in the open image obtained from $q\in W_\Q$. Rescale so $u'$ is integral, $v'=-(2g^*u'+u')/\sqrt3$ and $(u')^2=(v')^2=2m$ with integer $m\ge2$.
+
+\textbf{Volume gap.}
+Set $a'=G+mF=S+(m+1)F$. This class has square $2m$, intersects $S$ in $m-1>0$, a fibre in one, and any other irreducible horizontal curve positively by nonnegativity of intersections of distinct curves. Thus it is ample by Nakai--Moishezon. Rotate as in Section \ref{ambient} with final symplectic class $u'$ and volume form of class $a'-\ii v'$. Repeat Sections \ref{local} and \ref{ham} at a cusp. Again $Z(L_s)=1$ and the Hamiltonian isotopic $L_s$ converge to $C$. Any smooth special representative of class $F$ has phase zero, hence is $I_0$-holomorphic and vertical by $F^2=0$. Non-displaceability as in Section \ref{obstruct} excludes it.
+
+Now $Z$ takes integral homology into $\Z+\frac{\ii}{\sqrt3}\Z$. If two nonzero values sum to $1$, at least one has nonzero real part, so their moduli sum to at least $1+1/\sqrt3$. Since the areas tend to $1$, this gives strict \textup{(7.2)}. A connected embedded graded factor $A$ of zero charge would have class perpendicular to $u',v',a'$, hence of type $(1,1)$ for $I_0$ and perpendicular to an ample class. If nonzero, it must have square $-2$ by the Hodge index theorem, evenness and the self-intersection formula. This contradicts Riemann--Roch and ampleness. A zero class would give a nullhomologous graded torus, contrary to \cite{Sm}.
+
+\textbf{Point decomposition.}
+Choose the replacement away from the section $S$. Then $L_s$ meets the Lagrangian sphere $S$ transversely once. Let $\tau_S$ be a symplectic Dehn twist and $B=\tau_S(L_s)$. Again $B$ meets $S$ transversely once. Seidel's local model \cite[Appendix A, Propositions A.2--A.3]{Sei99} relates $\tau_S^{-1}(B)=L_s$ to an ordered surgery of $B,S$. We need Hamiltonian isotopy. As in that proof take a cotangent neighbourhood of $S$ adapted to $B$, so $B$ is a cotangent fibre disc inside it. If this gives a different model twist $\tau'_S$, use the same parametrization of the sphere and direction of twist. By uniqueness of the cotangent neighbourhood and deformation of the profile, the twists are symplectically isotopic \cite[Lemma 6.2]{Sei99}. As $H^1(X;\R)=0$, $(\tau'_S)^{-1}(B)\simeq_H\tau_S^{-1}(B)$. The local model deforms $(\tau'_S)^{-1}(B)$ to surgery while fixing the exterior. The planar profile in the fourth quadrant with axial ends rotates by $\pi/2$ to the right-angle smoothing of \cite[Section 3]{TY}. Both homology generators of the parameter torus can be placed in the exterior, since the replaced portion is a disc. The deformation one-form has zero periods at every time, so the isotopy is realized by an ambient Hamiltonian flow. Transport the grading of the result along the isotopy. Its restrictions extend across the original discs, since a lift over a disc is determined by the value at one boundary point and then agrees along the entire boundary. Thus the surgery is graded. With exterior orientation the Picard--Lefschetz formula gives $[B]=F+S$ and the other summand is $-S$. Their charges are $m,1-m$. We only claim a grading for the twisted factor, without a small oscillation bound.
+\end{proof}
+
+\section{Consequences for smooth categorical representatives}\label{cat}
+We state the categorical properties separately. None of the geometric arguments above relies on this section.
+
+In the strictly unobstructed embedded Fukaya category equip $L_s$ with grading, a spin structure, the trivial rank-one local system and the disc-free auxiliary almost complex structure of Section \ref{obstruct}. Use a Novikov field $\Lambda$. The resulting object $T$ is nonzero, with $\HF^*(T,T)\cong H^*(T^2;\Lambda)$ by the Morse model in the absence of nonconstant discs and spheres. For these objects and the Hamiltonian action see \cite[Section 5, Lemma 5.10]{SS} and \cite[Section 4.2]{SS2}.
+
+\begin{prop}\label{orth}
+Let $\cD$ be a triangulated category retaining this nonzero object. Suppose that for the geometric objects in question Hamiltonian transport gives isomorphic objects, and geometric objects of disjoint support have vanishing morphisms in all degrees. Then $T$ is orthogonal in both directions to every object supported on a closed smoothly immersed special Lagrangian. Such objects cannot split-generate $\cD$. No Bridgeland stability condition can have such representatives for all semistable objects. With local finiteness the same holds even if this is required only for stable objects.
+\end{prop}
+\begin{proof}
+Fix such an object $B$. By Lemma \ref{fibers} its support lies in finitely many smooth fibres. For sufficiently small $s$, $L_s\cap\supp B=\varnothing$. Transporting $T$ by Proposition \ref{same} gives
+$\Hom^*_{\cD}(T,B)=\Hom^*_{\cD}(B,T)=0$.
+There are no mixed Floer generators for disjoint supports, even with local systems and bounding cochains. The right orthogonal of $T$ is closed under shifts, cones and direct summands, and excludes $T$ since $\id_T\ne0$. If it contained all semistables, a finite Harder--Narasimhan filtration would put $T$ in it. Under local finiteness each semistable has a finite filtration by stable factors of the same phase, yielding the last claim.
+\end{proof}
+
+There is also a numerical test. Use $\alpha=-1/2$ in Joyce \cite[Definition 3.4]{Joy}. Assume that each nonzero end term being tested has a nonempty geometric representative with phase in $(-\pi/2,\pi/2)$, an integral fundamental cycle and zero symplectic period. Assume the geometric charge is additive on triangles. Each such object has positive integral charge by \eqref{charge}. Since $Z(T)=1$, there is no triangle $A\to T\to B\to A[1]$ with both end terms nonzero and in this phase window. Thus the stability test holds without first establishing an abelian heart.
+
+\begin{cor}\label{support}
+Suppose a geometric enlargement permits singular special representatives for $T$ and preserves integral homology class, Hamiltonian transport invariance and vanishing of morphisms for disjoint supports. If geometric support equals support of the associated calibrated integral cycle, that cycle must be $C$ with multiplicity one.
+\end{cor}
+\begin{proof}
+Since $Z(T)=1$, the cycle is $\omega_I$-calibrated with mass one. The classification in Theorem \ref{compact} used only closedness, integrality, mass, calibration and intersection zero with $F$. Thus the support is an entire fibre. Any fibre other than $C$ misses a sufficiently small $L_s$, forcing $\Hom(T,T)=0$, a contradiction.
+\end{proof}
+
+\paragraph{Distinct objects on one support.}
+Use a Novikov field with complex coefficients. Vary the unitary rank-one system $\xi:\Z^2\to U(1)$ on a fixed $L_s$, writing $T_\xi$ for the objects. In any enlargement retaining these objects and their Floer groups,
+\[
+ \HF^*(T_\xi,T_\eta)=H^*(T^2;\xi^\vee\otimes\eta)=0\qquad(\xi\ne\eta).
+\]
+Use the Morse model with local coefficients for the same disc-free structure. One circle factor has monodromy $z\ne1$, so its cellular differential $z-1$ is invertible, making the tensor product contractible. These nonzero objects are pairwise nonisomorphic and all have charge one. If all admit special representatives as in Corollary \ref{support}, uncountably many isomorphism classes must be realized on the same multiplicity-one cusp. Its smooth locus is a sphere minus one point, so ordinary rank-one local systems there cannot distinguish them. This places no restriction on unspecified bounding cochains or additional data at the cusp.
+
+\paragraph{Scope.}
+Joyce's Conjecture 3.2(c) \cite{Joy} allows genuinely singular special Lagrangians. The cusp $C$ is a phase-zero calibrated integral current and is the limit in Proposition \ref{same}. It cannot be parametrized by a closed smooth special Lagrangian immersion. A categorical object on this singular support is still possible. We have neither identified this current with a specific Fukaya object nor refuted the conjecture admitting general singular representatives, flow with surgery, or Li's exact Stein formulation \cite[Section 5]{Li}.
+
+\begingroup
+\let\small\footnotesize
+\linespread{1.0}
+\input{references}
+\endgroup
+\end{document}

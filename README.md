@@ -1,0 +1,59 @@
+# Thomas–Yau 原始光滑猜想的 K3 反例候选
+
+**A proposed K3 counterexample to the smooth Thomas–Yau conjectures**
+
+2026 年 12 月 24 日 · 研究手稿 · Codex 撰写和自审 · 尚未经独立同行评审
+
+[中文修订稿](counterexample-zh.pdf) · [English manuscript](counterexample-en.pdf) · [逐项复核记录](review-zh.md) · [文献检索与版本对照](status-zh.md)
+
+The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/0104196#page=25) and Thomas–Yau’s [Conjecture 7.3](https://arxiv.org/pdf/math/0104197#page=25) for smooth graded Lagrangians, with the original connected sums and ambient Hamiltonian isotopy. It constructs embedded tori on a projective K3 surface in one Hamiltonian class, with phase oscillation tending to zero. The proposed obstruction excludes every smooth special representative in that class. The calibrated limit is a cuspidal fibre. Conjectures allowing singular representatives remain outside this conclusion.
+
+## 主张与证明位置
+
+定理 1 针对两条全称命题。第一条主张稳定性推出同一哈密顿同位类中存在光滑特殊拉格朗日。第二条主张通过全体分解的相位检验或体积检验就会全时光滑流动并收敛到该类中的特殊代表。证明只需一个符合前提却没有相应代表的例子。中英文稿的定理、命题与节号一致。
+
+| 位置 | 论证任务 |
+|---|---|
+| 第 1、2 节 | 核对原文量词，在射影 K3 上构造辛形式与全纯体积形式。主例的辛类无理。 |
+| 第 3、4 节 | 使尖点平滑的两条实周期逐时消失，给出同一哈密顿同位类中的光滑嵌入环面。 |
+| 第 5 节 | 用引理 5、6 排除所有原文意义的分次连通和，包括多个交点、干净相交圆周和不连通因子。另给两项中心荷均非零时的独立体积下界。 |
+| 第 6 节 | 列出光滑候选，利用固定光滑纤维的不可移位性排除同位。第 6.3 节专门比较 Neves 的结果。 |
+
+## 结论的边界
+
+- 第 7 节关于尖点极限和曲率的结论以流在所有有限时刻保持光滑嵌入为前提。没有断言显式初值必在有限时间形成奇点。
+- 第 8、9 节构造实际存在分解的补充例子。体积估计要求两项中心荷均非零。定理 1 没有这一额外假设。
+- 第 10 节单独列出范畴假设。校准尖点的存在与光滑代表的缺失可以同时成立。允许一般奇异代表的 Joyce 猜想、带手术的流和唯一性问题均未由主反例解决。
+
+## 复核材料
+
+- [演算脚本](checks/check.py)和[输出](checks/verification.txt)检查加权坐标、交叉格、四元数恒等式和实周期积分。
+- [手术组合枚举](checks/surgery.py)和[输出](checks/surgery-results.txt)检查至多三个手术部位的 44,422 个组合模型。任意有限个部位的证明在引理 6 中。枚举和数值计算都只作辅助核对。
+- [arXiv 检索式](checks/arxiv-queries.tsv)、[候选文献](checks/arxiv-search.tsv)和[GitHub 文件命中记录](checks/github-search.tsv)保存查询数据。不同查询可能重叠，检索局限见[文献报告](status-zh.md)。
+
+## 从源码编译
+
+使用含 XeLaTeX、ctex、xeCJK、amsmath、mathtools、enumitem、lastpage、fancyhdr 和 bookmark 等常用包的 TeX Live。中文用 Noto Serif CJK SC、Noto Sans CJK SC 和 Noto Sans Mono CJK SC 字体。以下为从解压目录执行的 Bash 命令。
+
+```bash
+mkdir -p build
+(
+    cd source
+    for lang in zh en
+    do
+        for pass in 1 2 3
+        do
+            xelatex -halt-on-error -output-directory=../build "counterexample-$lang.tex" || exit 1
+        done
+    done
+)
+```
+
+演算脚本需要 Python 3、SymPy 和 mpmath。组合枚举只需 Python 3 标准库。安装依赖后，两者均可离线运行。
+
+```bash
+python3 checks/check.py
+python3 checks/surgery.py
+```
+
+英文与中文稿共用参考文献。包中没有复制第三方论文全文。
