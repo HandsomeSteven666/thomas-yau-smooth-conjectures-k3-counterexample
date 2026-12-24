@@ -10,6 +10,10 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 ## 允许奇异代表的后续研究
 
+**最新研究**　[K3 尖点的内在参数与整体 Fukaya 对象](joyce-intrinsic-zh.pdf) · [逐项自审、假设和文献](intrinsic-review-zh.md) · [LaTeX 源码](source/joyce-intrinsic-zh.tex)
+
+新稿在明确列出的光滑 Floer 输入下，由带局部代数特征的 II 型纤维构造整体同构类，比较不同填充和辅助结构。在纤维生成的厚子范畴内构造稳定条件。第 8 节证明在带支撑模型中非零幂等元可在某条纤维的限制中被检测。从该限制得到纤维对象的非零态射仍缺少局部定理。尚未证明整个环境范畴的生成或一般 Joyce 猜想。
+
 [尖点与 Fukaya 对象](joyce-cusp-zh.pdf) · [多重覆盖与三元组唯一性](joyce-covers-zh.pdf) · [证明审查和检索记录](joyce-review-zh.md)
 
 续稿第 6 节用局部正合填充和 Hofer 完备化实现原环面对象。第 10 节证明同类中面积趋于校准下界的光滑嵌入代表列有唯一的尖点积分流极限。独立短札给出 Joyce 注 3.3(ii) 所讨论的非同构多重覆盖。它们只排除保留覆盖映射的几何三元组唯一性。一般奇异代表存在性和积分流唯一性仍未解决。
@@ -33,6 +37,7 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 ## 复核材料
 
+- [尖点代数核对](checks/intrinsic-check.py)和[输出](checks/intrinsic-verification.txt)检查五张图、混合复形、形式提升和幂零参数。另见[本轮文献核查](intrinsic-review-zh.md)。
 - [演算脚本](checks/check.py)和[输出](checks/verification.txt)检查加权坐标、交叉格、四元数恒等式和实周期积分。
 - [手术组合枚举](checks/surgery.py)和[输出](checks/surgery-results.txt)检查至多三个手术部位的 44,422 个组合模型。任意有限个部位的证明在引理 6 中。枚举和数值计算都只作辅助核对。
 - [arXiv 检索式](checks/arxiv-queries.tsv)、[候选文献](checks/arxiv-search.tsv)和[GitHub 文件命中记录](checks/github-search.tsv)保存查询数据。不同查询可能重叠，检索局限见[文献报告](status-zh.md)。
@@ -45,7 +50,7 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 mkdir -p build
 (
     cd source
-    for paper in counterexample-zh counterexample-en joyce-cusp-zh joyce-covers-zh
+    for paper in counterexample-zh counterexample-en joyce-cusp-zh joyce-covers-zh joyce-intrinsic-zh
     do
         for pass in 1 2 3
         do
@@ -55,12 +60,13 @@ mkdir -p build
 )
 ```
 
-三个脚本可在装有 SymPy 和 mpmath 的 Python 3.10 以上环境中离线运行。手术枚举只用标准库。
+四个脚本可在装有 SymPy 和 mpmath 的 Python 3.10 以上环境中离线运行。手术枚举只用标准库。
 
 ```bash
 python3 checks/check.py
 python3 checks/surgery.py
 python3 checks/joyce-check.py
+python3 checks/intrinsic-check.py
 ```
 
 英文与中文稿共用参考文献。包中没有复制第三方论文全文。

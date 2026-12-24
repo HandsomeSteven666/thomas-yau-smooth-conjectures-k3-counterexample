@@ -1,0 +1,7 @@
+Five cyclic relations and five affine presentations agree over Q(a,b).
+Two missing points of the first three charts verified in (t1,t2,t4).
+Five-chart coverage and point counts checked in nine prime fields.
+Mixed Koszul signs, determinant and contracting homotopies verified.
+Cancellation preserves the residual two-equation system.
+Four nonlinear lift examples pass modulo q^18.
+A finite-length change of coordinates commutes with a quotient map.
