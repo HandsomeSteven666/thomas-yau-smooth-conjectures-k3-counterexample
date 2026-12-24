@@ -1,0 +1,32 @@
+\section{问题、系数与几何范围}\label{scope}
+设 $\pi:(X,I)\to B=\PP^1$ 为 \cite[第 2 节]{First} 的椭圆 K3。具体从有截面 $S_0$ 的
+$y^2=x^3+b(t)$ 出发，$b$ 是 $\mathcal O(12)$ 的一个有十二个单零点的截面。用
+\[
+      \sigma=\sigma_0+\sqrt3\,\pi^*\rho,\qquad
+      \omega=\re\sigma=\omega_J,\quad \omega'=\im\sigma=\omega_K,\quad
+      \Omega=\omega_I-\ii\omega_K .
+\]
+$\sigma_0$ 是原全纯二形式，$\rho$ 是避开奇值且积分为一的光滑二形式，$I$ 是以 $\sigma$ 为全纯二形式的新复结构。$I,J,K$ 为同一超凯勒度量的三个复结构，$\omega$ 为所研究的辛形式，$\Omega$ 为 $(X,J)$ 的全纯二形式。$\pi$ 对 $I$ 全纯，在奇值附近仍是原模型。纤维 $Y_b$ 的带向类为 $F$，$\int_F\Omega=1$，各纤维都是相位零的特殊拉格朗日积分流。有下列整周期性质
+\begin{equation}\label{Ker}
+ A\in H_2(X;\Z),\quad \int_A\omega=0\quad\Longrightarrow\quad
+           F\cdot A=0,\qquad \int_A\omega'=0 .
+\end{equation}
+原形式的复周期非零时只要避开使实部抵消 $\sqrt3\,F\cdot A$ 的至多两个角。对所有整类同时避开可数集便得 \eqref{Ker}。记 $B^\circ$ 为正则值集。
+
+特别地，每个连通、可定向、闭嵌入的拉格朗日面 $L$ 都是环面。因为 $[L]$ 由 \eqref{Ker} 在 $I$ 下为 $(1,1)$ 类，垂直于 $F$，所以 $[L]^2=-\chi(L)\le0$。平方 $-2$ 时 Riemann--Roch 给 $\pm[L]$ 之一为有效类。有效曲线垂直于纤维必垂直地包含在若干纤维中，而各纤维既约约化，所得类的平方为零，矛盾。于是 $[L]^2=0$，由 Hodge 指标定理及 $F\cdot S_0=1$ 得 $[L]\in\Z F$。单凭此处的计算还允许零类和任意整数倍。
+
+令 $\Lambda$ 为复系数实指数的通用 Novikov 域，级数 $\sum c_rq^r$ 要求每个实数上界以下只有有限个非零项。$\val$ 为最低指数，$\val(0)=+\infty$，$\LL=\Lambda_{\ge0}$，$\mm=\Lambda_{>0}$，$U=\LL^\times$，$\res$ 表示模 $\mm$。$\Lambda$ 完备且代数闭 \cite{Nov}。用
+\[
+      R\widehat\otimes\LL
+       =\big\{\sum_{r\ge0}c_rq^r:\ c_r\in R,\
+                 \text{每个有限上界内支撑有限}\big\}
+\]
+表示复代数 $R$ 的逐指数完备化。一个带局部系数的光滑标签含分次、相应取向、Spin 结构及第 \ref{an} 节的辅助结构。主论证先用秩一 $U$ 值局部系统。每个连通对象的辅助结构可独立选取。记 $\Ord$ 为普通光滑 $A_\infty$ 范畴，$\cF_K$ 为 \cite{AGV} 在紧子集 $K$ 上的带支撑模型，
+\[
+       \cD_{\rm cl}=H^0\Tw^\pi(\Ord),\qquad
+       \cD_X=H^0\Tw^\pi(\cF_X\otimes_{\LL}\Lambda).
+\]
+$\Tw^\pi$ 表示有限扭曲复形的幂等完备化。复形均用上指标，$C[k]^j=C^{j+k}$。态射上同调 $\HF^*$ 取所有次数。取 \cite[定义 2.20]{Joy} 的相位和分次约定。若正角从源到靶为 $\gamma_1,\gamma_2\in(0,\pi)$，则交点次数为
+$(\gamma_1+\gamma_2+\theta_{\rm source}-\theta_{\rm target})/\pi$。对弦用时间一流推前源及其相位。这样 $[1]$ 把相位提升增加 $\pi$，从移位后的源出发的次数增一，以移位后的对象为靶则减一。与相反顺序的条带约定比较时，互换标签及正角，局部系统取对偶，相应反范畴的移位也取反。两条相位零的横交全纯曲线无论先后次序均给一次交点。
+
+所有厚生成和稳定性断言都指定所指范畴。带支撑模型的完备化顺序、所用生成元与允许的奇异数据将在下文分开说明。

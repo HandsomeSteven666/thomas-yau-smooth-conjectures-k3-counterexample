@@ -1,0 +1,60 @@
+\section{一个孤立探测点已经足够}\label{isolated}
+固定一张探测图 $P$ 和特征 $z_0\in U^2$，$G=P(z_0)$。对一个光滑端 $L$，普通
+$\CF(P(z),L)$ 是 $T=\Lambda\langle z_1^{\pm1},z_2^{\pm1}\rangle$ 上有界有限自由复形。非零导出纤维集是有限个上同调模支撑的并，亦可用微分秩条件给出。若 $z_0$ 在此支撑中且该支撑在 $z_0$ 处的局部环为零维，称为孤立探测点。这里的孤立性是解析代数意义的，单凭全不连通的赋值拓扑不能判断。
+\subsection{形式源与一次比较}
+设
+\[
+    R=\widehat T_{z_0}=\Lambda[[s_1,s_2]],\quad
+    s_i=z_i/z_{0i}-1,\quad \kk=R/(s_1,s_2).
+\]
+普通模型从源 $P(z_0(1+s))$ 到各标签的 Floer 复形给出协变函子
+\[
+                         Q_G:\cD_{\rm cl}\longrightarrow\Perf(R) .
+\]
+具体取右 Yoneda 嵌入的变动源求值，态射串的分量是在该源之后接上输入串作高乘法，符号用悬移约定。因为每个能量界内只有有限多个多边形，先在 $T$ 上定义再形式完备化即可。取上同调单位给幺函子。也可对每个标签在闭点处检查其单位的作用，再用形式 Nakayama 和幂等性。锥送到矩阵锥，直和因子用目标的幂等完备性。只在本节的分类部分需要普通光滑端之间的这个函子。
+
+\begin{lem}[点的完全比较]\label{compare}
+有 $K=Q_G(G)\iso\kk[-2]$。对 $M\in\cD_{\rm cl}$、$N\in\thick(G)$，
+\[
+ \Hom^*(N,M)\longrightarrow
+            \Hom^*_{\Perf(R)}(Q_G(N),Q_G(M))
+\]
+是同构。$Q_G$ 给出 $\thick(G)\simeq\Perf_0(R)$，其中下标表示全部上同调有有限长度。若 $L$ 是光滑端，反方向
+$\Hom^*(L,G)\to\Hom^*(Q_G(L),K)$ 也是同构。
+\end{lem}
+\begin{proof}
+消去 $K$ 中的单位主元，因引理 \ref{self} 得最小复形
+\[
+                  R\xrightarrow{(a,b)^t}R^2\xrightarrow{(c,d)}R
+                       \qquad(0,1,2).
+\]
+对源特征取一阶变化，连接映射为相应一次类的外乘带反变号。这由引理 \ref{self} 和 $\Hom(E,E')=E^\vee\otimes E'$ 得到。故 $a,b$ 的线性部独立，它们是正则参数。$ca+db=0$ 给 $(c,d)=w(-b,a)$，乘法第二步的线性部非零，故 $w$ 为单位。于是 $K$ 是所称 Koszul 复形。
+
+对任意完美 $Q$，取纤维后在 $1_G\in H^0(\kk\otimes_R^{\mathbf L}K)$ 上求值，给同构
+\begin{equation}\label{evaluate}
+       H^*\RHom_R(K,Q)\xrightarrow{\ \sim\ }
+                        H^*(\kk\otimes_R^{\mathbf L}Q).
+\end{equation}
+的确 $K^\vee$ 是 $\kk$ 的自由分解，该求值是其增广乘非零常数再张量 $Q$。对 $Q=Q_G(M)$，自然映射后接此式为 $f\mapsto f1_G$，故从 $G$ 出发的比较是同构。对第一变量取移位、锥和直和因子扩张即得断言。全忠实且幂等完备，像为 $\kk$ 的厚闭包，有限长度模的组成列和上同调截断给出 $\Perf_0(R)$。
+
+对反方向，若非零 $y\in\HF^p(L,G)$ 映为零，式 \eqref{duality} 给 $x\in\HF^{2-p}(G,L)$ 使 $yx\ne0$，违反刚证的 $G$ 到自身的单射性。又
+\[
+ \dim_\Lambda\Hom^p(Q_G(L),K)
+   =\dim_\Lambda H^{2-p}(\kk\otimes_R^{\mathbf L}Q_G(L))
+   =\dim_\Lambda\HF^p(L,G),
+\]
+第一式直接对有限自由代表取对偶，第二式用式 \eqref{duality}。故反向也为同构。
+\end{proof}
+
+\begin{prop}[孤立点的刚性]\label{simple}
+若连通秩一光滑端 $L$ 有一个孤立探测点 $G$，则 $L\simeq G[d]$，其中 $d\in\Z$ 唯一，且 $\Sigma(L)=\{G\}$。
+\end{prop}
+\begin{proof}
+$Q=Q_G(L)$ 非零且所有上同调为有限长度模，由支撑的局部维数、Noether 性和完备化平坦性可知。若其最低、最高非零次数为 $i<j$，取复合
+\[
+ Q\to H^j(Q)[-j]\to\kk[-j]\to H^i(Q)[-j]\to Q[i-j].
+\]
+中间用非零顶部商与非零底部子模，此复合在 $H^j$ 上非零。它经过 $K$ 的移位，故由引理 \ref{compare} 可把两半分别提升。得到非零的负次自态射，与引理 \ref{self} 矛盾。
+
+于是只剩一个模 $M$。若其长度大于一，取非零的 $M\twoheadrightarrow\kk\hookrightarrow M$，得到非零且秩一的自同态。同样经 $K$ 提升，必须是标量，不可能。因此 $Q$ 为 $K$ 的一个移位。把同构和逆分别提升，复合在 $G$ 的移位上为恒等，在 $L$ 上为标量且像为恒等，故也是恒等。由自态射有界和式 \eqref{orthog} 得唯一性。此证明只在两个光滑端之间使用对偶，未用环境心或其稳定对象。
+\end{proof}

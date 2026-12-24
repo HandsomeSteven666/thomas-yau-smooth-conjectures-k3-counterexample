@@ -1,0 +1,15 @@
+Topological energy = geometric energy + curvature (one Darboux pair)
+Moving graph primitive and both sweeping-area cancellations
+Order five action, twelve simple zeros, cusp form and operator identity
+Nilpotent fifth-power and square-zero conjugacy examples in sizes 2..9
+Moving lower and upper precision cuts under a negative shift: 3402
+Tests over the two-variable ring at r=1..7
+  tensor with J_(p,q): total length 4 min(p,r) min(q,r)
+  tensor with R/(x): 2r ; tensor with R: r^2
+  perfect multiplication trace pairing on each J_r
+Truncation maps and multiplication by x^r in 64 inverse-system diagrams
+Noncommutative telescoping identities for binary words of lengths 2..10: 2044
+arXiv queries / versioned records / PDF headers: 19 239 18
+GitHub query-organization pairs / distinct visible URLs: 37 238
+Other response records / explicit HTTP errors: 52 2
+Finite checks passed. No geometric claim was tested by this script.

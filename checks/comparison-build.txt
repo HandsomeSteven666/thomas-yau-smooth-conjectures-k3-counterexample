@@ -1,0 +1,6 @@
+PDF SHA-256 2fbfedc5fce1ab3767afc238a4f454c8327ff441e54fde6817ebcc03603e47af
+XeLaTeX passes: 3. No warnings, missing characters or box messages in final log.
+Pages: 61 Section bookmarks: 21 Consecutive numbered result labels: 61
+Resolved internal links: 514 arXiv links: 16
+Page numbering, text bounds and replacement-character checks passed.
+Build checks only. None of these checks certifies any theorem.
