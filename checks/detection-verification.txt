@@ -1,0 +1,9 @@
+Ordered path coalgebra, square zero and coderivation, strings checked 1023
+Positive Cech lengths, sharp nilpotence indices 1 and 5
+Koszul differential and contracting homotopies for the two parameters
+All 25 type-II coordinate restrictions are Laurent polynomials
+Open-left energy windows, eventual membership samples 944
+Upper chord gap tending to zero, 60 enlarged-radius lower bounds
+Moving-source action, derivative of K equals theta
+Conical Hessian coefficients 6/25 and 6/5
+Search tables have the stated numbers of rows and fields

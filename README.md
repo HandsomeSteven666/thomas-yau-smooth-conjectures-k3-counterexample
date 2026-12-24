@@ -10,9 +10,13 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 ## 允许奇异代表的后续研究
 
-**最新研究**　[K3 尖点的内在参数与整体 Fukaya 对象](joyce-intrinsic-zh.pdf) · [逐项自审、假设和文献](intrinsic-review-zh.md) · [LaTeX 源码](source/joyce-intrinsic-zh.tex)
+**最新研究**　[从纤维限制到 Floer 检测与厚生成](joyce-detection-zh.pdf) · [证明依赖、未解决环节及检索](detection-review-zh.md) · [LaTeX 源码](source/joyce-detection-zh.tex)
 
-新稿在明确列出的光滑 Floer 输入下，由带局部代数特征的 II 型纤维构造整体同构类，比较不同填充和辅助结构。在纤维生成的厚子范畴内构造稳定条件。第 8 节证明在带支撑模型中非零幂等元可在某条纤维的限制中被检测。从该限制得到纤维对象的非零态射仍缺少局部定理。尚未证明整个环境范畴的生成或一般 Joyce 猜想。
+新稿接续前稿定理 19。定理 13 给出无需环境稳定条件的孤立点分裂与生成判据。定理 17 处理只在尖点纤维上有探测支撑的光滑端。命题 18、20 用 K3 周期排除两类正维支撑的几何数据。定理 26 在额外的单对 Floer 比较和正则族输入下推出指定纤维的幂等元检测和厚生成。这些输入在同一带支撑模型内的实现仍需核实。一般 Joyce 猜想尚未解决。
+
+[K3 尖点的内在参数与整体 Fukaya 对象](joyce-intrinsic-zh.pdf) · [逐项自审、假设和文献](intrinsic-review-zh.md) · [LaTeX 源码](source/joyce-intrinsic-zh.tex)
+
+前稿在明确列出的光滑 Floer 输入下，由带局部代数特征的 II 型纤维构造整体同构类，比较不同填充和辅助结构。在纤维生成的厚子范畴内构造稳定条件。第 8 节证明在带支撑模型中非零幂等元可在某条纤维的限制中被检测。本轮研究从这个限制出发。
 
 [尖点与 Fukaya 对象](joyce-cusp-zh.pdf) · [多重覆盖与三元组唯一性](joyce-covers-zh.pdf) · [证明审查和检索记录](joyce-review-zh.md)
 
@@ -37,6 +41,7 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 ## 复核材料
 
+- [检测与生成的代数核对](checks/detection-check.py)和[输出](checks/detection-verification.txt)检查有序串、Koszul 复形、五图函数、作用窗口和移动交点公式。
 - [尖点代数核对](checks/intrinsic-check.py)和[输出](checks/intrinsic-verification.txt)检查五张图、混合复形、形式提升和幂零参数。另见[本轮文献核查](intrinsic-review-zh.md)。
 - [演算脚本](checks/check.py)和[输出](checks/verification.txt)检查加权坐标、交叉格、四元数恒等式和实周期积分。
 - [手术组合枚举](checks/surgery.py)和[输出](checks/surgery-results.txt)检查至多三个手术部位的 44,422 个组合模型。任意有限个部位的证明在引理 6 中。枚举和数值计算都只作辅助核对。
@@ -50,7 +55,7 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 mkdir -p build
 (
     cd source
-    for paper in counterexample-zh counterexample-en joyce-cusp-zh joyce-covers-zh joyce-intrinsic-zh
+    for paper in counterexample-zh counterexample-en joyce-cusp-zh joyce-covers-zh joyce-intrinsic-zh joyce-detection-zh
     do
         for pass in 1 2 3
         do
@@ -60,13 +65,14 @@ mkdir -p build
 )
 ```
 
-四个脚本可在装有 SymPy 和 mpmath 的 Python 3.10 以上环境中离线运行。手术枚举只用标准库。
+五个脚本可在装有 SymPy 和 mpmath 的 Python 3.10 以上环境中离线运行。手术枚举只用标准库。
 
 ```bash
 python3 checks/check.py
 python3 checks/surgery.py
 python3 checks/joyce-check.py
 python3 checks/intrinsic-check.py
+python3 checks/detection-check.py
 ```
 
 英文与中文稿共用参考文献。包中没有复制第三方论文全文。
