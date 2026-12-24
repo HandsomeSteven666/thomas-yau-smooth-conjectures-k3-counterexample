@@ -8,6 +8,12 @@
 
 The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/0104196#page=25) and Thomas–Yau’s [Conjecture 7.3](https://arxiv.org/pdf/math/0104197#page=25) for smooth graded Lagrangians, with the original connected sums and ambient Hamiltonian isotopy. It constructs embedded tori on a projective K3 surface in one Hamiltonian class, with phase oscillation tending to zero. The proposed obstruction excludes every smooth special representative in that class. The calibrated limit is a cuspidal fibre. Conjectures allowing singular representatives remain outside this conclusion.
 
+## 允许奇异代表的后续研究
+
+[尖点与 Fukaya 对象](joyce-cusp-zh.pdf) · [多重覆盖与三元组唯一性](joyce-covers-zh.pdf) · [证明审查和检索记录](joyce-review-zh.md)
+
+续稿第 6 节用局部正合填充和 Hofer 完备化实现原环面对象。第 10 节证明同类中面积趋于校准下界的光滑嵌入代表列有唯一的尖点积分流极限。独立短札给出 Joyce 注 3.3(ii) 所讨论的非同构多重覆盖。它们只排除保留覆盖映射的几何三元组唯一性。一般奇异代表存在性和积分流唯一性仍未解决。
+
 ## 主张与证明位置
 
 定理 1 针对两条全称命题。第一条主张稳定性推出同一哈密顿同位类中存在光滑特殊拉格朗日。第二条主张通过全体分解的相位检验或体积检验就会全时光滑流动并收敛到该类中的特殊代表。证明只需一个符合前提却没有相应代表的例子。中英文稿的定理、命题与节号一致。
@@ -39,21 +45,22 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 mkdir -p build
 (
     cd source
-    for lang in zh en
+    for paper in counterexample-zh counterexample-en joyce-cusp-zh joyce-covers-zh
     do
         for pass in 1 2 3
         do
-            xelatex -halt-on-error -output-directory=../build "counterexample-$lang.tex" || exit 1
+            xelatex -halt-on-error -output-directory=../build "$paper.tex" || exit 1
         done
     done
 )
 ```
 
-演算脚本需要 Python 3、SymPy 和 mpmath。组合枚举只需 Python 3 标准库。安装依赖后，两者均可离线运行。
+三个脚本可在装有 SymPy 和 mpmath 的 Python 3.10 以上环境中离线运行。手术枚举只用标准库。
 
 ```bash
 python3 checks/check.py
 python3 checks/surgery.py
+python3 checks/joyce-check.py
 ```
 
 英文与中文稿共用参考文献。包中没有复制第三方论文全文。

@@ -1,0 +1,4 @@
+Double covers: different sheet permutations, HD=PH, HP=DH, H^2=2I.
+Sevenfold covers: group order 168, both transitive, no equivariant bijection among 7! maps.
+Incidence intertwiner: all 168 group elements checked, N^t N=2I+J, |det N|=24.
+Cusp primitive: d lambda=dX wedge dY, vanishing on the cusp, weight 5.

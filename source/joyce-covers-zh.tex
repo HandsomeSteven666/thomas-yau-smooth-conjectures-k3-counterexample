@@ -1,0 +1,144 @@
+% !TeX program = xelatex
+\documentclass[11pt,UTF8,fontset=none,scheme=plain]{ctexart}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\newcommand{\hdr}{特殊拉格朗日覆盖与三元组唯一性}
+\newcommand{\ftr}{研究续稿\quad 2026 年 12 月 24 日\quad ·\quad 未经同行评审}
+\input{common}
+\hypersetup{pdftitle={Joyce 猜想 3.2(c) 中的多重覆盖问题}}
+\ctexset{section={format=\large\sffamily\bfseries\color{deepblue},beforeskip=13pt,afterskip=6pt},
+subsection={format=\normalsize\sffamily\bfseries\color{accent},beforeskip=9pt,afterskip=4pt}}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proof}[1][\proofname]{\par\noindent{\bfseries #1}\quad\pushQED{\qed}\ignorespaces}
+\renewcommand{\endproof}{\popQED\par}
+\linespread{1.12}
+\newcommand{\Fuk}{\mathrm{Fuk}}
+\newcommand{\CF}{\mathrm{CF}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\oscH}{\operatorname{osc}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\LL}{\Lambda_0}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\cone}{\operatorname{Cone}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cW}{\mathcal W}
+\begin{document}
+\noindent{\color{accent}\sffamily\small 辛几何与表示论\enspace / \enspace 独立短札}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\LARGE Joyce 猜想 3.2(c) 中的多重覆盖问题}\par
+\vspace{5pt}
+\noindent{\large 两个不同的连通特殊拉格朗日浸入如何给出同一个 Fukaya 对象}\par
+\vspace{8pt}\hrule\vspace{8pt}
+
+\noindent\textbf{摘要}\quad Joyce 在注 3.3(ii) 提出，两个不同的多重覆盖可能给出同一个半稳定对象。我们在紧 K3 曲面上给出这样的例子。第一对是二重覆盖，配秩一局部系统，所得对象甚至只有标量自同态。第二对是七重覆盖，两边局部系统均平凡。全部覆盖连通，都用零边界上链。这排除把有限覆盖当作不同浸入而要求几何三元组唯一的解释。每对诱导同一个校准积分流，故不排除同一条注中建议的弱唯一性。本札独立于椭圆 K3 尖点构造。
+
+\section{精确的结论}
+Joyce \cite[定义 2.18、猜想 3.2、注 3.3(ii)]{Joy} 考虑带分次、Spin 结构、秩一局部系统 $E$ 和边界上链 $b$ 的代表。猜想 3.2(b) 要求特殊拉格朗日对象属于对应相位的切片，(c) 要求切片中每个同构类有唯一的特殊代表，允许浸入和奇异。作者在 (c) 开头写明 “Dubious, probably false as stated.”，并在注中单独讨论多重覆盖的歧义。
+
+本文的几何等价指存在定义域的微分同胚，使到固定环境的两个浸入交换，且匹配分次、Spin 结构和局部系统。边界上链可再取规范等价。下文在检验局部系统之前就已排除了这样的微分同胚。考虑含有嵌入对象之无分支有限覆盖的扩充，覆盖的 Floer 运算按边界提升定义，见第 \ref{floer} 节。这种覆盖自交是干净的。只允许横交双点的范畴不自动包含这些对象。
+
+\begin{thm}\label{covers}
+存在紧 Calabi--Yau 二维流形 $M$ 和其中的光滑嵌入、相位为零的特殊拉格朗日曲面 $B$，使下述断言对 $d=2,7$ 均成立。存在两个连通 $d$ 重无分支覆盖 $p_i:B_i\to B$，配秩一复局部系统 $E_i$，使得
+\begin{enumerate}
+\item 两个复合浸入 $B_i\xrightarrow{p_i} B\hookrightarrow M$ 不可由重参数化互相得到。
+\item 取拉回分次和 Spin 结构，两者皆无障碍，且 $(B_1,E_1,0)$ 与 $(B_2,E_2,0)$ 在 Fukaya 上同调范畴中同构且非零。
+\item $d=2$ 时，零次自态射代数为 Novikov 域 $\Lambda$。$d=7$ 时，可令两局部系统均平凡。
+\end{enumerate}
+故对上述包含覆盖的扩充，猜想 3.2(b) 与 (c) 的几何三元组唯一性不能同时成立。此矛盾无需先证明该范畴上存在稳定条件。
+\end{thm}
+
+\section{几何和 Floer 计算}\label{floer}
+取 Fermat 四次曲面 $M\subset\PP^3$，以 $I$ 记其复结构，取坐标超平面截面 $B$。$M$ 是 K3 曲面，$B$ 为光滑连通平面四次曲线，由伴随公式知亏格三。取超凯勒度量及四元数组 $I,J,K$。令
+\[
+ J_\alpha=\cos\alpha\,J+\sin\alpha\,K,\qquad
+ K_\alpha=I J_\alpha,\qquad
+ \Omega_\alpha=\omega_I-\ii\omega_{K_\alpha}.
+\]
+对复结构 $J_\alpha$ 与辛形式 $\omega_{J_\alpha}$，$\Omega_\alpha$ 是归一化全纯体积形式。因为 $B$ 为 $I$-复曲线，$\omega_J,\omega_K$ 拉回为零，$\omega_I$ 在其上为面积形式。故 $B$ 及每个正向有限覆盖均为相位零的特殊拉格朗日。闭定向曲面有 Spin 结构，固定 $B$ 上的一种。
+
+可选 $\alpha$ 使得没有边界在 $B$ 上的非常值 $J_\alpha$-全纯盘，也没有非常值 $J_\alpha$-全纯球。事实上 $\omega_J,\omega_K$ 给出相对上同调类，对 $A\in H_2(M,B;\Z)$ 记两周期为 $a,b$。非常值全纯盘或球必须满足
+\[
+            a\cos\alpha+b\sin\alpha>0,\qquad
+            -a\sin\alpha+b\cos\alpha=0 .
+\]
+第二式来自 $\omega_{K_\alpha}$ 在 $J_\alpha$ 复直线上为零。每个类至多排除一个模 $2\pi$ 的角度，而整相对群可数。对带有限个边界穿孔且投影边界在 $B$ 上的有限能量全纯盘，同样可选择好角度，见 \cite[定理 1.6]{SV}。由此取无盘模型和零边界上链。
+
+\begin{lem}\label{projection}
+取 $p:\widetilde B\to B$ 为上述任一无分支有限覆盖，$E$ 为秩一复局部系统。定义 $V=p_*E$ 的纤维和沿路径的输运为
+\[
+       V_x=\bigoplus_{\tilde x\in p^{-1}(x)}E_{\tilde x},\qquad
+       V(\gamma)|_{E_{\tilde x}}=E(\widetilde\gamma_{\tilde x}),
+\]
+其中 $\widetilde\gamma_{\tilde x}$ 为以 $\tilde x$ 起始的唯一提升。若两个覆盖的 $V_1,V_2$ 作为平坦向量丛同构，则其浸入对象在上同调范畴中同构。
+\end{lem}
+\begin{proof}
+可比较 Alston--Bao \cite[第 8.3 节、定理 8.10]{AB} 的正合、模二情形。此处是在闭流形上、特征零带局部系数的计算，下面给出所需的识别。
+
+用底嵌入的 Floer 数据。为每条哈密顿弦在每个覆盖端点选择一张片，系数取相应两端纤维之间的线性映射，并张量底弦的定向线。把所有片对求直和，正是底弦带 $\Hom((V_i)_{x_0},(V_j)_{x_1})$ 系数。每个多边形边界弧选定起始片后提升唯一。给定相邻角点的片标签，两端不符合唯一提升时该项为零，相符时系数是提升后的平行输运。对中间片求和，逐项即为底多边形的矩阵复合。拉回的分次和 Spin 结构给出同一线性化边界条件及定向，面积也未改变。片标签是离散的，正则性沿用底数据。断裂处片标签的匹配正是矩阵乘法中求和的指标。因此包括混合运算在内的 $A_\infty$ 关系由底嵌入带局部系数的关系给出。此论证只需给已有的多边形记录有限提升。高秩 $V_i$ 仅用来计算，两个覆盖本身都只带秩一系数。
+
+特别地，在同一底嵌入上的无盘 Morse 或 de Rham 模型中，
+\[
+   \HF^*(B_i,B_j)=H^*(B;\mathcal H\!om(V_i,V_j))\otimes_\C\Lambda .
+\]
+这里省略了两端的装饰。无非常值盘时只剩普通带局部系数的上链运算，零次闭元是平行丛映射，乘积是复合，单位是恒等。亦可在干净交的模型中直接看出，$B_i\times_B B_j$ 上每一点记录一对片，局部上链逐片直和即上式的系数上链。故平行同构及其逆给出双向逆。恒等映射非零，故对象非零。
+\end{proof}
+
+\section{两对非同构的连通覆盖}
+设 $\Gamma=\pi_1(B)$，取标准生成元 $a_1,b_1,a_2,b_2,a_3,b_3$，关系为 $\prod_j[a_j,b_j]=1$。以下均使 $b_j$ 作用平凡，故指定 $a_j$ 的像便给出表示。用左作用约定，连通有限覆盖等价于有限传递 $\Gamma$-集合。覆盖同构要求集合等变同构。因为 $B\hookrightarrow M$ 是嵌入，浸入的重参数化同样要求这一点。
+
+\subsection{二重覆盖}
+若表示在一组基下由单项矩阵给出，即每行每列恰有一个非零项，则坐标直线集给出覆盖，在每张片上取对应的一维空间，矩阵作用给出该覆盖上的秩一局部系统。严格地说，可在普适覆盖乘坐标直线的离散指标集上取这些直线的常值丛，再按上述作用取商。推前即原表示。取
+\[
+   D=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+   P=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+   H=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+第一个表示在 $a_1,a_2,a_3$ 上依次取 $D,P,1$，第二个取 $P,D,1$。两者的片置换都传递，故覆盖连通。在第一覆盖 $a_1$ 固定两个点，在第二覆盖 $a_1$ 没有不动点。因此它们不可能是同构覆盖。然而
+\[
+              HD=PH,\qquad HP=DH,\qquad H^{-1}=H/2.
+\]
+故 $H$ 给出推前局部系统的平行同构。与 $D$ 交换的矩阵必对角，再与 $P$ 交换即为标量。由引理 \ref{projection}，两浸入对象同构，且零次自态射只有标量。整个同构在常数系数上就存在，完全不用给正赋值元取逆。这里没有由自同态为标量推断对象稳定。
+
+\subsection{七重覆盖，局部系统全平凡}
+取 $V=\mathbb F_2^3$，$G=\mathrm{GL}(V)$。存在满射 $\Gamma\to G$。令 $a_1$ 轮换三个标准基向量，$a_2$ 为 $1+e_{12}$，$a_3$ 取恒等，其中 $e_{ij}$ 为矩阵单位。共轭产生 $1+e_{23},1+e_{31}$，再取交换子得其余三种初等加行矩阵。这些矩阵通过高斯消元生成 $G$，因为在二元域上交换两行也可用三次加行实现。
+
+用 $G$ 在一维子空间集合 $\mathcal X$ 与二维子空间集合 $\mathcal Z$ 上的作用。两者都是传递的七点集。不存在从 $\mathcal X$ 到 $\mathcal Z$ 的等变映射。确实，固定一条直线 $\ell$ 的子群在 $V/\ell$ 上诱导全部 $\mathrm{GL}_2(\mathbb F_2)$，故不能固定任何含 $\ell$ 的平面。一个不含 $\ell$ 的平面则是补空间，任意非零线性映射 $V/\ell\to\ell$ 给出的剪切都保持 $\ell$ 而移动该补空间。这样 $\ell$ 的像没有可能取值。由满射性，两覆盖不等价。
+
+两覆盖上均取平凡秩一复局部系统。推前的置换表示之间有点线关联映射
+\[
+         N:\C[\mathcal X]\longrightarrow\C[\mathcal Z],
+                 \qquad e_\ell\longmapsto\sum_{W\supset\ell}e_W .
+\]
+它与群作用交换。每条直线属于三个平面，两条不同直线确定一个平面，故 $N^{\mathsf t}N=2I_7+\mathbf 1\mathbf 1^{\mathsf t}$，其中 $\mathbf 1$ 为全一列向量。在复数域上特征值为 $9,2,2,2,2,2,2$，故 $N$ 可逆。这里二元域只用于有限几何，Floer 系数仍取特征零。引理 \ref{projection} 给出第二对同构。
+
+\begin{proof}[定理 \ref{covers} 的结论]
+两对对象均已构造并验证。若有满足猜想 3.2(b) 的稳定条件，四个非零对象都必须在 $\mathcal P(0)$。每一对都在同一同构类里提供两个不可重参数化的特殊代表，直接违反所述 (c) 的唯一性。全忠实加入更多奇异对象也保留已经存在的同构，不能消除这两个几何代表。
+\end{proof}
+
+\section{这个反例排除了什么}
+对每个光滑二形式 $\eta$，有
+\[
+    \int_{B_i}p_i^*(\eta|_B)=d\int_B\eta .
+\]
+故同一对覆盖的积分流都是 $d[B]$。如果先将覆盖与其推前局部系统识别，或只要求校准积分流唯一，两种修订都避开了反例。若只收录横交自交浸入，也不能直接使用本例。这是对 Joyce 所指出的歧义给出具体实现。它不反驳奇异代表的存在性、猜想 3.2(c)$'$、稳定条件的存在性或猜想 3.34 的流动结论。它也不决定另一篇续稿中的重数一尖点能否给出所需对象。
+
+\begingroup\small
+\begin{thebibliography}{AB}
+\setlength{\itemsep}{3pt}\raggedright
+\bibitem[J]{Joy} D. Joyce, \emph{Conjectures on Bridgeland stability for Fukaya categories of Calabi--Yau manifolds, special Lagrangians, and Lagrangian mean curvature flow}. \arx{1401.4949v2}.
+\bibitem[AB]{AB} G. Alston and E. Bao, \emph{Exact, graded, immersed Lagrangians and Floer theory}. \arx{1407.3871v3}.
+\bibitem[SV]{SV} J. P. Solomon and M. Verbitsky, \emph{Locality in the Fukaya category of a hyperkähler manifold}. \arx{1805.00102v3}.
+\end{thebibliography}
+\endgroup
+\end{document}
