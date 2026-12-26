@@ -1,0 +1,40 @@
+\section{Artinian truncations and an analytic germ}\label{i:deform}
+We retain the notation of Lemma~\ref{i:lattice}. Let $F_0$ be the analytic sheaf on $\cY_0$ obtained from the reduction of $\fF$ over $\C$.
+
+\begin{lem}\label{i:artin}
+For every $E>0$ there is a finite-dimensional local $\C$-subalgebra $A\subset R_E$ containing the parameter images and an $A$-flat finitely presented equivariant sheaf of weight one on the scheme of Proposition~\ref{i:formalprop} over $A$, inducing $\fF\bmod T^E$ after base change to $R_E$. Its analytification gives a flat deformation of $F_0$ with action over the corresponding Artinian germ.
+\end{lem}
+\begin{proof}
+Each finite list in $R_E$ lies in such a subalgebra. Indeed take all its positive monomial exponents and those of the nonzero parameter images. The monomials they generate below $E$ are a finite set, and the positive ones generate a nilpotent ideal with quotient $\C$. Thus $R_E$ is a filtered union of the indicated algebras.
+
+Use the finite charts and overlaps of Proposition~\ref{i:formalprop}. Finite presentations, isomorphisms on overlaps with inverses, the action and the compatibility equations all descend after choosing a sufficiently large such $A$. Concretely one includes the coefficients of presentation matrices, lifts of homomorphisms on generators, and the finitely many relations witnessing that the required matrix identities hold modulo the presentations. One may refine by finitely many common face charts for translates. This step does not require flatness of $R_E$ over $A$.
+
+Here is the additional argument for flatness. Write $B_A$ for one of the chart rings over $A$, free as an $A$-module by \eqref{i:ring}. Consider a presentation
+\[
+                   B_A^s\xrightarrow{P} B_A^l\to M_A\to0.
+\]
+Use subscripts $0,E$ for base change to $\C,R_E$. By flatness over $R$ of the original lattice, $M_E$ is $R_E$-flat. Thus $\ker P_E$ maps onto $\ker P_0$ after reduction. Indeed the image of $P_E$ is flat as kernel of a surjection between flat $R_E$-modules, and both short exact sequences obtained by cutting at that image remain exact on reduction. Choose a finite generating set of $\ker P_0$ over the noetherian central chart. Lift each element into $\ker P_E$. Include all their coefficients in an enlarged $A$. Since $B_A$ injects into $B_{R_E}$ by \eqref{i:ring}, the lifted identities already hold over this $A$. Do this on every chart.
+
+Now $\ker P_A\to\ker P_0$ is onto. In the resulting free presentation over the base this implies $\operatorname{Tor}_1^A(M_A,\C)=0$. By a composition series this Tor group vanishes with every finite $A$-module in the second argument, hence $M_A$ is flat over $A$. The identified central sheaf and action are unchanged. Analytification preserves flatness over the Artinian base, by flatness of analytic local rings over the corresponding algebraic local rings. This proves the lemma.
+\end{proof}
+
+\begin{prop}\label{i:germ}
+There is a finite-dimensional complex analytic germ $(W,o)$ over $(\Delta^k,0)$ carrying a $W$-flat coherent analytic sheaf $\cF$ on $\cY_W$ with the $H$-action of weight one, central sheaf $F_0$, and rank $r$ on nearby torus fibres. Moreover, for every $E>0$ there is a local $\C$-algebra map
+\begin{equation}\label{i:jets}
+                 \cO_{W,o}\longrightarrow R_E,\qquad
+                 t_j\longmapsto T^{\lambda_j}\bmod T^E .
+\end{equation}
+\end{prop}
+\begin{proof}
+Form the finite morphism of compact complex spaces
+\[
+       f_0:Z_0=\Spec_{\cY_0}(\cO_{\cY_0}\oplus F_0)\longrightarrow\cY_0
+\]
+using the square-zero algebra. Here relative spectrum is in the finite analytic sense. The group acts on this morphism, the centre acting trivially on the target. The existence of a convergent versal deformation of a map with compact source and target varying in a fixed flat family applies to $f_0$ and $\cY\to\Delta^k$ \cite[\S 7.18, pp.~54--55]{BF}. We emphasize that the source can be nonreduced. This assertion follows also by taking a versal deformation of the compact source and adjoining the morphism by the relative Douady space of graphs. It requires no smoothness of $\cY_0$. We obtain a proper flat source over an analytic germ over the indicated polydisc and a morphism to the base change of $\cY$.
+
+Adjoin the action on this source as follows. For each element of the finite group take a relative morphism germ at the given central automorphism. Such germs for morphisms between the proper flat families used here are represented by the open graph locus in the relative Douady space \cite{Dou,Pou}. In detail the projection of a graph to the source is an isomorphism, an open condition in this family: it is finite nearby by properness and fibre dimension, and its map of finite algebras is an isomorphism nearby by flatness, Nakayama and properness. Take the fibre product of these finitely many germs, and impose the group multiplication, identity and equivariance equations by equalizers of morphisms to the respective morphism germs. This works over nonreduced test germs as well. No assertion of uniqueness of a classifying map is needed. A deformation with action is first induced as a deformation of the map and then its transferred automorphisms give exactly these extra parameters. Denote the resulting germ by $W$.
+
+Write $f:Z\to\cY_W$ for the morphism. It is finite after shrinking: it is proper, and positive-dimensional fibres are excluded near the whole central fibre by upper semicontinuity of fibre dimension and properness over $W$. The finite algebra $f_*\cO_Z$ is $W$-flat, since its stalks are finite direct sums of stalks on the $W$-flat source. Take the direct summand for the specified central character. It is coherent, $H$-equivariant, $W$-flat and has central fibre $F_0$, since the trivial character differs from weight one. This is $\cF$. The deformed algebras need not remain square-zero. At the point of Lemma~\ref{i:lattice}, local freeness of rank $r$ persists by the same lifting of a basis and flatness over $W$. This point belongs to a product chart over the original base and so has a local section through it. Thus every nearby torus fibre has generic rank $r$ for $\cF$.
+
+Finally apply the square-zero construction to each Artinian deformation in Lemma~\ref{i:artin}. It gives a proper flat deformation of the map with action. Its inducing map $\cO_{W,o}\to A$ followed by $A\subset R_E$ is \eqref{i:jets}. The possibly different choices for different $E$ do not affect the conclusion.
+\end{proof}

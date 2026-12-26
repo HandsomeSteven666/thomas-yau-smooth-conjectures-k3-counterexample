@@ -1,0 +1,6 @@
+dimension 3 symbolic multiplier, descent exponents, Heisenberg multiplication and representation OK
+dimension 4 symbolic multiplier, descent exponents, Heisenberg multiplication and representation OK
+dimension 5 symbolic multiplier, descent exponents, Heisenberg multiplication and representation OK
+dimension 6 symbolic multiplier, descent exponents, Heisenberg multiplication and representation OK
+arXiv attempts, parsed responses, distinct identifiers 16 15 208
+GitHub queries, distinct visible URLs 66 206

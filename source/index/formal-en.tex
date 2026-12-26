@@ -1,0 +1,34 @@
+\section{The same charts over the valuation ring}\label{i:formal}
+Set $R_E=R/(T^E)$ for $E>0$ and specialize the parameters by $t_j\mapsto T^{\lambda_j}$. We need a fixed formal model, including the action and all its finite valuation thickenings.
+
+\begin{prop}\label{i:formalprop}
+The $T$-adic completions of $A_\sigma\otimes_{\C[t]}R$ on the full-base charts, glued along faces and divided by $d\Z^m$, form a quasi-compact separated admissible formal $R$-scheme $\fY$ with generic fibre $Y$ and the indicated $G$-action. Its reduction modulo $T^E$ is obtained by the identical chart gluing over $R_E$. The gluing already makes sense over any finite-dimensional local $\C$-subalgebra $A\subset R_E$ containing the images of the $t_j$ and having residue field $\C$. Over $A$ the resulting finite type scheme has analytification the pullback of $\cY$ by the corresponding map of Artinian germs.
+\end{prop}
+\begin{proof}
+Each completed ring is topologically of finite presentation by the monoid presentation, and $R$-flat. Indeed \eqref{i:ring} identifies its elements with restricted sums in the displayed basis with coefficients in $R$ tending to zero in the valuation topology, so it is torsion free. This description gives the asserted reduction also for nonintegral $E$.
+
+For the generic fibre of a chart, inverting $T$ gives precisely the affinoid algebra of the polytope
+\begin{equation}\label{i:poly}
+                  P_\sigma(\lambda)=\sum_j \lambda_j P_{\sigma j}.
+\end{equation}
+In fact convergence of a Laurent sum $\sum_a c_a w^a$ means
+\[
+     \val(c_a)+\min_{y\in P_\sigma(\lambda)}\langle a,y\rangle
+       =\val(c_a)+\sum_j\lambda_j h_\sigma(a)_j\longrightarrow+\infty
+       \qquad (|a|\longrightarrow\infty).
+\]
+This is exactly the condition from the restricted sums after inverting $T$. A common face is reached by inverting a supporting monomial before completion. On the generic fibre this imposes absolute value one on a monomial already bounded by one, giving the corresponding polytope face. These are the usual affinoid face identifications \cite[\S\S 4,6]{Gu}. A cone projecting into a proper face of the base orthant has some $t_j$ invertible, hence disappears upon completion or nilpotent base change.
+
+At $b=\lambda$ the cells tile $\R^m$ and are permuted by translations by $B_*n$. Lemma~\ref{i:fan} ensures that no cell meets a nontrivial translate of itself and two fixed cells meet under at most one translation: two such meetings would bound the length of a nonzero translation by the sum of the diameters. These assertions apply to every overlap projecting onto the whole base, since such an overlap meets this slice. Thus after taking the quotient we have a finite affine chart gluing. Its overlaps are face opens, identified by the specified monomial transformations. Triple intersections use the same identifications since they come from one fan and a group action. Separatedness follows chartwise from the toric diagonal criterion for adjacent cones, preserved under base change, with empty overlaps for all remaining pairs. In particular one obtains the stated formal scheme, and its generic fibre is the quotient of the affinoid polytope cover by $d\Z^m$. The fundamental translations are by $T^{d B_* n}=T^{Dn}$. We recover \eqref{i:Y} with both kinds of transformations. The affinoid cover upstairs is admissible, as each bounded valuation box meets only finitely many cells and the cutting inequalities are rational domain inequalities.
+
+Finally at an Artinian base change all $t_j$ are nilpotent. Intersections not projecting onto the whole base again disappear. The inverse images of the charts at the central fibre, with their nilpotent thickenings, therefore glue by exactly the above finite diagram in the analytic quotient. Equivalently one can work locally in the covering space of the properly discontinuous action of Proposition~\ref{i:familyprop}. Analytification of these finite type $\C$-schemes gives the same diagram. This proves the assertion over $A$, without asserting an algebraization of the family over the polydisc.
+\end{proof}
+
+\begin{lem}\label{i:lattice}
+Let $F$ be a coherent $H$-equivariant sheaf of weight one on $Y$, of generic rank $r$. It admits a finitely presented $R$-flat formal model $\fF$ on $\fY$ with the action and weight. There is a point of the residue-field base change $\fY_\C=\fY\times_R\C$ at which $\fF_\C$ is locally free of rank $r$ and the toric family is smooth over the base.
+\end{lem}
+\begin{proof}
+Use the classical formal model theorem for coherent sheaves on a fixed quasi-compact separated admissible model, and the saturated submodule construction of Bosch--Lütkebohmert \cite[Proposition 1.1 and Lemma 1.2]{BL}. See \cite[\S 4, in particular the proof of Theorem 4.2]{Li} for these steps over a nondiscrete valuation ring, and \cite[Theorem 3.23]{AP} for a more general existence theorem. More explicitly, start with a finitely presented flat lattice $N$ forgetting the action. In the finite direct sum of all its group translates, with the permutation equivariance, take the saturated lattice of the generic equivariant diagonal copy of $F$. The latter copy uses the given isomorphisms to each translate. Locally the saturation is the kernel of the map from the sum of the lattices to the generic quotient. It is finitely presented and commutes with formal open restriction by the cited results. It is invariant by construction, and the scalar action of $c$ on the generic copy holds on the lattice by torsion freeness.
+
+Take a vertex of a maximal polytope \eqref{i:poly} in the tiling. A linear functional exposing only that vertex minimizes on a single vertex in each $P_{\sigma j}$ because every $\lambda_j>0$. The corresponding face cone, obtained by subtracting the separate minima in \eqref{i:ring}, has exactly one ray $(e_j,u_j)$ over each $j$. Its open toric chart is the product of the base with a torus, by the integral shear $y\mapsto y-\sum_j b_j u_j$. On the central torus in that chart the finitely presented reduction is locally free on a nonempty Zariski open. Choose a closed point there. Lift a basis to the local ring of the formal chart at that point. Nakayama gives a surjection from a finite free module. Its kernel is finitely generated and has zero reduction by $R$-flatness and freeness of the reduced module, hence vanishes by Nakayama. This gives freeness on a formal neighbourhood, with nonempty generic fibre (one can lift the nonzero coordinate values of the point in the product chart). Thus the rank equals $r$. Smoothness is immediate on this chart.
+\end{proof}

@@ -1,0 +1,60 @@
+\section{An independent family Floer constraint}\label{i:application}
+\subsection{An explicit twist}
+On the covering torus with coordinates $z$ put $\gamma_n z=T^{Dn}z$. We write descent maps in the direction from a point to its translate. Consider coherent descent with multiplier
+\begin{equation}\label{i:mult}
+ a_n(\gamma_p z)a_p(z)=T^{\delta n^\trp Dp/d}a_{n+p}(z),
+             \qquad \delta\in\{1,-1\}.
+\end{equation}
+Here $a_n$ is an isomorphism over the translation. Formulas at points stand for sheaf isomorphisms. As usual one may give such descent on small domains and then glue on the covering space, on which the multiplier twist is trivial.
+
+\begin{cor}\label{i:twisted}
+Every twisted coherent sheaf on $Y$ with multiplier \eqref{i:mult} has rank divisible by $d^m$, and likewise for alternating ranks of twisted perfect complexes.
+\end{cor}
+\begin{proof}
+On the covering tori set $z=w^d$ and take the pullback. Over the translation $w\mapsto T^{Dn/d}w$ use the lift
+\[
+                         L_n(w)= w^{-\delta n}a_n(w^d).
+\]
+These lifts compose strictly. The additional factor in the product of $L_n$ after $L_p$ is $T^{-\delta n^\trp Dp/d}$, canceling the multiplier. The root rotations have canonical lifts from the pullback. Under $w\mapsto\zeta^a w$ the factor $w^{-\delta n}$ changes by $\zeta^{-\delta n^\trp a}$. The $L_{dn}$ commute with both sets of lifts, so we can descend by these lifts to the torus with periods $T^{Dn}$. On this torus we now have the group action of Theorem~\ref{i:index} with primitive central character $\zeta^{-\delta}$. The rank is unchanged. For a perfect complex, apply this to its coherent cohomology and take the alternating sum. Only finitely many degrees enter by quasi-compactness.
+\end{proof}
+
+\subsection{The two affine fibrations}
+Let $C$ be an invertible real $m$-by-$m$ matrix with rationally independent entries. On $\R^m_x\oplus\R^m_y$ take the lattice and form
+\begin{equation}\label{i:X}
+ \Lambda_d=\Z^m\oplus\Z^m+
+       \{(n/d,n/d):n\in\Z^m\},\qquad
+ \omega=\sum_{i,j}C_{ij}\dd x_i\wedge\dd y_j .
+\end{equation}
+Let $X$ be the quotient and $A,B$ the oriented $x$- and $y$-subtori through zero. Use the translation-invariant grading structure. For the $A$-fibration put $q=Cy$, so on the cover $\omega=\sum_i \dd x_i\wedge\dd q_i$. The base has periods $D=C/d$. The fibre coordinates are $x\bmod\Z^m$. Under $q\mapsto q+Dn$ the change is $x\mapsto x+n/d$. The mirror of the affine base has valuations $q$ and multiplicative periods $T^{Dn}$, giving \eqref{i:Y}.
+
+In the construction of the gerbe in \cite[(2.4)--(2.5), (2.25)--(2.30)]{A1}, take the primitives
+\[
+ f_n(q)=\delta n^\trp q/d,\qquad
+ f_n(q+Dp)+f_p(q)-f_{n+p}(q)=\delta n^\trp Dp/d .
+\]
+The sign allows the cotangent convention and the inverse twist. More explicitly \cite[(2.38)--(2.40), Definition 2.7 and Remark 2.8]{A2} uses the inverse of the displayed twisting cocycle for the sheaves. On passing to cohomology the double-overlap maps are isomorphisms and the triple-overlap homotopies give exactly the multiplier equation, with this inversion allowed. The last expression is constant, so its exponential in that construction is precisely the Novikov multiplier in \eqref{i:mult}. These formulas can also be read on a good cover by lifting base charts and assigning the constant deck indices to the overlaps. There is no affine linear part left on triples. Changing primitives changes the cocycle by a coboundary. The orientation background is taken trivial here. For the other fibration, interchange $x,y$ and replace $C$ by $-C^\trp$, which again has rationally independent entries.
+
+\begin{thm}\label{i:floer}
+Let $m\ge3$. If $L\subset X$ is a closed oriented spin graded embedded Lagrangian admitting a tame almost complex structure for which it bounds no nonconstant holomorphic discs, then
+\begin{equation}\label{i:div}
+     d^m\mid [L]\cdot[A],\qquad d^m\mid [L]\cdot[B],\qquad
+                    [L]\in\Z[A]+\Z[B].
+\end{equation}
+The same conclusion holds for the total fundamental class of a compact oriented Lagrangian immersion whenever it has twisted perfect complexes for the two families just specified, with alternating ranks the signed fibre intersections up to overall signs.
+\end{thm}
+\begin{proof}
+We first verify the family input for the embedded case. We use Abouzaid's family Floer construction \cite[\S 2.4, Theorem 2.10]{A2}, also \cite[\S 1]{A3}. The base and total space are tori with vanishing $\pi_2$, the fibres inject on $\pi_1$, and the disc assumption is \cite[(2.50)]{A2}. The grading structures induced by the two fibrations are translation invariant in these coordinates and have the same homotopy class. The spin hypothesis allows the trivial background in \cite[(2.54)]{A2}. Take coefficients in $K$ and the trivial rank-one local system. These inputs give twisted perfect complexes on the two analytic mirrors. We use only their existence, twist and local complexes.
+
+On a sufficiently small base domain a transverse Hamiltonian perturbation gives a finite free graded complex with one rank-one generator per intersection with a fibre. Its alternating rank is the signed intersection up to the overall grading and orientation convention, since parity of the relative index is the local intersection sign up to that convention. One can apply this separately to each connected component, choosing its grading compatibly with its orientation. The alternating rank is unchanged by passage to coherent cohomology, as can be checked on the generic free locus. In particular we need no pointwise commutation of individual cohomology sheaves with specialization. Corollary~\ref{i:twisted} proves the two divisibilities. This argument gives the conditional immersion assertion as well.
+
+For the last claim, $[\omega]\cap[L]=0$ in real homology. Each contraction by $\dd x_i\wedge\dd y_j$ therefore vanishes, by independence of the coefficients and rationality of the coordinate forms on the lattice. In the exterior algebra of rational homology this kills every mixed basis monomial, so $[L]=\rho[A]+\sigma[B]$ rationally. The two self-intersections vanish by translation and $|[A]\cdot[B]|=d^m$, by the index of $\Z^m\oplus\Z^m$ in $\Lambda_d$ and constancy of the local sign. Thus the two divisibilities say precisely that $\rho,\sigma$ are integers. The integral homology is torsion free.
+\end{proof}
+
+\subsection{Consequences and limit of the argument}
+With the flat normalized structure in \cite[Theorem 2]{IC}, the subgroup in \eqref{i:div} is exactly the subgroup generated by all special Lagrangian integral cycles of arbitrary phases. The full immersion group also contains
+\[
+                w_d=([A]-(-1)^m[B])/d,
+\]
+which has both intersection numbers of absolute value $d^{m-1}$. Thus the extra classes in the immersion group cannot occur for embedded Lagrangians under the disc hypothesis of Theorem~\ref{i:floer}. This obstruction is independent of any existence or stability assertion for special Lagrangians.
+
+For Joyce \cite[Conjecture 3.2]{J} one would have to address objects with bounding cochains, including immersed objects with branch changes. The family theorem cited here explicitly imposes \cite[(2.50)]{A2}. We have not used it beyond that hypothesis. Constructing the indicated analytic families for general objects, or proving that all objects in the remaining homology subgroup admit the required filtrations and representatives, needs further arguments. Divisibility alone cannot provide such filtrations.

@@ -1,0 +1,35 @@
+\noindent{\color{accent}\sffamily\small NON-ARCHIMEDEAN GEOMETRY\enspace / \enspace SYMPLECTIC TOPOLOGY}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\LARGE A coherent index on analytic tori\\[2pt] over the Novikov field and a constraint\\[2pt] on family Floer theory}\par
+\titleline
+\noindent\textbf{Abstract.}
+Consider an analytic torus over the complex Novikov field with monomial periods whose valuation matrix has rationally independent entries. In dimension $m\ge3$ we compute the common divisor of ranks for a class of twisted coherent sheaves. For the multiplier with standard Heisenberg commutator on the $d$-torsion, it is $d^m$. We pass from a formal lattice in a coherent sheaf to Artinian deformations over $\C$. A simultaneous toric degeneration, analytic versality for maps and a winding argument then give a sheaf of the same rank on a sufficiently general complex torus. This uses neither convergence of the given Novikov series as complex functions nor a projective model. The result imposes an integral restriction on family Floer classes in certain compact flat Calabi--Yau tori.
+
+\section{Statement and strategy}\label{i:statement}
+Write $K$ for the universal Novikov field with coefficients in $\C$, whose elements are sums $\sum_{\nu\in\R} c_\nu T^\nu$ with only finitely many nonzero terms below each real bound. Put $R=K^\circ$ for its valuation ring, $\mathfrak m$ for the maximal ideal and $\val(T)=1$. In particular $R/\mathfrak m=\C$, and every element of $R/(T^E)$, $E>0$, is represented by a finite sum. We use precisely this finiteness condition. For a vector $v$, $T^v$ is defined coordinate by coordinate.
+
+Fix an invertible real $m$-by-$m$ matrix $D$ whose $m^2$ entries are linearly independent over $\Q$, and put
+\begin{equation}\label{i:Y}
+   Y=(\torus^{\,m})^{\an}_K/
+        \{ w\longmapsto T^{Dn} w:n\in\Z^m\}.
+\end{equation}
+Here $\torus$ is the multiplicative group, and products of coordinate vectors are componentwise. This uniformized analytic torus is connected and smooth. One may see connectedness by exhausting the covering torus by connected polyannuli. We will also give its compact formal model. We impose no polarization.
+
+Fix $d\ge2$, write $\zeta=e^{2\pi\ii/d}$, and let $G=(\Z/d)^m\oplus(\Z/d)^m$ act on $Y$ by
+\[
+    s_n(w)=T^{Dn/d}w,\qquad u_a(w)=\zeta^a w .
+\]
+The indices can be lifted to $\Z^m$ in these formulas. Let $H$ be the finite central extension of $G$ with central generator $c$ of order $d$, commuting lifts within each factor given by homomorphisms $n\mapsto S_n$, $a\mapsto U_a$, and relation
+\begin{equation}\label{i:heis}
+           S_nU_a=c^{n^\trp a}U_a S_n .
+\end{equation}
+An $H$-equivariant sheaf of weight one has $c$ acting by the scalar $\zeta$. The inverse commutator convention is equivalent by changing the sign of one indexing system or by using the inverse primitive central character.
+
+\begin{thm}\label{i:index}
+If $m\ge3$, every coherent $H$-equivariant sheaf of weight one on $Y$ has generic rank divisible by $d^m$. This bound is sharp. It holds for the alternating rank of every bounded complex with coherent cohomology of this type.
+\end{thm}
+The group acts on the space via $G$ throughout. By finite descent this is an index statement for a twist on the quotient by $G$, with quotient map $w\mapsto w^d$. In Section~\ref{i:application} we give the descent explicitly for the twists we use. In particular a class with intersection number $\pm d^{m-1}$ with a fibre cannot have a family Floer complex of the stipulated kind. This gives a test for the proposed counterexamples suggested by integral homology in \cite{IC}.
+
+Hotchkiss \cite[Theorem 4.1]{Ho} computes the coherent index for Brauer classes on complex tori subject to a Hodge condition. We need a statement over $K$. Our complex input is the same flatness theorem for stable reflexive sheaves used in this circle of results. The main task is the passage between fields. We construct an analytic deformation problem over a polydisc with a possibly singular central fibre. Each finite valuation truncation of the given formal sheaf determines a deformation over some finite-dimensional local $\C$-algebra. Their existence forces full logarithmic monodromy on at least one component of an analytic germ. We do not need to realize the whole formal sheaf on a complex analytic arc.
+
+We give the argument in seven sections. Section~\ref{i:complex} deals with the complex fibre. Sections~\ref{i:family}--\ref{i:formal} construct the two realizations of the toric charts. Section~\ref{i:deform} constructs the analytic germ, and Section~\ref{i:winding} proves Theorem~\ref{i:index}. Section~\ref{i:application} applies it without using any conjectural ambient stability condition.

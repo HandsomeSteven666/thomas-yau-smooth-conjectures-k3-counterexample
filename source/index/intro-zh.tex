@@ -1,0 +1,35 @@
+\noindent{\color{accent}\sffamily\small 非阿基米德几何\enspace / \enspace 辛拓扑}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\LARGE Novikov 域解析环面的相干指数\\[3pt]及其对族 Floer 理论的约束}\par
+\titleline
+\noindent\textbf{摘要}\quad
+取复系数 Novikov 域上以单项式为周期的解析环面，假设赋值矩阵的各项在有理数域上线性无关。在维数 $m\ge3$ 时，本文计算一类扭曲相干层的秩的最大公因数。对 $d$ 阶挠点群上具有标准 Heisenberg 交换子的乘子，此数为 $d^m$。我们从相干层的形式格出发得到 $\C$ 上的 Artin 变形，再用同时环簇退化、映射的解析万有变形和绕数论证，在充分一般的复环面上得到同秩的层。无须给定的 Novikov 级数作为复函数收敛，也无须射影模型。由此得到某些紧平坦 Calabi--Yau 环面上族 Floer 类的整系数限制。
+
+\section{问题和证明路线}\label{i:statement}
+以 $K$ 表示复系数万有 Novikov 域，元素是 $\sum_{\nu\in\R} c_\nu T^\nu$，其中每个实数上界以下仅有有限多个非零项。记 $R=K^\circ$ 为赋值环，$\mathfrak m$ 为极大理想，$\val(T)=1$。特别地 $R/\mathfrak m=\C$，且 $R/(T^E)$（$E>0$）中每个元素由有限和代表。下文正要用到这个有限性。对向量 $v$，$T^v$ 逐坐标定义。
+
+固定可逆实 $m$ 阶矩阵 $D$，其 $m^2$ 个矩阵元在 $\Q$ 上线性无关。置
+\begin{equation}\label{i:Y}
+   Y=(\torus^{\,m})^{\an}_K/
+        \{ w\longmapsto T^{Dn} w:n\in\Z^m\}.
+\end{equation}
+这里 $\torus$ 是乘法群，向量的乘法逐项进行。这个由乘法群一致化的解析环面连通且光滑。连通性可由连通的多重环域穷竭覆盖空间得到。下文还要给出它的紧形式模型。我们不要求极化。
+
+固定 $d\ge2$，写 $\zeta=e^{2\pi\ii/d}$，群 $G=(\Z/d)^m\oplus(\Z/d)^m$ 在 $Y$ 上的作用为
+\[
+    s_n(w)=T^{Dn/d}w,\qquad u_a(w)=\zeta^a w .
+\]
+公式中的指标可提升到 $\Z^m$。设 $H$ 是 $G$ 的有限中心扩张，中心生成元 $c$ 的阶为 $d$，每个因子上的提升分别由同态 $n\mapsto S_n$、$a\mapsto U_a$ 给出，交换关系为
+\begin{equation}\label{i:heis}
+           S_nU_a=c^{n^\trp a}U_a S_n .
+\end{equation}
+权一的 $H$ 等变层指 $c$ 以标量 $\zeta$ 作用。反交换子约定可由改动一组指标的符号或改用逆的本原中心特征处理。
+
+\begin{thm}\label{i:index}
+若 $m\ge3$，$Y$ 上每个权一 $H$ 等变相干层的泛秩都被 $d^m$ 整除，且此界可取到。上同调为此类相干层的有界复形的交错秩也满足此整除性。
+\end{thm}
+始终令该群通过 $G$ 作用于底空间。由有限下降，这是关于 $G$ 商空间上某个扭曲的指数结论，商映射为 $w\mapsto w^d$。第 \ref{i:application} 节将对所用扭曲显式写出下降。特别地，与纤维交数为 $\pm d^{m-1}$ 的类不能具有指定类型的族 Floer 复形。这检验了由 \cite{IC} 的整同调现象提示的反例候选。
+
+Hotchkiss \cite[定理 4.1]{Ho} 在满足 Hodge 条件的复环面上计算了 Brauer 类的相干指数。这里需要的是域 $K$ 上的结果。我们在复数域上使用的输入仍是这一方向中关于稳定自反层平坦性的定理。主要工作在于跨越底域。我们在多圆盘上构造解析变形问题，中心纤维允许奇异。给定形式层的每个有限赋值截断都决定某个有限维局部 $\C$ 代数上的变形。这些变形的存在迫使某个解析芽分支上的对数的绕数群满秩。无须把整个形式层实现在一条复解析弧上。
+
+全文分七节。第 \ref{i:complex} 节处理复数纤维，第 \ref{i:family} 至 \ref{i:formal} 节构造同一组环簇坐标图的两种实现。第 \ref{i:deform} 节构造解析芽，第 \ref{i:winding} 节证明定理 \ref{i:index}，第 \ref{i:application} 节给出应用，全程不使用猜想中的环境稳定条件。

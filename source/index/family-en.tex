@@ -1,0 +1,64 @@
+\section{A simultaneous toric degeneration}\label{i:family}
+Put $k=m^2$, $B_*=D/d$. We construct integral matrices $B_1,\ldots,B_k$ forming a real basis of matrix space and a vector $\lambda\in\R_{>0}^k$ with
+\begin{equation}\label{i:weights}
+       B(b)=\sum_{j=1}^k b_j B_j,\qquad B(\lambda)=B_*,
+       \qquad |B(b)x|\ge c_0|b|\,|x|
+       \quad(b\in\R_{\ge0}^k,\ x\in\R^m)
+\end{equation}
+for some $c_0>0$. The $\lambda_j$ will be linearly independent over $\Q$. The additional point is to arrange charts with integral vertices over each parameter ray.
+
+\begin{lem}\label{i:fan}
+There exist such data and a rational fan $\Sigma$ in $\R^k\oplus\R^m$, locally finite where $b\ne0$, with the following properties.
+\begin{enumerate}
+\item Its support is $\{(b,y): b\in\R^k_{\ge0}\setminus\{0\},\ y\in\R^m\}\cup\{0\}$. The shears
+\[
+                 (b,y)\longmapsto (b,y+B(b)n),\quad n\in\Z^m ,
+\]
+preserve the fan with finitely many cone orbits.
+\item Every ray has primitive generator $(e_j,u)$ for a standard basis vector $e_j$ and $u\in\Z^m$. All maximal cones project onto the orthant.
+\item For any fixed nonzero $b$ in the orthant the sliced cells can be made small relative to the lattice separation in the following sense: each diameter is less than one quarter of $\min_{n\in\Z^m\setminus0}|B(b)n|$. The factor one quarter can be made arbitrarily small.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Take a rational linear functional $\ell$ positive at $B_*$, and a small closed rational simplex $P$ of dimension $k-1$ in $\ell=1$, with $B_*/\ell(B_*)$ in its relative interior. All matrices in $P$ are uniformly invertible. On $P\times\R^m$ consider
+\[
+                            (B,x)\longmapsto(B,Bx).
+\]
+Use arbitrarily fine rational triangulations of this product invariant under $x\mapsto x+n$, of mesh $O(1/N)$ and uniformly bounded simplex shape ratios. For example, identify $P$ by a rational affine map with the ordered simplex $0\le a_1\le\cdots\le a_{k-1}\le1$ and triangulate the product coordinate cubes of side $1/N$ by ordering their fractional coordinates. The simplex inequalities are unions of faces on the boundary. Interpolate the displayed map by its values at vertices, affinely on each simplex. The first coordinate is unchanged. Translation by $n$ in the source becomes the shear by $Bn$ in the target, since this rule is affine.
+
+The interpolation error in the second coordinate has Lipschitz constant $O(1/N)$. Indeed subtract the affine Taylor polynomial on each simplex. The remainder has values $O(N^{-2})$ there by the constant second derivative, and the gradient of its affine interpolant is $O(1/N)$ by the shape bound. This holds uniformly also on unbounded translates. For fixed $B$ the interpolated map is $Bx+e_B(x)$ with $\|B^{-1}\|\operatorname{Lip}(e_B)<1$. Solving for $x$ by contraction gives a bijection with continuous inverse, also continuous in $B$. We have a rational polyhedral tiling in the target, periodic under the shears. The diameters of its slices at fixed $B$ are uniformly small by the Lipschitz estimate in $x$.
+
+Project all faces of this tiling to $P$. Only finitely many projected polytopes occur, by periodicity. Our normalized matrix avoids every proper rational affine hyperplane in $\ell=1$, by rational independence. Thus we may shrink to a smaller full-dimensional rational simplex $P'$ about this matrix such that every projected face is either disjoint from $P'$ or contains $P'$ in its relative interior in $\ell=1$. Here one avoids all lower dimensional images as well as the boundaries of the full dimensional ones. Intersect the tiling with $P'\times\R^m$. Every vertex of a resulting cell projects to a vertex of $P'$. In fact the minimal old face containing it projects with full dimension, and the point is relatively interior in this old face. A nontrivial segment through its projection inside $P'$ could therefore be lifted locally to a nontrivial segment through it in the intersection. Each old cell meeting $P'$ projects onto all of it after restriction.
+
+Cone the resulting complex from zero, and use positive integer multiples $B_j$ of the vertices of $P'$ as the coordinate rays of the base. Take the multiples large enough to clear the denominators of the matrices and the second coordinates of all new vertices over them. There are only finitely many to check modulo the integral translations by the scaled matrices. This gives the rays in part 2. The slicing estimate follows by homogeneity from that for $P$. Equation~\eqref{i:weights} follows by compactness and invertibility on $P'$, and $\lambda$ is rationally independent since the coordinate change is rational and invertible.
+\end{proof}
+
+\subsection{Toric charts}
+Use the toric space of this fan over $\C$, with base coordinates $t_j$ and fibre torus coordinates $w_i$. It is obtained by gluing affine monoid charts along the open charts of common faces \cite{Ful}. Although the fan is infinite, it is countable, and every chart is of finite type. It is separated by the fan intersection property. For each cone $\sigma$ projecting onto the whole orthant, let $P_{\sigma j}$ be the convex hull of the $u$ with $(e_j,u)$ a ray of $\sigma$. The slice at $b$ is $\sum_j b_j P_{\sigma j}$, a Minkowski sum. The coordinate ring of the chart is
+\begin{equation}\label{i:ring}
+  A_\sigma=\C[\sigma^\vee\cap\Z^{k+m}]
+    =\bigoplus_{a\in\Z^m}\C[t_1,\ldots,t_k]\,
+       t^{-h_\sigma(a)} w^a,\qquad
+  h_\sigma(a)_j=\min_{u\in P_{\sigma j}}\langle a,u\rangle.
+\end{equation}
+Indeed the ray inequalities for $t^p w^a$ are exactly $p_j\ge-h_\sigma(a)_j$. In particular the morphism to the base is flat. The charts of the maximal cones cover, so this proves flatness everywhere.
+
+Write $r(t)^n$ for the vector of monomials with $i$-th component $\prod_j t_j^{(B_j n)_i}$. The shears give toric automorphisms over the base extending $w\mapsto r(t)^n w$ from the dense torus. Negative exponents in this notation cause no poles in the maps between the appropriate charts, by the shear action on the cones. Multiplication of $w$ by $\zeta^a$ is also a toric action commuting with these automorphisms.
+
+\begin{prop}\label{i:familyprop}
+Over a small polydisc $\Delta^k$ the quotient of the analytified toric space by $d\Z^m$ acting by these shears is a proper flat analytic family $\cY\to\Delta^k$. It carries the action of $G$ generated by the shears modulo $d$ and the rotations. At $t_1\cdots t_k\ne0$ its fibre is the compact complex torus with period lattice $\Z^m+Z(t)\Z^m$, where
+\begin{equation}\label{i:periods}
+                 Z(t)=\frac{d}{2\pi\ii}\sum_j(\log t_j)B_j .
+\end{equation}
+\end{prop}
+\begin{proof}
+Work first over $|t_j|<c<1$. On the dense torus put $b_j=-\log|t_j|$, $y_i=-\log|w_i|$. On any fixed bounded subset of an affine chart, in the coordinates of a finite monomial generating set, one has $|y|\le C(1+|b|)$ at torus points. Indeed use the monomials in \eqref{i:ring} with $a$ the positive and negative basis vectors. If a translate by $n$ takes a point in one such bounded set into another, then
+\[
+                   c_0 |b|\,|n|\le |B(b)n|\le C'(1+|b|).
+\]
+Here $|b|$ is bounded away from zero. This proves finiteness of possible translates between relatively compact chart neighbourhoods, also at boundary points of the toric space. For the latter, an intersection of two translated open neighbourhoods contains a dense-torus point. Covering compact sets by finitely many such neighbourhoods proves proper discontinuity. Stabilizers are finite, hence trivial in $\Z^m$. The analytic quotient by $d\Z^m$ is Hausdorff and locally a chart of the original analytic space, so it is flat by \eqref{i:ring} and analytification.
+
+To prove properness, choose $c'<c$ and finitely many maximal cones representing the $d\Z^m$-orbits. In each chart the conditions $|t_j|\le c'$ and absolute value at most one for every generator of the monoid cut out a compact subset, by the closed affine embedding given by the generators. Every torus point over $|t_j|\le c'$ has a representative in this finite union. Indeed $(b,y)$ lies in a cone of the fan, exactly the inequalities bounding all its regular monomials by one. Translate the cone to a chosen representative. The image of the finite union in the quotient is compact and closed, hence also contains all boundary points over $|t_j|<c'$ by density. Varying $c'$ proves properness.
+
+Over the base torus the toric fibre before quotienting is $(\C^*)^m$, since only the zero cone maps to zero. Taking logarithms gives \eqref{i:periods}. The imaginary part is $d B(b)/(2\pi)$, invertible by \eqref{i:weights}. Both types of deck transformations are translations of this compact complex torus.
+\end{proof}

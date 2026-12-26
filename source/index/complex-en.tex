@@ -1,0 +1,21 @@
+\section{The complex input}\label{i:complex}
+For a complex torus $A$ write $\Hdg^{2l}(A)=H^{l,l}(A)\cap H^{2l}(A;\Q)$ inside complex cohomology.
+
+\begin{lem}\label{i:complexlem}
+Let $A$ be a compact complex torus of dimension $m\ge3$ with $\Hdg^2(A)=\Hdg^4(A)=0$. Let $G$ act by translations and $H$ be as in \eqref{i:heis}. Every coherent analytic $H$-equivariant sheaf of weight one on $A$ has rank divisible by $d^m$.
+\end{lem}
+\begin{proof}
+An ordinary finite-dimensional complex representation of $H$ with this central character has dimension divisible by $d^m$. Indeed the $U_a$ diagonalize simultaneously, and the $S_n$ permute all their character spaces transitively. This also proves the same assertion with $\zeta^{-1}$ in place of $\zeta$.
+
+We induct on the rank of the sheaf. Rank zero is immediate. Replace the sheaf of positive rank by its double dual $F$. This preserves the rank and the action. We claim that some line bundle $P\in\Pic^0(A)$ has $\Hom(P,F)\ne0$. For clarity, choose a coherent subsheaf of minimal positive rank and saturate it in $F$. This does not change its rank. It is reflexive since $F$ is reflexive and the quotient torsion free, by the depth lemma on the smooth base. It is slope stable for any Kähler form, having no subsheaf of smaller positive rank. By the two Hodge vanishings its first two Chern classes are rationally zero. The Bando--Siu theorem \cite[Corollary 3]{BS} in this case gives a flat unitary bundle, as in \cite[Proposition 2.4]{Mei}. The flat bundle extends over the singular locus and agrees with the reflexive sheaf. Stability forces irreducibility and the fundamental group is abelian. This gives the asserted line $P$.
+
+The flat line bundle $P$ has an ordinary $G$-linearization. Lift generators of the translations to translations of the universal cover acting trivially on the flat fibre. These lifts descend and commute. Their $d$-th powers are scalars, which can be adjusted to one by rescaling the lifts. Thus the central subgroup acts trivially on $P$. The space $W=\Hom(P,F)$ is then an ordinary representation of $H$ with the given central character. In particular $d^m$ divides $\dim W>0$.
+
+The evaluation $P\otimes W\to F$ has generic rank $\dim W$. Indeed there are no effective nonzero divisors on $A$, by $\Hdg^2(A)=0$ and positivity of their Kähler volumes. Consequently every meromorphic function is constant. For a maximal generically independent collection of sections of $F\otimes P^{-1}$, each remaining section has meromorphic coefficients in this collection, by taking ratios of minors on the locally free locus and extending meromorphically across codimension at least two. These coefficients are constant. Therefore an ordinary basis of sections is generically independent. Evaluation is equivariant, and its coherent cokernel has rank $\rank F-\dim W$. This proves the lemma by induction.
+\end{proof}
+
+To see sharpness in Theorem~\ref{i:index}, take the tensor product of the structure sheaf with the representation on basis vectors $v_b$ for $b\in(\Z/d)^m$ defined by
+\[
+    S_n v_b=v_{b-n},\qquad U_a v_b=\zeta^{a^\trp b}v_b,\qquad c v_b=\zeta v_b .
+\]
+This construction works over either field. The same argument throughout works for every primitive central character.

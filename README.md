@@ -10,6 +10,10 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 ## 允许奇异代表的后续研究
 
+**解析环面的相干指数与族 Floer 整除性**　[中文稿](analytic-index-zh.pdf) · [English manuscript](analytic-index-en.pdf) · [逐项复核及文献](index-review-zh.md) · [分节源码](source/index/)
+
+定理 1 对一类 Novikov 域解析环面计算指定扭曲相干层的秩的最大公因数。定理 12 表明，对满足所引族 Floer 无圆盘条件的嵌入对象，下面整同调稿中出现的额外浸入类不能实现。需要另行论证带换支和边界上链的族，以及范畴生成和代表问题。
+
 **分次浸入与整同调障碍**　[中文稿](primitive-classes-zh.pdf) · [English manuscript](primitive-classes-en.pdf) · [逐项复核及文献](classes-review-zh.md) · [分节源码](source/classes/)
 
 定理 1 确定紧 Calabi–Yau 上分次自旋浸入类的有理张成空间并给出整数判据。定理 2 在所有复维至少三的维数构造平坦环面，使特殊拉格朗日积分闭链生成的子群在浸入类群中有任意指定的有限指数。命题 14 给出 Joyce 3.2(a) 加 (c) 或 (c)′ 对范畴同调像的必要条件。尚未证明这些剩余类可由带边界上链的膜实现。

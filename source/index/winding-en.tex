@@ -1,0 +1,32 @@
+\section{From truncated parameters to general periods}\label{i:winding}
+The germ $W$ may be reducible or nonreduced. We use logarithmic monodromy instead of presuming that its map to the base has maximal differential rank.
+
+\begin{lem}\label{i:monodromy}
+Given \eqref{i:jets} for all $E>0$ and rationally independent positive $\lambda_j$, at least one reduced irreducible component of $W$ meets $t_1\cdots t_k\ne0$ and has full-rank image in $\Z^k$ under the winding map of the functions $t_j$ on its smooth locus there. In particular on a small simply connected open subset of that locus no nonzero polynomial with complex coefficients vanishes identically on the tuple $(\log t_1,\ldots,\log t_k)$.
+\end{lem}
+\begin{proof}
+Take small representatives of the finitely many irreducible germs, with the smooth open parts in question connected when nonempty. Equivalently one may work on the smooth locus of the normalization, omitting the preimage of the singular locus and the coordinate zeros. Suppose the conclusion on winding fails for every component. On a component contained in $t_j=0$ record the relation $t_j=0$. On each other component there is a nonzero $n\in\Z^k$ annihilating all windings. Write $n=a-b$ with $a,b$ nonnegative and disjointly supported, choosing the sign so that $\langle\lambda,a\rangle<\langle\lambda,b\rangle$.
+
+On the normalization the meromorphic function $u=t^a/t^b$ is a unit. Indeed for any prime divisor in the support of the zeros of the parameters, take a small transverse circle at a general smooth point of that divisor on the normal space. The punctured transverse disc can be taken in the open where the normalization maps to the smooth locus and all parameters are nonzero, by avoiding the other components of the excluded analytic set. Its winding for $u$ is the order along the divisor, hence zero. Every other prime divisor automatically has order zero. The normal local rings are the intersections of their height-one localizations, giving the assertion. By finiteness of analytic normalization \cite{Fis}, $u$ is integral over the ring of the component. Clear the denominator of a monic relation to obtain there
+\begin{equation}\label{i:relation}
+       t^{Na}+\sum_{\ell=1}^N f_\ell\, t^{(N-\ell)a+\ell b}=0 ,
+\end{equation}
+with holomorphic $f_\ell$ on the component. In its written form the first term is the unique term of lowest parameter weight.
+
+Lift these coefficients arbitrarily to $\cO_{W,o}$ and multiply the resulting expressions, one for each component, including the single monomials above. The product is nilpotent. Some positive power is therefore zero. But under \eqref{i:jets} for sufficiently large $E$, its unique leading monomial in $T$ survives with coefficient one: every other term has strictly larger weight, even before adding the nonnegative valuations of the lifted coefficients. This contradiction proves the winding assertion.
+
+On a coordinate neighbourhood with logarithms, an identically vanishing polynomial relation analytically continues around every loop. At a fixed point the polynomial would vanish on the translate of $2\pi\ii$ times a full-rank subgroup of $\Z^k$. This set is Zariski dense in $\C^k$, proving the last assertion.
+\end{proof}
+
+\begin{lem}\label{i:general}
+There are points arbitrarily near $o$ of the germ in Proposition~\ref{i:germ} at which $\cY_t$ is a complex torus with $\Hdg^2=\Hdg^4=0$.
+\end{lem}
+\begin{proof}
+Use a logarithm chart in the open part found in Lemma~\ref{i:monodromy}. In a marking of first cohomology the holomorphic one-forms span the row space of $(I\ \ Z(t))$. The entries of $Z(t)$ are an invertible complex linear transformation of the logarithms, by the basis property in \eqref{i:weights}. Thus no nonzero polynomial in the entries vanishes identically there.
+
+Fix $l=1,2$ and a nonzero rational $2l$-class $\gamma$ in this marking. A necessary condition for type $(l,l)$ is membership in $F^l$ for the holomorphic filtration. This is a closed algebraic condition on the $m$-plane $U$ of holomorphic one-forms: one requires $\gamma$ to belong to the subspace of the exterior algebra spanned by products with at least $l$ factors from $U$. It is a proper condition when $l<m$. Indeed in a basis expansion with a nonzero coefficient choose the $m$ basis vectors spanning $U$ to include at most $l-1$ of that monomial's $2l$ factors. This is possible because $2m-2l\ge m-l+1$. The monomial then prevents membership. Thus the condition remains proper on the dense matrix chart of planes with first block invertible. Pulling it back gives a proper analytic subset on the logarithm chart. There are only countably many rational classes, so the Baire theorem gives points avoiding all these subsets. The argument works arbitrarily close to $o$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{i:index}]
+Given $F$, take the flat analytic deformation of Proposition~\ref{i:germ} and a point as in Lemma~\ref{i:general}. The sheaf on that fibre has rank $\rank F$, with the indicated group and central character. Lemma~\ref{i:complexlem} gives divisibility. Sharpness was verified in Section~\ref{i:complex}. Alternating sums preserve divisibility, proving the last assertion.
+\end{proof}

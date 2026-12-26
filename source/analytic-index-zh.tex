@@ -1,0 +1,30 @@
+% !TeX program = xelatex
+\documentclass[11pt,UTF8,fontset=none,scheme=plain]{ctexart}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\newcommand{\hdr}{Novikov 域上的相干指数}
+\newcommand{\ftr}{研究稿\quad 2026 年 12 月 26 日\quad ·\quad 未经同行评审}
+\input{index/preamble}
+\hypersetup{pdftitle={Novikov 域解析环面的相干指数及其对族 Floer 理论的约束}}
+\ctexset{section={format=\large\sffamily\bfseries\color{deepblue},beforeskip=13pt,afterskip=6pt},
+subsection={format=\normalsize\sffamily\bfseries\color{accent},beforeskip=9pt,afterskip=4pt}}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proof}[1][\proofname]{\par\noindent{\bfseries #1}\quad\pushQED{\qed}\ignorespaces}
+\renewcommand{\endproof}{\popQED\par}
+\linespread{1.12}
+\begin{document}
+\input{index/intro-zh}
+\input{index/complex-zh}
+\input{index/family-zh}
+\input{index/formal-zh}
+\input{index/deformation-zh}
+\input{index/winding-zh}
+\input{index/floer-zh}
+\input{index/references}
+\end{document}
