@@ -4,7 +4,9 @@
 
 2026 年 12 月 24 日 · 研究手稿 · Codex 撰写和自审 · 尚未经独立同行评审
 
-[中文修订稿](counterexample-zh.pdf) · [English manuscript](counterexample-en.pdf) · [逐项复核记录](review-zh.md) · [文献检索与版本对照](status-zh.md)
+[中文修订稿](counterexample-zh.pdf) · [English manuscript](counterexample-en.pdf) · [逐项复核记录](review-zh.md) · [文献检索与版本对照](status-zh.md) · [Lean formalization and reproduction](lean-formalization/README.md)
+
+**Lean formalization update (R120, 2026-12-26):** the actual deformed analytic atlas and a global smooth positive-definite Hermitian metric have been kernel checked, alongside the earlier topology and Hamiltonian construction. The full original counterexample is **not kernel-closed**, notably the normalized hyperkähler and non-displaceability/stability obligations; see [the detailed status](lean-formalization/STATUS.md). 形式化仍为阶段性进展，并非原猜想反例的完整 Lean 证明。
 
 The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/0104196#page=25) and Thomas–Yau’s [Conjecture 7.3](https://arxiv.org/pdf/math/0104197#page=25) for smooth graded Lagrangians, with the original connected sums and ambient Hamiltonian isotopy. It constructs embedded tori on a projective K3 surface in one Hamiltonian class, with phase oscillation tending to zero. The proposed obstruction excludes every smooth special representative in that class. The calibrated limit is a cuspidal fibre. Conjectures allowing singular representatives remain outside this conclusion.
 
