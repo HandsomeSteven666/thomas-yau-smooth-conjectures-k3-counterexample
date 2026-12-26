@@ -1,0 +1,7 @@
+D=10, k=1, signed multiplicities [10201, -50197, 99602, -99602, 50197, -10201]
+480 further examples: parity, primitivity, exact moments 0..k vanish, k+1 does not
+triple overlap: no integer shift for oriented, unoriented or doubled phase
+flat products m=2..10: the final paired contraction leaves 2^(m-2) independent columns
+arXiv 16 queries, 407 versioned IDs
+GitHub 43 queries, 104 distinct links
+source consistency OK

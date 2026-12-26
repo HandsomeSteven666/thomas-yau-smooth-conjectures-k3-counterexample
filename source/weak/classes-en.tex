@@ -1,0 +1,56 @@
+\section{Homology and the role of the immersion hypothesis}\label{w:classes}
+
+Write $G=\ker([\omega]\cap\cdot:H_m(X;\Z)\to H_{m-2}(X;\R))$ and $Z(\gamma)=\int_\gamma\Omega$. Every integral Lagrangian cycle has class in $G$, by testing $\omega\wedge\eta$ on its tangent planes for every closed $(m-2)$-form $\eta$. If $Z(G)=0$, there are no nonzero special Lagrangian integral cycles at any phase, since calibration would give
+\begin{equation}\label{w:mass}
+                 \M(S)=|Z([S])|.
+\end{equation}
+This applies equally to singular cycles of arbitrary positive integer multiplicities.
+
+\begin{thm}\label{w:k3}
+There exists a closed simply connected Calabi--Yau surface on which $G$ is infinite cyclic with square $-4$ on a generator, $Z(G)=0$, and the generator is represented by a graded Lagrangian immersion of $S^2$ with transverse double points.
+\end{thm}
+\begin{proof}
+In the K3 lattice take the primitive vector $\alpha=e-2f$ in a hyperbolic summand with $e^2=f^2=0$, $e\cdot f=1$. Choose an oriented positive two-plane in $\alpha^\perp$ perpendicular to no other integral vectors except multiples of $\alpha$. Such a plane exists because the excluded proper period loci are countably many, and $\alpha^\perp$ has signature $(3,18)$. By surjectivity of the K3 period map \cite{Hu}, take a marked K3 surface with that plane as its real period plane. Its group of integral $(1,1)$ classes is exactly $\Z\alpha$.
+
+The Kähler cone is nonempty and open in real $(1,1)$ cohomology. Since there are no $(-2)$ classes, it is an entire component of the positive cone by the K3 Kähler cone theorem \cite{Hu}. The hyperplane $\alpha^\perp$ meets this component, since $\alpha$ is negative. In that intersection choose a class $w$ perpendicular to no integral classes except multiples of $\alpha$. Here one must also exclude the possibility of a further integral vector $\gamma$ whose projection to $(1,1)_\R$ is always proportional to $\alpha$. In fact the proportionality constant would be $(\gamma\cdot\alpha)/\alpha^2\in\Q$, so that $\gamma$ minus that rational multiple would be a rational vector in the period plane. We take the original period plane to contain no nonzero rational vector, again deleting countably many proper loci. Every exclusion on $w$ is now a proper hyperplane. Use the Ricci-flat Kähler representative $\omega$ of $w$ by Yau's theorem \cite{Y}. Identifying classes by Poincaré duality, $G=\Z\alpha$ and $\Omega$ has zero period there because $\alpha$ is of type $(1,1)$.
+
+The Hurewicz theorem gives a spherical map representing $\alpha$. For a smooth representative $u:S^2\to X$, $u^*[\omega]=0$ and $u^*c_1(X)=0$. The surface immersion theorem of Gromov--Lees, in \cite[Proposition 2.3]{SW}, gives a Lagrangian immersion in this homotopy class. The Maslov class vanishes since $H^1(S^2)=0$. We may arrange self-transversality and avoid triple points by small Lagrangian perturbations. For clarity, on disjoint small source patches we can vary each image point independently in all tangent directions of $X$ by Hamiltonians linear in Darboux coordinates near the point and cut off in a slightly larger embedded patch. Use their local flows on the patches, fixed in the source collars. The multiple evaluation maps for separated source points are then submersive in such local parameters. Compactness away from a neighborhood of the source diagonal, where immersions are locally injective, gives finitely many parameter families. Parametric transversality gives transverse double points and no triple points by dimension. The compact immersion has bounded curvature. At the double points no positive-area sheets coincide. Stokes on the smooth source gives \eqref{w:weak} with $B=\nabla_P\beta+\beta H$ almost everywhere. It therefore satisfies the hypotheses for a Maslov-zero cycle in \CW.
+\end{proof}
+
+Wolfson \cite{W} and Lai--Lin--Schaffler \cite[Proposition 3.1 and Remark 3.7]{LLS} already exhibit the significance of the lattice $\langle-4\rangle$. The choice of period plane here makes the exclusion of all singular calibrated cycles immediate by \eqref{w:mass}. The class is nonzero even in real homology. This contradicts the immersed claim in \CW\ Corollary 13.2, the spherical claim in Theorem 13.4 and Theorem 0.4, Corollaries 13.5 and 0.5, and the proposed Conjecture 13.6. The immersion yields a cycle also in the triangulated sense by triangulating its compact source.
+
+Theorem 13.1 of \CW\ places the resulting classes in real homology, but uses special Lagrangian \emph{cycles}. Definition 10.2 specifies integer multiplicity, and Theorem 11.1 explicitly asserts integral cycles. With those definitions Theorem 13.1 is contradicted as well. Allowing arbitrary real diffuse currents would change the statement and the compactness argument. The simultaneous conclusions of class preservation and subsequential special Lagrangian decomposition in \CW\ cannot hold for this initial cycle. This argument does not challenge the bare existence of a decreasing family without these conclusions.
+
+\subsection{Flat examples in higher dimensions}
+\begin{thm}\label{w:flat}
+For every $m\ge2$ there is a flat complex $m$-torus with $Z(G)=0$ and a graded compact Lagrangian immersion representing a nonzero integral class in $G$.
+\end{thm}
+\begin{proof}
+Start on $\R^4/\Z^4$, with $e_i$ the coordinate homology generators and $dx^i$ the dual forms. Write $e_{ij}=e_i\wedge e_j$, $dx^{ij}=dx^i\wedge dx^j$. Set
+\[
+     \alpha=e_{12}-e_{34},\qquad
+     \beta=\pa(\alpha)=dx^{34}-dx^{12}.
+\]
+Take $\omega_0$ constant with coefficients $\omega_{12}=\omega_{34}=1$ and $\omega_{13},\omega_{14},\omega_{23},\omega_{24}$ small, independent over $\Q$ together with $1$. Its Pfaffian $d$ in this orientation is positive. The integral kernel in degree two is $\Z\alpha$, and
+\[
+          \omega_0\wedge\beta=0,\quad
+          \omega_0^2=2d\,dx^{1234},\qquad
+          \beta^2=-2\,dx^{1234}.
+\]
+The forms $(\omega_0\pm\sqrt d\,\beta)/2$ are nonzero decomposable two-forms because their squares vanish. Their wedge is nonzero. Choose a constant real coframe $u^1,\ldots,u^4$ writing these forms as $u^{12}$ and $u^{34}$. With the flat unitary structure of this coframe the Kähler form is $\omega_0$, and
+\[
+            \Omega_0=(u^1+\ii u^2)\wedge(u^3+\ii u^4)
+\]
+annihilates $\alpha$ since $\Omega_0\wedge\beta=0$. A constant complex structure descends under translations without a rationality assumption on the coframe.
+
+For a graded representative, map a genus-two surface by pinching the neck to the wedge of the two coordinate tori, reversing the orientation on the second. Smooth the map within its homotopy class. The pullback of $[\omega_0]$ is zero. The complexified tangent bundle of the oriented surface is trivial as a Hermitian rank-two bundle since its first Chern class is zero. A unitary isomorphism to the pullback of the ambient tangent bundle gives a formal Lagrangian monomorphism on real tangent vectors. Its determinant evaluated on the oriented real unit area element can be made constant by multiplying one target complex coordinate by the inverse phase. The Lagrangian immersion $h$-principle \cite{Gr,Le} realizes the formal class, including the homotopy class of its Gauss map. This gives a graded immersion. Use the local transversality argument above if needed.
+
+For $m>2$ add $m-2$ standard complex one-tori with area coefficients $\lambda_j>0$ independent over $\Q$ together with the five previous independent coefficients. Use the product Kähler form and normalized product volume form. For an integral $m$-vector in the homology exterior algebra killed by contraction with the Kähler form, rational independence implies that every contraction with an added area form vanishes separately. Thus each monomial uses at most one generator of each added pair. Contraction with each cross form $dx^{13},dx^{14},dx^{23},dx^{24}$ also vanishes separately. A fixed such pair cannot occur in any monomial, since after removal of the pair the remaining basis monomial determines its source uniquely. At most two generators of the original four can occur, and only the pairs $12,34$ are possible. Degree $m$ therefore forces exactly one generator from each added pair and two from the original four. Contraction with $dx^{12}+dx^{34}$ forces the original factor to be a multiple of $\alpha$ for each remaining monomial. The product volume form has zero period on all of these classes.
+
+Take the product immersion with the real coordinate circles of the added tori. It is graded and its class is nonzero by the exterior algebra description. Small Lagrangian perturbations can again make the double points transverse without changing the class or grading property.
+\end{proof}
+
+\subsection{Implications for Thomas--Yau--Joyce}
+Suppose a category has an additive class map to middle homology, and a stability condition as in Joyce \cite[Conjecture 3.2(a)]{J}, with charge the period. If every object's class lies in $G$, then on any of the manifolds of Theorems~\ref{w:k3} and \ref{w:flat} the charge is identically zero. The category must be zero, since a nonzero object would have at least one nonzero semistable factor of strictly positive charge modulus. The class condition holds for a triangulated category generated by geometric Lagrangian cycles; for an enlargement one should verify it on the extra objects.
+
+Consequently any one nonzero object in such a category would be decisive. The immersion theorem supplies no bounding cochain. On the K3 example one can even rule out an embedded connected oriented representative of the generator: the normal Euler number of an embedded Lagrangian surface is $-\chi$, at least $-2$, whereas the generator has square $-4$. The arguments in this note do not prove that the immersed examples are objects, or that any such category is nonzero.

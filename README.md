@@ -14,6 +14,10 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 定理 1 给出对一切紧致定向浸入成立的有限集体积不等式。定理 2 证明已经光滑存在到无穷时刻的拉格朗日平均曲率流沿全部时刻收敛，保留分级、定向切平面和重数。定理 14 处理满足明确假设的奇异演化，定理 15 构造有限时刻迹，定理 16 将放大到末时刻的能量集中控制在切锥相消的质量以内。尚缺一般带手术延续及其范畴和稳定性论证。
 
+**弱相位文献复核**　[相位弱导数、驻定交汇与拉格朗日同调](weak-grading-zh.pdf) · [English manuscript](weak-grading-en.pdf) · [逐条对照表](weak-review-zh.md)
+
+对 Cooper–Wolfson 预印本第三版检验单值相位紧性、驻定整闭流分解和浸入同调断言。给出光滑收敛但单值提升丢失的曲线，以及任意维、任意小相位振幅下不能分解的驻定交汇网。这些结果未否定嵌入初值的断言，也没有证明同调障碍例满足 Floer 无障碍条件。
+
 **2026 年 12 月 26 日独立研究**　[平坦 Liouville 流形的周期障碍](liouville-obstruction-zh.pdf) · [English proof](liouville-obstruction-en.pdf) · [逐项自审、原始假设及检索记录](liouville-review-zh.md)
 
 在将无穷远凸性解释为有限型 Liouville 辛凸时，两个例子分别排除 Joyce 猜想 3.2(a) 的中心荷和 3.2(c)、(c)′ 的几何代表。质量下界对任意紧支撑闭流成立。主例的 Calabi–Yau 度量不完备。第 6 节的完备对照例没有平行体积形式。这组结果不裁决紧致或度量完备的 Calabi–Yau 情形。
@@ -71,7 +75,7 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 mkdir -p build
 (
     cd source
-    for paper in counterexample-zh counterexample-en joyce-cusp-zh joyce-covers-zh joyce-intrinsic-zh joyce-detection-zh k3-comparison-zh liouville-obstruction-zh liouville-obstruction-en compact-flow-zh compact-flow-en
+    for paper in counterexample-zh counterexample-en joyce-cusp-zh joyce-covers-zh joyce-intrinsic-zh joyce-detection-zh k3-comparison-zh liouville-obstruction-zh liouville-obstruction-en compact-flow-zh compact-flow-en weak-grading-zh weak-grading-en
     do
         for pass in 1 2 3
         do

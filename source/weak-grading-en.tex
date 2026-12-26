@@ -1,0 +1,25 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\newcommand{\hdr}{Weak gradings and Lagrangian cycles}
+\newcommand{\ftr}{Research manuscript\quad 26 December 2026\quad ·\quad Not peer reviewed}
+\input{weak/preamble}
+\hypersetup{pdftitle={Weak angular derivatives, stationary junctions and Lagrangian homology}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-13pt plus -2pt minus -1pt}{6pt}{\large\sffamily\bfseries\color{deepblue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-10pt plus -2pt minus -1pt}{4pt}{\normalsize\sffamily\bfseries\color{accent}}}
+\makeatother
+\setlength{\parindent}{1.3em}
+\linespread{1.03}
+\begin{document}
+\input{weak/intro-en}
+\input{weak/lifts-en}
+\input{weak/junction-en}
+\input{weak/classes-en}
+\clearpage
+\input{weak/references}
+\end{document}

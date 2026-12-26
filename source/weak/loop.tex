@@ -1,0 +1,23 @@
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small\sffamily},
+ arr/.style 2 args={postaction={decorate},decoration={markings, mark=at position #1 with {\arrow{Stealth[length=#2]}}}}]
+  \draw[deepblue,line width=2pt,arr={0.42}{3mm}] (-3.3,0)--(0,0);
+  \draw[deepblue,line width=2pt,arr={0.58}{3mm}] (0,0)--(3.3,0);
+  \draw[copper,line width=1.25pt,arr={0.48}{2.6mm}] (0,0) .. controls (1.00,0) and (1.16,.44) .. (1.16,.87) .. controls (1.16,2.20) and (-1.16,2.20) .. (-1.16,.87) .. controls (-1.16,.44) and (-1.00,0) .. (0,0);
+  \fill[slate] (0,0) circle (2.0pt);
+  \node[below=2pt] at (0,0) {$A$};
+  \node[below=2pt,deepblue] at (-2.19,0) {$3\beta_{-}$};
+  \node[below=2pt,deepblue] at (2.19,0) {$3\beta_{+}$};
+  \node[copper] at (0,.92) {$+2\pi$};
+  \node[copper] at (-1.84,.70) {$\beta_0+2\pi$};
+  \node[copper] at (1.64,.70) {$\beta_0$};
+  \draw[slate!38] (3.95,-.4)--(3.95,2);
+  \begin{scope}[shift={(6.2,1.45)},scale=.82]
+    \draw[deepblue,line width=2pt,arr={.32}{2.8mm}] (-2.1,0)--(2.1,0);
+    \draw[copper,line width=1.25pt,arr={0.48}{2.6mm}] (0,0) .. controls (1.00,0) and (1.16,-.44) .. (1.16,-.87) .. controls (1.16,-2.20) and (-1.16,-2.20) .. (-1.16,-.87) .. controls (-1.16,-.44) and (-1.00,0) .. (0,0);
+    \fill[slate] (0,0) circle (2.4pt);
+    \node[above=1pt] at (0,0) {$B$};
+    \node[copper] at (0,-.92) {$-2\pi$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,30 @@
+\noindent{\color{accent}\sffamily\small 拉格朗日几何\quad / \quad 文献复核}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\LARGE 相位弱导数、驻定交汇与拉格朗日同调}\par
+\titleline
+\noindent\textbf{摘要}\quad
+本文检验 Cooper--Wolfson \cite{CW} 第三版使用的单值弱相位。我们给出一列曲率一致有界的光滑分级曲线，极限不再有这种相位。又在平坦环面上给出驻定整闭流，它的实际相位有弱导数为零、振幅任意小的提升，然而在局部不能分解为有限个特殊拉格朗日整闭流之和。最后说明该稿的同调断言与已知 K3 格障碍的冲突，并在复维至少为二的每个维数给出平坦例子。本文没有断言产生同调障碍的浸入是 Floer 无障碍的。
+
+\section{所检验的条件}
+凡标有 \CW\ 的编号均指 2016 年 9 月 15 日的 \arx{1606.02691v3}，下文结论针对该版本。设 Calabi--Yau 流形的归一化平行全纯体积形式为 $\Omega$，Kähler 形式为 $\omega$。对定向的拉格朗日单位单 $m$ 向量 $\tau$，有 $\Omega(\tau)=e^{\ii\theta}$。遗忘定向后只确定模 $\pi$ 的 $\theta$。本文按通常校准意义使用相位为 $p$ 的特殊拉格朗日整闭流，即由 $\re(e^{-\ii p}\Omega)$ 校准的整闭流。其周期等于质量乘以 $e^{\ii p}$。
+
+对权测度为 $\mu$ 的整 $m$ 维 varifold $V$，\CW\ 式 (3.9) 的 $(H_2)$ 条件是
+\begin{equation}\label{w:first}
+       \int\operatorname{div}_{P}Y\,d\mu=-\int H\cdot Y\,d\mu ,
+                  \qquad H\in L^2(\mu).
+\end{equation}
+这里 $P$ 是近似切平面，测试为紧支撑光滑向量场。一阶变分没有奇异部分。在欧氏空间中，\CW\ 定义 5.1 对标量提升 $\beta$ 的弱导数要求为
+\begin{equation}\label{w:weak}
+       \int\beta\,\nabla_P\varphi\,d\mu=-\int\varphi B\,d\mu .
+\end{equation}
+等价地，逐分量测试得到
+$\int\beta\,\operatorname{div}_P Y\,d\mu=-\int B\cdot Y\,d\mu$。
+在黎曼坐标图中采用这一内蕴表述。以下分析反例都在平坦空间中，不依赖弯曲坐标图内的解释。\CW\ 定义 5.16 要求单个 $L^\infty(\mu)$ 提升满足 $B\in L^2(\mu)$。在光滑分支上分部积分得 $B=\nabla_P\beta+\beta H$。
+
+\begin{itemize}
+\item 第 \ref{w:lifts} 节检验 \CW\ 命题 5.17、引理 5.32、定理 5.33、5.34 和 10.4。当片在正测度集上重合时，浸入源上的提升在同一像点可能有多个值。
+\item 第 \ref{w:junction} 节检验 \CW\ 命题 11.2 和引理 11.3。反例用的是实际相位，且其值域可以在很短的区间内。对一般 varifold 上的函数，仅要求线性弱导数而缺少复合规则所带来的问题已有研究，参见 Menne \cite[8.3, 8.26, 8.31]{M}。
+\item 第 \ref{w:classes} 节检验关于浸入和球面类的同调断言。K3 障碍与 Wolfson \cite{W}、Lai--Lin--Schaffler \cite{LLS} 关系密切。我们区分整闭流和它在实同调中的类。
+\end{itemize}
+
+上述检验各有假设。证明中间环节的反例本身不能否定该证明所追求的全部应用。特别地，以下结果没有裁决定理 \CW\ 13.3 所讨论的\textbf{嵌入}初值的断言，也没有裁决 Joyce \cite{J} 在一般紧致情形的稳定性和手术猜想。

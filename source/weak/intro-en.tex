@@ -1,0 +1,30 @@
+\noindent{\color{accent}\sffamily\small LAGRANGIAN GEOMETRY\enspace / \enspace CRITICAL NOTES}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\LARGE Weak angular derivatives, stationary\\[2pt] junctions and Lagrangian homology}\par
+\titleline
+\noindent\textbf{Abstract.}
+We examine the single-valued weak angle in Cooper--Wolfson \cite{CW}, version 3. A sequence of smooth graded curves with bounded curvature has a limit admitting no such angle. A stationary integral cycle on a flat torus has such an angle with weak derivative zero and arbitrarily small oscillation, yet has no local finite decomposition into special Lagrangian cycles. We also explain a conflict between the homological assertions and the known K3 lattice obstruction, and give flat examples in all complex dimensions at least two. No Floer unobstructedness assertion for the obstructing immersions is made.
+
+\section{The conditions being tested}
+All numbers prefixed by \CW\ refer to \arx{1606.02691v3}, dated 15 September 2016. Our statements concern that text. We use a Calabi--Yau manifold with normalized parallel holomorphic volume form $\Omega$ and Kähler form $\omega$. For a Lagrangian unit simple oriented $m$-vector $\tau$, $\Omega(\tau)=e^{\ii\theta}$. Forgetting orientation leaves $\theta$ modulo $\pi$. We treat a special Lagrangian integral cycle of phase $p$ as a closed integral current calibrated by $\re(e^{-\ii p}\Omega)$, so that its period is $e^{\ii p}$ times its mass.
+
+For an integral $m$-varifold $V$ with weight $\mu$ the condition $(H_2)$ in \CW\ (3.9) means
+\begin{equation}\label{w:first}
+       \int\operatorname{div}_{P}Y\,d\mu=-\int H\cdot Y\,d\mu ,
+                  \qquad H\in L^2(\mu).
+\end{equation}
+Here $P$ is the approximate tangent and the tests are compactly supported smooth vector fields. There is no singular part of the first variation. In Euclidean space the weak derivative definition in \CW\ 5.1 for a scalar lift $\beta$ reads
+\begin{equation}\label{w:weak}
+       \int\beta\,\nabla_P\varphi\,d\mu=-\int\varphi B\,d\mu .
+\end{equation}
+Equivalently, test all components, obtaining
+$\int\beta\,\operatorname{div}_P Y\,d\mu=-\int B\cdot Y\,d\mu$.
+We use this intrinsic version in Riemannian charts. The analytic counterexamples below are flat, so the interpretation in a curved chart is immaterial. Definition 5.16 of \CW\ asks for a single lift in $L^\infty(\mu)$ with $B\in L^2(\mu)$. On a smooth branch $B=\nabla_P\beta+\beta H$ by integration by parts.
+
+\begin{itemize}
+\item Section~\ref{w:lifts} tests \CW\ Proposition 5.17, Lemma 5.32, Theorems 5.33, 5.34 and 10.4. A lift on the source of an immersion may have several values on sheets coinciding in positive measure.
+\item Section~\ref{w:junction} tests \CW\ Proposition 11.2 and Lemma 11.3. The counterexample uses the actual angle, even with values in a very short interval. The problem with imposing a linear weak derivative without a composition rule is known for general functions on varifolds, see Menne \cite[8.3, 8.26, 8.31]{M}.
+\item Section~\ref{w:classes} tests the homological assertions for immersions and spherical classes. The K3 obstruction is closely related to Wolfson \cite{W} and Lai--Lin--Schaffler \cite{LLS}. We specify the distinction between integral cycles and their classes in real homology.
+\end{itemize}
+
+These tests have different hypotheses. A counterexample to an intermediate proof does not by itself disprove its intended application. In particular the results below leave open the claim in \CW\ Theorem 13.3 for \emph{embedded} initial data and the general compact stability and surgery conjectures of Joyce \cite{J}.

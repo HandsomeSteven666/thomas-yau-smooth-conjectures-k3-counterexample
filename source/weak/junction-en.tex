@@ -1,0 +1,72 @@
+\section{A stationary junction with a bounded weak angle}\label{w:junction}
+\begin{thm}\label{w:star}
+For every $m\ge1$ and $\epsilon>0$ there is a closed integral Lagrangian $m$-current on the standard flat complex torus of complex dimension $m$ with the following properties.
+\begin{enumerate}
+\item Its associated varifold is stationary and admits a lift of the actual oriented angle with oscillation less than $\epsilon$ and $B=0$ in \eqref{w:weak}.
+\item Locally at a junction the current cannot be expressed as a finite sum of special Lagrangian integral cycles, even allowing arbitrary cancellation. The obstruction also applies to summands calibrated at constant phases whose varifolds satisfy \eqref{w:first} in the neighborhood.
+\item The lift fails the composition and slicing properties used in \CW\ Section 11.
+\end{enumerate}
+\end{thm}
+
+\subsection{The arithmetic of the junction}
+Choose a large even integer $D$ and put
+\[
+ a=D^2-1,\quad b=2D,\quad c=D^2+1,\qquad
+ \zeta=\frac{a+\ii b}{c}=e^{\ii\theta},\quad
+ \theta=2\arctan(1/D).
+\]
+Require $5\theta<\min(\epsilon,\pi/2)$. With $p_j\in\Z$ define
+\begin{equation}\label{w:poly}
+   P(t)=(1-t)(ct^2-2at+c)^2=\sum_{j=0}^{5} p_j t^j .
+\end{equation}
+The coefficients alternate strictly in sign starting with $p_0>0$, by expansion or by considering $P(-t)$. The three identities used below are
+\begin{equation}\label{w:balance}
+   \sum p_j=0,\qquad \sum p_j\zeta^j=0,\qquad
+   \sum p_j(j\theta)\zeta^j=0 .
+\end{equation}
+Indeed $P(1)=0$ and $P(\zeta)=P'(\zeta)=0$.
+
+In $\C/\Z[\ii]$ take the two vertices $A=0$, $B=1/2$. For $0\le j\le5$ set $v_j=(a+\ii b)^j$. As an integer vector $v_j$ has odd first coordinate and even second coordinate. It is primitive. To see this, $a,b$ are coprime and $a+\ii b$ has odd norm. A common Gaussian prime factor of $a+\ii b$ and $a-\ii b$ would divide $2a$ and $2\ii b$, hence $2$, which is impossible. The powers are likewise relatively prime to their conjugates, so the two coordinates of each power have no common rational prime factor.
+
+The edge $j$ is the image of the straight segment from $0$ to $\operatorname{sgn}(p_j)v_j/2$, with multiplicity $|p_j|$. By primitivity the full geodesic in direction $v_j$ is simple with parameter period one. Its midpoint is $B$, so the half segment is embedded, with no other visits to the vertices. Orient it from $A$ to $B$ if $p_j>0$ and from $B$ to $A$ otherwise. Its oriented unit tangent is always $\zeta^j$. Distinct edges have different slopes and intersect at only finitely many points. The diagram shows the germs at $A$, with arrows indicating orientation and each edge carrying multiplicity $|p_j|$.
+\input{weak/star}
+
+Write $I$ for the resulting current. Its boundary is $\sum p_j([B]-[A])=0$. For any smooth vector field $Y$, integrating tangential divergence on each segment gives
+\[
+      \int\operatorname{div}_P Y\,d\mu
+         =\ip{Y(B)-Y(A),\sum p_j\zeta^j}=0.
+\]
+Here we identify complex numbers with real two-vectors. Inserting $\beta_j=j\theta$ multiplies each summand by $\beta_j$. The third identity in \eqref{w:balance} gives precisely \eqref{w:weak} with $B$ there equal to zero. The unoriented and doubled angle conventions work as well. The extra crossings have zero weight and the through edges have no endpoint terms at them.
+
+Take the product with the real coordinate torus of dimension $m-1$ in the remaining complex coordinates. This is Lagrangian. The angles are unchanged, and integration in the added variables gives zero for their tangential divergence, also when weighted by $\beta$. Thus both identities persist. Locally about the vertex times a point of this torus, the current is a union of six half $m$-planes meeting along a common $(m-1)$-plane.
+
+\subsection{Excluding all finite decompositions}
+Suppose $I=\sum_k L_k$ locally with integral cycles calibrated at constant phases. Group them by phase modulo $\pi$. At almost every point with respect to the sum of their weight measures the contributing sheets have the same unoriented tangent, by rectifiability and differentiation on their union. Thus different groups are mutually singular. All cancellations occur within a group. Each group current must equal the portion of $I$ with that phase modulo $\pi$, including zero where $I$ has canceled. The six phases are pairwise distinct modulo $\pi$. The group for $j=0$ must give just its half-plane with nonzero multiplicity, whose boundary along the junction contradicts closedness.
+
+There is a version requiring only \eqref{w:first} on each calibrated summand. Within the group of phase $0$ modulo $\pi$, form the signed difference of the varifolds of phase $0$ and phase $\pi$ modulo $2\pi$, adding those with the same phase. This signed varifold is exactly the positive half-plane varifold for $j=0$. Indeed at each common tangent, calibration fixes the orientation for phase zero, and phase $\pi$ reverses it. Thus the signed multiplicity is just the coefficient of the group current in that orientation, including wherever this coefficient vanishes. Its first variation is supported with nonzero density on the junction. But the first variation of the finite signed sum in \eqref{w:first} is absolutely continuous with respect to the sum of $m$-dimensional weight measures, which assigns the junction zero mass. This too is impossible. This treats the terminology of \CW\ Proposition 11.2 both for cycles and for the Lagrangian currents of Definition 10.2.
+
+\subsection{What fails in slicing}
+A smooth function $f$ with $f(0)=1$ and $f(j\theta)=0$ for $1\le j\le5$ isolates the $j=0$ half-plane. Its weighted current has boundary along the junction and $f(\beta)$ does not have zero weak derivative. In fact its derivative distribution has a singular part, although $B=H=0$ for the original lift.
+
+For \CW\ Lemma 11.3 use the local one-dimensional star in a Euclidean ball. Let $\beta_\eta$ be the smooth ambient mollifications in \CW\ Definition 4.2, using a finite portion of the star containing the ball. On a fixed interior point of each ray they tend to its value. By the intermediate value theorem along the path joining a point of the first ray to one of the last through the origin, every $s\in(0,5\theta)$ is attained for every sufficiently small $\eta$. The counting measure of the level is at least one. In the product example the same path over every point of a smaller tangential disc gives a uniform positive lower bound on $\HH^{m-1}$ of the level by orthogonal projection.
+
+One can also check the size of the error. On the first and last rays take points at distance $K\eta$ from the origin, for fixed $K$ large enough that their $\eta$-balls see only the respective straight ray. The normalized averages tend to $0$ and $5\theta$, since the kernel has unit integral along a full line and the extra denominator term is $O(\eta)$. Cauchy--Schwarz on the path of length $2K\eta$ gives
+\[
+           \int |\nabla_P\beta_\eta|^2\,d\mu\ \ge\ \frac{c_\theta}{\eta}
+\]
+for all small $\eta$, with $c_\theta>0$. In particular (11.2)--(11.4) in \CW\ cannot give the proposed vanishing. This completes the proof of Theorem~\ref{w:star}. The example tests the local proposition for stationary cycles. It does not identify this specific junction as a limit of the proposed flow.
+
+\begin{cor}
+No sequence of smooth compact oriented Lagrangian immersions can converge to this junction as position-angle measures with locally bounded mass and uniformly locally bounded $L^2$ mean curvature in a neighborhood of the junction.
+\end{cor}
+\begin{proof}
+Suppose there were such a sequence. On a smaller neighborhood take a subsequential limit retaining oriented tangent vectors. Its spatial marginal is the stated integral collection of half-planes. By Allard compactness \cite{All} the unoriented varifold limit is rectifiable and hence its plane is determined almost everywhere by that marginal. The angle determines the orientation. Thus the weighted currents converge on smooth tests for each smooth $f$ of angle. On the smooth sources, Stokes and $|\nabla\theta|=|H|$ give
+\[
+       |\partial T^f(\eta)|\le
+         \left(\int |H|^2\,d\mu\right)^{1/2}
+         \left(\int |\eta|_*^2 |f'(\theta)|^2\,d\mu\right)^{1/2}
+\]
+with integrals over the test neighborhood and comass $|\cdot|_*$. Choose $f$ equal to one near zero and zero near the other five angles. The second factor tends to zero, while the limiting boundary is nonzero for some test. This contradicts the bound.
+\end{proof}
+
+More generally, replace the square in \eqref{w:poly} by power $k+1$, $k\ge1$, and require $(2k+3)\theta<\min(\epsilon,\pi/2)$. The same construction has weak derivative zero for \emph{every} power $\beta^r$ with $0\le r\le k$. In fact $(t\,d/dt)^rP$ vanishes at $\zeta$ for each such $r$, and all coefficients still alternate strictly. The very same half-plane obstruction persists. Thus prescribing any fixed number of linear identities for polynomial moments does not suffice.
