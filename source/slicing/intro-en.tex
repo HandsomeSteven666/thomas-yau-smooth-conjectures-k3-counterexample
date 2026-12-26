@@ -1,0 +1,54 @@
+\noindent{\color{accent}\sffamily\small SYMPLECTIC GEOMETRY\enspace / \enspace STABILITY CONDITIONS}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\LARGE Stability and special representatives\\[2pt] on flat Calabi--Yau tori}\par
+\titleline
+\noindent\textbf{Abstract.}
+We give a criterion for the existence of a stability condition with prescribed special factors in terms of cheaper presentations of two-factor extensions. We then study flat Calabi--Yau tori admitting two transverse Lagrangian subtori with rationally independent symplectic pairings. In dimension at least three we prove generation by their translates with rank-one local systems, in the derived category built from tautologically unobstructed embedded branes. We construct the unique stability condition of period charge making these translates semistable at their geometric phases. When the sum of the positive angles lies between $\pi$ and $(m-1)\pi$, including the endpoints, every semistable object has a special representative by an immersed union with triangular data, with unique induced current in this category. We also identify the geometric hearts. In the orthogonal case categorical mass equals minimum volume. We give consequences for existing smooth flows. No assertion of general existence of a flow or of generation for arbitrary immersed bounding cochains is used.
+
+\section{Scope and statements}\label{s:intro}
+Let $X$ be a real torus of dimension $2m$ with a constant symplectic form $\omega$. Let $A,B$ be complementary in tangent spaces, connected Lagrangian subtori through the origin. Their sum map is a covering
+\[
+             p:\hX=A\times B\longrightarrow X,\qquad
+             N=\deg p=|A\cap B|.
+\]
+In integral coordinates of the two factors assume
+\begin{equation}\label{s:generic}
+ p^*\omega=\sum_{i,j} C_{ij}\,\dd x_i\wedge\dd y_j,\qquad
+ C\in\GL_m(\R),\quad \{C_{ij}\}_{i,j=1}^m
+              \ \text{linearly independent over }\Q .
+\end{equation}
+Independence is unchanged by integral changes of the two bases. Examples include the finite diagonal quotients in \cite{IC} and the product lattice itself. Equip $X$ with any translation invariant compatible Calabi--Yau structure with parallel normalized volume form $\Omega$. Write $\alpha_i\in(0,\pi)$ for the positive angles taking $T_0 A$ to $T_0 B$, i.e.\ in unitary coordinates the planes are $\R^m$ and $\bigoplus_i e^{\ii\alpha_i}\R$. Put
+\[
+                       s=\frac1\pi\sum_i\alpha_i,\qquad 0<s<m .
+\]
+Choose orientation and lift on $A$, and those on $B$ with phase difference $s$ in units of $\pi$. Use the same data on translates. We divide $\Omega$ by a constant of norm one so $A$ has phase zero, and write $v_A,v_B$ for the positive volumes. To undo this normalization rotate the charge and translate the real phases by the original phase of $A$.
+
+The coefficient field $K$ is the universal Novikov field over $\C$ with real exponents and finite support below each bound. Set $U_K=\{u\in K^*:\val u=0\}$. Our category $\cD(X)$ is $H^0\Tw$ of the graded Fukaya category whose objects are compact spin graded embedded Lagrangians $L$ with rank-one $U_K$ local systems and a choice of tame $J_L$ for which
+\begin{equation}\label{s:taut}
+           \text{every $J_L$-holomorphic disc with boundary on $L$ is constant}.
+\end{equation}
+We use the tautologically unobstructed construction of \cite{A2,A3}, trivial background, and the grading convention of \cite[(2.13), \S 2.5]{J}, so $[1]$ increases the real phase by one. Passing to the opposite category converts the opposite convention. A complex is finite, with a strictly triangular twisting matrix. We include coincident copies as distinct labelled terms. Its \emph{geometric presentation} consists of this immersed disjoint union of the shifted terms and its triangular data, as in \cite[Remark 2.24]{J}. Each term already satisfies \eqref{s:taut}. This specifies the enlargement precisely and does not presume a theory at arbitrary singularities. We explain the coefficients and realization further below.
+
+\begin{thm}[Generation and stability]\label{s:main}
+Assume \eqref{s:generic} and $m\ge3$.
+\begin{enumerate}
+\item The translates of $A,B$ with all rank-one $U_K$ local systems generate $\cD(X)$ by finite triangulated operations. The category is idempotent complete. Sending an embedded brane to its oriented fundamental class induces
+\[
+               \cl:K_0(\cD(X))\longrightarrow
+                  \Z[A]\oplus\Z[B]\subset H_m(X;\Z).
+\]
+\item There is a unique stability condition with charge $Z=\int_{\cl(\cdot)}\Omega$ for which all these affine branes are semistable at their geometric phases. They are stable. The stability condition is locally finite and has the support property for the indicated lattice.
+\item Suppose
+\begin{equation}\label{s:chamber}
+                              1\le s\le m-1 .
+\end{equation}
+Then the stable objects are exactly these affine branes and their shifts. Every nonzero semistable object of phase $t$ admits a geometric presentation by special Lagrangians of constant phase $\pi t$. Conversely every nonempty such special presentation is semistable of phase $t$. Its integral current, counting multiplicities, is determined by the object among all special presentations.
+\item Under \eqref{s:chamber}, a nonzero object admits a geometric presentation with all angles in a given interval $I\subset\R$ if and only if the angles $\pi\phi$ of all its Harder--Narasimhan factors lie in $I$. In particular Joyce's geometric hearts of width $\pi$ with boundary avoiding the special phases are bounded hearts, with the indicated slope stability.
+\end{enumerate}
+\end{thm}
+
+\begin{thm}[Volume and flows]\label{s:volume}
+If $A,B$ are orthogonal, the sum of the absolute central charges of the Harder--Narasimhan factors of any object equals the minimum of the volumes of its geometric presentations, with sheets counted separately. All connected components of minimizing smooth terms are translates of $A$ or $B$ with shifts. If in addition $m\ge4$, a connected almost calibrated embedded brane as in \eqref{s:taut} is isomorphic to a single shifted affine brane. Any smooth embedded Lagrangian mean curvature flow from it existing for all positive time converges smoothly to the underlying translate with multiplicity one.
+\end{thm}
+
+We use the analytic generation theorem of the companion manuscript \cite{G}, proved there by deformation, valuation and cohomology methods independent of Fukaya categories. The finite covering argument below needs only its untwisted version. The role of the disc hypothesis is explicit in Section~\ref{s:product}. All statements here about Joyce's programme refer to this category. We have not identified it with the category of all immersed branes with unrestricted bounding cochains.

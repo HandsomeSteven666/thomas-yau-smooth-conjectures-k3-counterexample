@@ -1,0 +1,106 @@
+\section{Volume, multiplicities and existing flows}\label{s:last}
+Suppose first that \eqref{s:chamber} holds. For $E$ write $a_j,b_j$ for the multiplicities of the affine types $A[j],B[j]$ in the Harder--Narasimhan filtration refined into stable factors, summed over all cosets and characters. Put all these integers equal to zero for $E=0$. In particular the categorical mass is
+\[
+                      m_Z(E)=\sum_j(a_j v_A+b_j v_B).
+\]
+Indeed the charge of an equal-phase block has absolute value equal to the sum over its stable factors.
+
+\begin{lem}[Probes in every degree]\label{s:probe}
+For an $A$-probe on a coset different from all the finitely many $A$ cosets of the stable factors, and likewise for a $B$-probe,
+\begin{equation}\label{s:probes}
+        \dim_K\Hom^k(A_*,E)=N b_{-k},\qquad
+        \dim_K\Hom^k(B_*,E)=N a_{m-k}.
+\end{equation}
+The probe characters can be arbitrary.
+\end{lem}
+\begin{proof}
+Apply $\Hom^*(A_*,-)$ to the refined filtration. All $A$ terms give zero. A $B[j]$ term contributes in degree $-j$ only, and preceding $B$ terms have shifts at least $j$. By induction all preceding contributions lie in degrees at most $-j$. There is no target for the connecting arrow of degree one, so contributions add with no cancellations. For the other probe use degree $m-j$ for an $A[j]$ term.
+\end{proof}
+
+Now assume orthogonality. Let $J_A(P),J_B(P)$ be the absolute Jacobians of an $m$-plane $P$ under orthogonal projection to the planes $T A,T B$ respectively. For $P$ with graded angle $\theta$, set
+\[
+        w^A_j(P,\theta)=J_A(P)\,\mathbf1_{\mu(B,P)=m-j},\qquad
+        w^B_j(P,\theta)=J_B(P)\,\mathbf1_{\mu(A,P)=-j}.
+\]
+Define a weight to be zero when the pair in the corresponding index is nontransverse. These are continuous functions on the graded Lagrangian planes: the indices are locally constant on transverse pairs and the corresponding Jacobian vanishes elsewhere. Their sums over $j$ are $J_A$ and $J_B$.
+
+\begin{prop}\label{s:count}
+For any geometric presentation $L$ of $E$, there are nonnegative finitely supported real sequences $u_j,v_j'$ with
+\begin{align}
+  \frac1{v_A}\int_L w^A_j\,\dvol &= a_j+u_j+u_{j+1},\label{s:moreA}\\
+  \frac1{v_B}\int_L w^B_j\,\dvol &= b_j+v_j'+v_{j+1}'.\label{s:moreB}
+\end{align}
+\end{prop}
+\begin{proof}
+Consider the projection $X\to X/B$ with its flat quotient metric. Its differential has Jacobian $J_A$ on the given plane, and $\vol(X/B)=v_A/N$ because $A\to X/B$ is a local isometry of degree $N$. For almost every coset $B_*$ the intersections with all the terms are transverse by Sard's theorem; omit also the finite exceptional cosets of Lemma~\ref{s:probe}. Let $c_k$ count intersections of index $k$ with the graded terms, with multiplicity. These are the dimensions of the cochains computing $\Hom^*(B_*,E)$, since the twist changes the differential but adds no generators. To see this with arbitrary prior Floer choices, take the transverse probe as a new label, use zero Hamiltonian on the transverse pairs with it, and extend the data relative to the old subcategory. Equivalently use the twisted module of Floer cochains with these transverse ends. The fixed brane terms and the cochains for their twists need no perturbation involving the new label.
+
+Writing $d_k$ for the rank of the differential out of degree $k$, rank--nullity gives
+\[
+                         c_k=N a_{m-k}+d_{k-1}+d_k.
+\]
+The counts are measurable and integrable by the area formula. The ranks are determined recursively by the counts and the fixed Betti numbers, starting from zero below the finite degree range given by \eqref{s:angle}. Thus no measurable choice of perturbations is required. Integrating with $k=m-j$ over $X/B$ and dividing by $v_A$ gives \eqref{s:moreA} with $u_j=v_A^{-1}\int d_{m-j}$. The other formula is obtained by projecting to $X/A$ and taking $k=-j$.
+\end{proof}
+
+\begin{proof}[Volume assertion in Theorem~\ref{s:volume}]
+If $\beta_l\in[0,\pi/2]$ are the principal angles of a plane to $T A$, then
+\[
+                J_A+J_B=\prod_l\cos\beta_l+\prod_l\sin\beta_l\le1 .
+\]
+Indeed the first two factors in the two products give $\cos(\beta_1-\beta_2)\le1$ after addition. Equality in dimension at least three requires all angles zero or all angles $\pi/2$: a common interior angle for the first two makes both products positive, and the third factors strictly decrease the sum. Therefore
+\begin{equation}\label{s:excess}
+ \vol(L)-m_Z(E)=\int_L(1-J_A-J_B)\,\dvol
+                      +2\sum_j(v_A u_j+v_B v_j')\ \ge 0 .
+\end{equation}
+The presentation by the refined Harder--Narasimhan word has exactly the volume $m_Z(E)$, with the empty presentation for zero. In equality every tangent plane is one of the two affine types by continuity. Each connected component of each embedded term is therefore a full coset by compactness. This proves the first two assertions.
+\end{proof}
+
+\subsection{Limit counts}
+The next consequence also applies in dimension three.
+\begin{prop}\label{s:limits}
+Suppose smooth graded geometric presentations of a fixed $E$ have uniformly bounded real angles and converge in the joint measures of position, angle and oriented plane to a finite sum of special Lagrangian integral cycles with their real phase labels. Then the limit is a sum of affine translates. If $a^\infty_j,b^\infty_j$ are their counts by type and shift, then
+\begin{equation}\label{s:extra}
+          a^\infty_j=a_j+k_j+k_{j+1},\qquad
+          b^\infty_j=b_j+l_j+l_{j+1}
+\end{equation}
+for nonnegative integers $k_j,l_j$ of finite support. In particular if the limiting angles lie in an interval of length strictly less than $\pi$, the counts agree exactly with $a_j,b_j$.
+\end{prop}
+\begin{proof}
+For a calibrated cycle write its class as $a[A]+b[B]$ rationally, using the contraction argument of Proposition~\ref{s:charge} on the almost everywhere Lagrangian planes. Orthogonal volume forms of the two factors give
+\[
+   \M(T)\ge\int (J_A+J_B)\,\dd\|T\|
+             \ge |a|v_A+|b|v_B\ge |T(\Omega)|=\M(T).
+\]
+Hence only the two planes occur. The two parts are closed separately: test on $(m-1)$-forms with factors only from the first summand, and then only from the second. The signed weight of each part is invariant under translations along its plane by the resulting distributional derivative identities. Disintegrating into Haar measures on the cosets, the quotient measure must be atomic by positive integer density; a non-atom contributes zero density since a ball of radius $r$ meets each coset in volume at most $C r^m$. Atoms have integer multiplicity. This is the argument of \cite[\S 6]{IC}, valid for arbitrary finite index and volumes. Each label therefore has the asserted form.
+
+The continuous weights above recover the multiplicity at every shift on this limit after division by the corresponding volume. Uniform angle bounds give a common finite degree range. Pass to the limit in Proposition~\ref{s:count}, computing the error coefficients successively from the largest index downwards. The limits are nonnegative, and integer by this recursion since the differences of counts are integers. This proves \eqref{s:extra}. Any strictly positive error would force both of two adjacent shifts of one type in the limit, with angles differing by $\pi$.
+\end{proof}
+
+\subsection{A phase oscillation gap}
+\begin{prop}\label{s:gap}
+In the full range \eqref{s:chamber}, suppose $L$ is a connected embedded brane defining a nonzero object $E$. If it is not isomorphic to a shifted affine brane, then
+\[
+            \frac{\osc\theta_L}{\pi}>
+                            \min\{s,m-s\}-1 .
+\]
+In particular in the orthogonal case with $m\ge4$ every connected almost calibrated embedded brane is isomorphic to a single shifted affine brane. The latter conclusion still holds for oscillation at most $\pi$ if its period is nonzero.
+\end{prop}
+\begin{proof}
+An embedded rank-one brane has no negative self Hom and a connected such brane has degree-zero endomorphism space of dimension at most one. Indeed in a Weinstein chart use a small exact graph of the differential of a Morse function with one minimum and one maximum on the connected closed manifold. Such a function exists by the elementary handle decomposition with a single $0$- and top handle \cite{Mil}. Indeed in an index-ordered decomposition the graph of the $0$- and $1$-handles is connected, since higher handles cannot join components. Group the zero handles and the one handles of a spanning tree into one ball, then apply the same argument upside down. These two sets of indices are disjoint since $m\ge3$. The generator degrees are the Morse indices or their complements, with a single generator of degree zero. This upper bound needs no assertion about the self Floer differential. Nonzero $E$ therefore has endomorphism ring $K$.
+
+Unless the submanifold itself is an affine translate, both outer bounds in \eqref{s:extreme} are strict. At equality on the upper side, take $P$ from Proposition~\ref{s:sorted}. The perturbation in \eqref{s:sep} raises its phase strictly over all intersections, now using only $\theta_L\le\pi\phi(P)$ everywhere. This contradicts the nonzero map. At equality on the lower side use a perturbation with negative Laplacian near the intersection and the nonzero map to $Q$. An actual affine translate already gives a shifted affine brane.
+
+Write $w=\phi^+(E)-\phi^-(E)$. If the claimed strict bound fails for a non-affine object, then $w<\min\{s,m-s\}-1$. All degree-one Hom spaces between unlike types in this phase range vanish by the degree formulas of Proposition~\ref{s:sorted}. They also vanish between distinct coset-character labels of the same type. Thus the ordered word splits as a direct sum indexed by the unshifted labels. Indeed Hom vanishing in degree one from a new letter to a block of different labels follows by exact sequences from the vanishing on each letter. Inductively the connecting morphism has only its own label component, so the other summands split off. Each nonempty ordered block is nonzero by its filtration with decreasing phases. Since the endomorphism ring is $K$, only one label occurs.
+
+Let this label be $S$. Use a heart $\cA_h$ from Section~\ref{s:slice}, replacing $S$ by its simple shift in that heart. The ordered blocks of shifts are the shifted cohomology objects of $E$, by uniqueness of truncations. If two different cohomology degrees $a<b$ occurred as the first and last, the top cohomology would map nontrivially to the bottom through $S$, since both have only that simple as a factor. As in Lemma~\ref{s:images}, projection and inclusion give a nonzero negative endomorphism. Thus only one degree occurs. A length greater than one in that degree would give a nonzero noninvertible endomorphism by the same simple quotient and subobject construction. This proves the gap. In the almost calibrated case a nonempty brane has nonzero period by projection onto the middle ray of its angle interval. Now $s=m/2$ gives the assertions.
+\end{proof}
+
+\begin{proof}[Flow assertion in Theorem~\ref{s:volume}]
+Let $L_t$ be the stated flow. The real angle solves the heat equation, so its values remain in the initial closed interval of width less than $\pi$. On every compact time interval the Lagrangian isotopy is Hamiltonian: the contraction of the normal velocity with $\omega$ on the submanifold is $\pm\dd\theta$, so one extends the corresponding time-dependent potential smoothly from the embedded slices. Thus each $L_t$ with transported brane data represents the same object. In particular \eqref{s:taut} is retained by transport of its witnessing tame structure.
+
+By \cite[Theorem 2, Corollary 13]{CFlo} there is joint convergence and Hausdorff convergence to the support of the resulting sum of labelled calibrated integral cycles. By Propositions~\ref{s:limits} and~\ref{s:gap} there is just one translate, with multiplicity one and the prescribed shift. Its position agrees with that of the categorical affine brane: if it were a different parallel translate, Hausdorff convergence would make $L_t$ disjoint from the categorical one for all large $t$, contradicting the nonzero Floer group from that object.
+
+Finally this convergence is smooth by local regularity for mean curvature flow \cite{Wh}. To spell out the density check, take any sequence of times tending to infinity and consider time translates on $[-2,1]$ in flat coordinate balls. The weight measures converge at every such time to the fixed smooth multiplicity-one torus, uniformly on compact time intervals against fixed continuous tests by convergence on the full tail. In the universal flat cover one can use the usual Euclidean Gaussian integrals over the periodic lifts: masses per fundamental domain are uniformly bounded, so the Gaussian tails and their derivatives at a fixed positive scale are summable uniformly on compact sets of centres. For sufficiently small fixed scale the limit ratios are at most $1+\epsilon$ uniformly, since the parallel lifted planes other than a nearest one contribute an exponentially small tail as the scale decreases. The same bound with $2\epsilon$ holds on the time translates at that scale, uniformly by compactness of the centre parameters. Huisken monotonicity bounds all smaller ratios. Choose $\epsilon$ below half the local regularity threshold. This gives uniform interior curvature bounds, and the interior derivative estimates give smooth subsequential convergence on smaller time intervals. The unique multiplicity-one limit and Hausdorff convergence imply single-sheeted smooth graphical convergence on the entire tail. This proves Theorem~\ref{s:volume}.
+\end{proof}
+
+\subsection{What remains}
+In dimension three the two affine types can occur in a single almost calibrated window with a nonzero degree-one extension. The count formula gives the type and real phase multiplicities of a long-time limit in this case, without identifying the locations of all repeated translates. Even for higher dimensions no continuation through a finite singular time has been constructed here. Outside \eqref{s:chamber}, the heart of Section~\ref{s:slice} still determines a stability condition, but a connecting arrow from a higher quotient to a shifted lower subobject can give a new stable object. Identifying all such objects geometrically is a further problem.

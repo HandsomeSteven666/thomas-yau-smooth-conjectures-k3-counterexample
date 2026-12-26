@@ -1,0 +1,75 @@
+\section{A two-factor criterion for the global problem}\label{s:abstract}
+We first give a reduction which applies without a torus fibration. All triangulated categories below are essentially small. A word $S_1,\ldots,S_l$ for $E$ means a finite filtration by triangles
+\[
+  E_{i-1}\longrightarrow E_i\longrightarrow S_i
+                   \longrightarrow E_{i-1}[1],\quad E_0=0,\quad E_l\simeq E.
+\]
+The empty word represents zero. For classes $\bC,\bE$ denote by $\bC*\bE$ the class of extensions, with subobject term in $\bC$ followed by quotient term in $\bE$ in this order. The octahedral axiom gives
+$(\bC*\bE)*\bF=\bC*(\bE*\bF)$. In particular adjacent letters can be grouped, and any word for their middle object may then be substituted. If a shift-closed collection $\bS$ generates by finite triangulated operations, every object has a word. Indeed the words are closed under extensions and shifts and thus under cones as well.
+
+Let $\G$ be a finite-rank free abelian group with a norm on its real span. Suppose given $\cl:K_0(\cD)\to\G$, $Z:\G\to\C$ and a shift-closed collection $\bS$ of nonzero objects with specified phases $\phi(S)$, satisfying
+\begin{align}
+ &\phi(S[1])=\phi(S)+1,\qquad
+ Z(S):=Z(\cl S)=r_S e^{\ii\pi\phi(S)},\qquad r_S>0,\qquad
+ \|\cl S\|\le C r_S,\label{s:bounds}\\
+ &\Hom(S,T)=0 \quad\text{if }\phi(S)>\phi(T).\label{s:vanish}
+\end{align}
+Here and below the class and charge maps are homomorphisms. For calibrated integral representatives in a closed Calabi--Yau manifold take the free part of integral middle homology. Then \eqref{s:bounds} follows by integrating a fixed finite list of smooth forms representing a dual basis and using their sup comass norms. There is no assumption of a discrete subgroup of periods.
+
+\begin{thm}[Two-factor criterion]\label{s:binary}
+Suppose $\bS$ generates $\cD$ up to direct summands. The following are equivalent.
+\begin{enumerate}
+\item There is a locally finite stability condition with charge $Z\circ\cl$ in which the objects of $\bS$ are semistable of the specified phases, and every nonzero semistable object has a word consisting of letters of its own phase.
+\item For every $U,V\in\bS$ with $\phi(U)>\phi(V)$ and every \emph{nonzero} $f:U\to V[1]$, the middle object in
+\[
+                V\longrightarrow E\longrightarrow U
+                        \xrightarrow{f} V[1]
+\]
+has a word of cost strictly less than $r_U+r_V$, where the cost is the sum of $r_S$ over the letters. This word need not be in any order.
+\end{enumerate}
+If these assertions hold, the slicing is uniquely determined. It satisfies the support property for $\G$ and $\cD$ is idempotent complete. The generators suffice without taking direct summands. In part 2 only phase differences in $(0,1]$ need be considered.
+\end{thm}
+\begin{proof}
+First assume part 2. Work initially in the triangulated subcategory generated without summands. The set of costs below any finite bound is finite. Indeed \eqref{s:bounds} and the discreteness of the lattice leave only finitely many classes under a cost bound, hence only finitely many positive costs of individual letters and a uniform positive lower bound for these costs. This bounds the number of letters as well. Among the words for an object choose one with least cost and, at that cost, fewest inversions relative to weakly decreasing phases.
+
+Suppose two adjacent terms are $V,U$ with $\phi(V)<\phi(U)$. Group them by associativity. If the connecting map is nonzero, substitute the cheaper word from part 2. Otherwise the pair is split, and substituting $U,V$ removes precisely one inversion. Both are impossible. Grouping the resulting weakly decreasing word into equal-phase blocks gives a Harder--Narasimhan filtration. Define $\cP(t)$ to be zero together with the objects having a word of phase $t$. Shift and the charge property are immediate, and orthogonality follows by the long exact Hom sequences and \eqref{s:vanish}. These are the slicing and stability axioms. Standard uniqueness of Harder--Narasimhan factors gives uniqueness with the stated requirements. The last statement about phase differences follows already from \eqref{s:vanish} applied to $U,V[1]$.
+
+On a block the triangle inequality for the norm gives $\|\cl E\|\le C|Z(E)|$. In any interval of width less than one, projection of charges to its middle ray is bounded below on each letter by a fixed positive multiple of $r_S$. Any nonzero object of the interval category has such a word with phases in the interval. The projection is additive in strict short exact sequences of the quasi-abelian interval category, since these come from triangles \cite[\S\S 4--5]{Bri}. Consequently every chain of strict subobjects or quotients of a fixed object has bounded length when all inclusions or quotient maps are proper. This proves local finiteness. The slicing gives a bounded $t$-structure, so the generated triangulated category is idempotent complete by the elementary argument below. Its fully faithful inclusion is therefore closed under all summands existing in $\cD$. By the generation hypothesis it equals $\cD$.
+
+Conversely assume part 1. Let $\cA_a=\cP((a,a+1])$ and $H_a^j$ be its cohomology functors. On that heart put
+\[
+            \ell_a(W)=\im\big(e^{-\ii\pi a}Z(W)\big),\qquad
+            h_a(D)=\sum_j\ell_a(H_a^jD).
+\]
+The first is nonnegative and additive. A long exact cohomology sequence shows that $h_a(E)\le h_a(V)+h_a(U)$. More precisely the difference is twice the sum of $\ell_a$ on the images of the connecting maps $H_a^j(U)\to H_a^{j+1}(V)$. The sums are finite. For any $D$, if $D_i$ are its semistable factors, then
+\[
+             h_a(D)=\sum_i |Z(D_i)|\,|\sin\pi(\phi(D_i)-a)|,
+\quad
+             \frac{\pi}{2}\int_0^1 h_a(D)\,\dd a
+                    =\sum_i |Z(D_i)|.
+\]
+Indeed grouping the factors in the shifted hearts computes the $t$-cohomology objects, and each shifted factor contributes the displayed absolute value.
+
+A nonzero $f$ requires $\phi(U)\le\phi(V)+1$. Since $\phi(V)<\phi(U)$, there is a nonempty open interval of cuts for which $U$ and $V[1]$ lie in the same open phase interval of length one. They are in the corresponding heart, and $f$ has nonzero image there. Except for the countable set of cuts where some nonzero lattice period lies along the boundary line, every nonzero heart object has strictly positive $\ell_a$. Thus the preceding triangle inequality is strict on a set of positive measure, using the $1$-periodicity of $h_a$. Integration gives a strict decrease of the sum of the masses of the semistable factors of $E$. Concatenating the words from part 1 gives precisely the required cheaper word.
+\end{proof}
+
+\subsection{The splitting step}
+For completeness let $e$ be an idempotent on $D$ in a category with a bounded $t$-structure. Induct on the cohomological amplitude. In one degree this is abelian splitting. In the truncation triangle $L\to D\to H\to L[1]$ removing the top cohomology, split the induced idempotents on $L,H$ by induction. The connecting arrow is block diagonal by naturality. Complete the two diagonal entries to triangles and take their direct sum. By the axioms for a morphism of triangles this identifies the resulting middle term with $D$ inducing the identity on $L,H$. Its projection onto the first summand gives a split idempotent $p$ on $D$ inducing the same maps on the end terms as $e$. Put $v=ep+(1-e)(1-p)$. This gives a map of the triangle inducing identities on both end terms, so $v$ is invertible. Since $ev=vp$, the idempotent $e$ splits.
+
+The criterion is useful even when the only possible connecting maps are isomorphisms. For general compact manifolds it leaves two geometric questions: generation by the proposed special objects and strict cost reduction for the indicated extensions. A decrease in the volume of an arbitrary smooth surgery alone does not supply a cheaper word of special objects.
+
+\begin{lem}[Hearts from a collection]\label{s:heartlemma}
+Let $\bS_0$ be a possibly infinite set of generators up to direct summands in a $K$-linear triangulated category. Assume
+\[
+ \Hom^j(S,T)=0\ (j<0),\qquad
+ \Hom^0(S,T)=
+ \begin{cases}K\id & S=T,\\0&S\ne T,\end{cases}
+                    \qquad S,T\in\bS_0 .
+\]
+Then the extension closure of $\bS_0$ is a bounded heart of finite length, with exactly these simple objects up to isomorphism. Generation holds by words in the shifts, and $K_0$ is free on $\bS_0$.
+\end{lem}
+\begin{proof}
+Work again before taking summands. In any word of shifts, swap adjacent $V[i],U[j]$ with $i<j$ if the connecting map vanishes. Otherwise $U[j]\to V[i+1]$ is an isomorphism by the assumptions, and the pair can be deleted. This terminates by length and inversions. The objects with words in nonnegative shifts and those with words in nonpositive shifts give $\cD^{\le0}$ and $\cD^{\ge0}$ of a bounded $t$-structure. Shift closure in the required directions is direct, orthogonality follows from the negative Hom vanishing, and the truncation triangle is obtained by splitting the ordered word at zero. Equivalently this gives the orthogonal pair $\cD^{\le0},\cD^{\ge1}$ with triangles for every object. In such a triangle for $E$ the arrow from the first term is universal from $\cD^{\le0}$ by orthogonality also against $\cD^{\ge1}[-1]$. The dual assertion holds for the other arrow. Thus these classes have the required closure under retracts. Ordered words give the cohomological truncations by uniqueness. Their blocks with one shift are in the shifted heart, and the heart consists of the words in unshifted letters.
+
+The triangles of such a word are short exact sequences there. A nonzero subobject of a letter has some letter as its first nonzero subobject, which then maps isomorphically to the original letter. Thus the letters are simple and all objects have finite length. Boundedness gives idempotent completeness as before. Finally $K_0$ of a bounded heart identifies with that of its category by alternating cohomology, and the Jordan--Hölder multiplicities give the claimed free basis.
+\end{proof}

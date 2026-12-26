@@ -1,0 +1,37 @@
+\section{Finite covers and descent without extracting summands}\label{s:descent}
+Let $G=\ker p$ act by translations on the product. Both projections of $G$ into the individual factors are injective: a point with one projection zero and sum zero has both projections zero. This simple observation removes stabilizers from the argument. Equivariant split-generation under free finite quotients was studied in \cite{Wu}. We give the particular descent proof needed here, including generation without summands.
+
+\begin{lem}\label{s:pull}
+Pullback of branes and their data defines an exact functor $p^*:\cD(X)\to\cD(\hX)$. Pullbacks carry their natural $G$-identifications, and for $E,F\in\cD(X)$
+\[
+            \Hom^*(E,F)\ \simeq\
+                \Hom^*(p^*E,p^*F)^G .
+\]
+In particular the functor is conservative.
+\end{lem}
+\begin{proof}
+Use the full inverse image of each embedded brane, allowing disconnected branes, and pull back its local system, spin structure, grading and almost complex structure. A disc would project to a disc, so \eqref{s:taut} holds. For a finite list lift the Floer data, including Hamiltonian perturbations. A generator has the $|G|$ lifts of its underlying point or chord, with canonically identified coefficient and orientation spaces. Every contributing polygon downstairs has a unique lift once a lift of its output is fixed, since the domain is simply connected. Its other corners then determine the lifted inputs. The linearized operators are identified by the covering, so regularity and the signs are preserved. Conversely every lifted solution projects to a solution. This also applies to the continuation and gluing data. The isolation of a lift of a corner is unaffected by any disconnection of a boundary label.
+
+It follows that sending a generator to the sum of its lifts identifies downstairs cochains with the invariant cochains, with all higher products. The same argument with continuation identifies units and permits the use of these regular lifted data for this full subcategory, independently of other data used upstairs. The deck identifications amount to permutation of the lifts, with the pulled-back brane data. Extending entry by entry to triangular matrices gives the functor on twisted complexes and the invariant cochain identification for their morphisms: all inserted entries in a twisted differential are themselves pullbacks. Taking invariants is exact over $K$ by averaging. Thus the assertion holds in cohomology. Vanishing after pullback forces the identity to vanish before pullback.
+\end{proof}
+
+\begin{prop}\label{s:down}
+The affine branes generate $\cD(X)$ by finite triangles, sums and shifts.
+\end{prop}
+\begin{proof}
+On the product take the heart given by Lemma~\ref{s:heartlemma} with the simple collection of all $\hA_i$ and $\hB_j[-1]$. The hypotheses hold by Lemma~\ref{s:hom} and Proposition~\ref{s:up}, since the mixed Hom degrees are $1$ and $m-1$. The deck action permutes these simples and is $t$-exact. It acts freely on their isomorphism classes since it acts freely on each of the two sets of cosets and distinct cosets give nonisomorphic simples. Each orbit sum is the pullback of an affine brane with its indicated shift. Indeed on each coset above a given downstairs translate the covering map restricts to a diffeomorphism, and one transports the chosen character by that diffeomorphism. The other copies are its translates, with the natural permutation identifications.
+
+For $E\in\cD(X)$ set $F=p^*E$ and induct on
+\[
+                        \sum_j\length H^j(F)
+\]
+in this heart. If the sum is zero, $E=0$ by Lemma~\ref{s:pull}. Otherwise let $a$ be the least nonzero cohomology degree and choose a simple subobject $S\hookrightarrow H^a(F)$. Take the direct sum of all its deck translates with their equivariant maps into $H^a(F)$. The resulting map
+\[
+                  \bigoplus_{g\in G}gS\longrightarrow H^a(F)
+\]
+is a monomorphism. Any nonzero kernel would contain a simple subobject, which would have to map into a single summand because the summands are pairwise nonisomorphic simples. The individual maps are nonzero. This proves the assertion.
+
+Shift by $[-a]$ and compose with the natural truncation map $H^a(F)[-a]\to F$. The composite is invariant by functoriality of truncation. By the orbit description and Lemma~\ref{s:pull} it comes from a map $P[-a]\to E$ downstairs for an affine brane $P$ with the appropriate shift. The pullback of its cone has $a$-th cohomology the cokernel above, and all other cohomologies unchanged, by injectivity. The induction sum decreases by $|G|$. This proves finite generation downstairs.
+\end{proof}
+
+This proves part 1 of Theorem~\ref{s:main}: the integral class assertion follows from Proposition~\ref{s:charge}, and idempotent completeness follows by applying Lemma~\ref{s:heartlemma} now on $X$. The proof does not assume stability on either of the two categories.

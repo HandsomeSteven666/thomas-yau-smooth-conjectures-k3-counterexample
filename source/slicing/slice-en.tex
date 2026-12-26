@@ -1,0 +1,36 @@
+\section{The unique slicing prescribed on the affine objects}\label{s:slice}
+\begin{proof}[Proof of part 2 of Theorem~\ref{s:main}]
+For any integer $1\le h\le m-1$ use the collection
+\[
+                    \bS_h=\{A_i\}_i\ \cup\ \{B_j[-h]\}_j .
+\]
+The mixed Hom degrees from the first type to the second and in the reverse direction are respectively $h,m-h$, both positive. Hence Lemma~\ref{s:heartlemma} and Proposition~\ref{s:down} give a bounded finite-length heart $\cA_h$ with precisely these simples. Choose $h$ with $|s-h|<1$, possible since $0<s<m$. The two simple phases are $0$ and $t=s-h$. Choose $a$ so that both lie in $(a,a+1)$. Rotate the charge by $e^{-\ii\pi a}$. It is a stability function on $\cA_h$, since every nonzero object has a positive integral combination of the two simple charges, both strictly in the upper half-plane.
+
+It has the Harder--Narasimhan property. Among nonzero subobjects of an object take one of greatest phase, and among these choose one of greatest length. The possible pairs of multiplicities are finite. The chosen subobject is semistable, and every nonzero subobject of the quotient has strictly smaller phase: otherwise its preimage would have larger phase or the same phase and greater length. Induct on length. By \cite[Proposition 5.3]{Bri} we obtain a stability condition. Undo the rotation by adding $a$ to the phases. Simples are stable. For the support property, projection onto the middle ray of the two simple charges bounds the absolute charge of any heart object from below by
+\[
+             \cos(\pi |t|/2)\,(r v_A+l v_B),
+\]
+where $r,l$ are its nonnegative total multiplicities of the two types. Thus it bounds a positive multiple of the norm of the class. Shifts give the bound for all semistables. In particular their charges are bounded away from zero; projection on any interval of width less than one proves local finiteness as in Theorem~\ref{s:binary}.
+
+For uniqueness, any stability condition as in part 2 has a heart $\cP((a,a+1])$ containing $\bS_h$, so it contains $\cA_h$. Inclusion between bounded hearts on the same category forces equality. Indeed the two corresponding nonpositive subcategories are ordered in that direction by bounded truncations in the smaller heart; the nonnegative subcategories are ordered in the same direction by the same argument. Orthogonality reverses one of the inclusions, giving equality. The stability function on the common heart determines the slicing. This also proves independence of the allowed choices $h,a$.
+\end{proof}
+
+\begin{prop}\label{s:sorted}
+If \eqref{s:chamber} holds, the semistable objects of phase $u$ are precisely the extensions of affine branes shifted to phase $u$. Their stable factors are those letters. For any nonzero $E$ let $\phi^+(E)$ and $\phi^-(E)$ denote its largest and smallest Harder--Narasimhan phases. There are shifted affine branes $P,Q$ of those respective phases with
+\[
+                         \Hom(P,E)\ne0,\qquad
+                         \Hom(E,Q)\ne0 .
+\]
+\end{prop}
+\begin{proof}
+Apply Theorem~\ref{s:binary} to all shifted affine branes. The support bound on individual letters follows from their two positive volumes. For unlike types, if $u,v$ are the respective source and target phases, the sole possible Hom degree is
+\[
+             u-v+s\quad(A\to B),\qquad
+             u-v+m-s\quad(B\to A).
+\]
+This follows by shifting the degrees in Lemma~\ref{s:hom}. When $u>v$ it is strictly greater than one in either case. For like types a morphism between distinct labels vanishes in all degrees, and the minimal degree for the same label is $u-v$. Thus there is no degree-zero morphism from higher to lower. A nonzero degree-one morphism in this direction can only be the scalar isomorphism between one letter and the shift of the other. Its cone is zero, giving the empty word of smaller cost. This verifies the criterion, including both endpoints of \eqref{s:chamber}. By uniqueness the resulting condition is the one above. The shifted letters are stable, and the words of a fixed phase are filtrations in the semistable abelian category, hence give exactly the stable factors.
+
+Choose a stable subobject of the first semistable factor, and a stable quotient of the last. Their composites to and from $E$ are nonzero. For example, in the triangle of the first factor and the remaining lower factors $D$, the kernel of the map from the Hom into the first factor is covered by $\Hom(P,D[-1])=0$. The last-factor argument is dual.
+\end{proof}
+
+For $1<s<m-1$ same-phase letters of unlike types have no degree-one morphisms. For $s=1$ or $m-1$ such morphisms really occur. The proof groups them within a single phase block, without splitting their extensions. This distinction is needed for representatives at the two walls.

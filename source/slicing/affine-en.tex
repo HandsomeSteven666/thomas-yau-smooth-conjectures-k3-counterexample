@@ -1,0 +1,33 @@
+\section{The affine branes and the class map}\label{s:affine}
+Denote by $A_x(\eta)$ and $B_y(\xi)$ the branes on the two families of translates with the chosen lifts, the spin structures from constant frames and the indicated characters into $U_K$. The parameters $x\in X/A,y\in X/B$ in this notation label cosets. We allow changes of spin on an oriented torus by changing the character by the corresponding sign representation: the change in the relative spin orientation line is its parallel transport along the boundary arcs. This follows directly from the two extensions of the spin data on the path of tangent spaces at a corner and their gluing \cite[(2.55), \S 8.1]{A2}. We count the same brane once, using the constant frame choice. We abbreviate these objects by $A_i,B_j$ where an index includes the coset and character.
+
+\begin{lem}\label{s:hom}
+In the following formulas degrees are cohomological. The notation $K^N[-r]$ denotes a graded vector space of dimension $N$ concentrated in degree $r$.
+\begin{align*}
+ \HF^*(A_i,A_{i'})&=
+ \begin{cases}H^*(\TT^m;K)&i=i',\\0&i\ne i',\end{cases}
+   &\HF^*(B_j,B_{j'})&=
+ \begin{cases}H^*(\TT^m;K)&j=j',\\0&j\ne j',\end{cases}\\
+ \HF^*(A_i,B_j)&=K^N,
+   &\HF^*(B_j,A_i)&=K^N[-m].
+\end{align*}
+For general transverse graded Lagrangians $L,L'$ the generator degree at an intersection $z$ satisfies
+\begin{equation}\label{s:angle}
+ \frac{\theta_L(z)-\theta_{L'}(z)}{\pi}<\mu_{L,L'}(z)
+ <\frac{\theta_L(z)-\theta_{L'}(z)}{\pi}+m .
+\end{equation}
+\end{lem}
+\begin{proof}
+The relative second homotopy groups of the affine tori vanish, since their fundamental groups inject into that of $X$ and $\pi_2(X)=0$. The usual small Hamiltonian Floer--Morse comparison on a torus gives the ordinary cohomology with the quotient local system for two characters on the same coset. Equivalently one works in the Weinstein chart: the area of any strip after a small Hamiltonian displacement differs by zero from the small action difference in that chart, because the annular ambiguity after capping the ends is a relative disc with boundary on the same torus. More explicitly, pull back the displaced boundary by the Hamiltonian path; at the ends use the constant chords over critical points of the small Morse function. This gives a disc relative to the torus, of zero symplectic area. Monotonicity then excludes strips leaving the chart for small displacement, and the local comparison counts Morse flow lines with exactly their parallel transports \cite{Flo,Sei}. The cochain complex of a torus with a nontrivial rank-one character is contractible: it is the tensor product of the two-term complexes for the generators with maps $\eta_l-1$, one of which is invertible. Different parallel cosets are disjoint.
+
+At a transverse intersection the degree is $(\sum\alpha_i+\theta_L-\theta_{L'})/\pi$, using the local positive angles, by the convention \cite[(2.13)]{J}. This gives \eqref{s:angle} and the degrees $0,m$ for the two orders of the affine types by the chosen lifts. There are $N$ transverse intersections with one-dimensional coefficient fibres and no possible degree-one differential.
+\end{proof}
+
+\begin{prop}\label{s:charge}
+The oriented fundamental class map is defined on $\cD(X)$, with values initially in $(\Q[A]+\Q[B])\cap H_m(X;\Z)$. It is determined by Euler pairings with $A,B$. Its period has values $v_A,v_B e^{\ii\pi s}$ on the affine generators.
+\end{prop}
+\begin{proof}
+For every oriented Lagrangian $L$ the cap product $[\omega]\cap[L]$ vanishes. The coordinate one-forms $\dd x_i,\dd y_j$ have rational periods on $X$ by finite index. Independence in \eqref{s:generic} implies that contraction of $[L]$ by each $\dd x_i\wedge\dd y_j$ vanishes in the exterior algebra of rational homology. Each mixed basis monomial can be detected uniquely in one such contraction. Thus $[L]=a[A]+b[B]$ rationally.
+
+For a transverse pair the parity of the Floer degree is its intersection sign up to a fixed dimension sign. Indeed in the angle coordinates the positive sines have positive product, interleaving the real and imaginary axes costs a fixed sign, and the change between the second orientation and its positive-angle frame is $(-1)^\mu$. Thus the Euler pairing agrees with intersection up to this fixed sign. Small Hamiltonian perturbations preserve the class. Euler pairings are finite and additive on triangles by the long exact sequence. As $|[A]\cdot[B]|=N$ and the two self-intersections vanish, the two pairings recover $a,b$, including their signs. This proves independence of the signed sum of term classes of a twisted complex from its presentation, and additivity. Integral homology has no torsion, so rational equality suffices for integral classes. Integrating $\Omega$ gives the stated values. The stronger integral image follows once generation is proved.
+\end{proof}
