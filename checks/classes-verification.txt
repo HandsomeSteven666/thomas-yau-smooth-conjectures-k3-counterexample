@@ -1,0 +1,8 @@
+m = 3 mixed contractions, saturated index, primitive vector, pairings and test classes OK
+m = 4 mixed contractions, saturated index, primitive vector, pairings and test classes OK
+m = 5 mixed contractions, saturated index, primitive vector, pairings and test classes OK
+m = 6 mixed contractions, saturated index, primitive vector, pairings and test classes OK
+m = 7 mixed contractions, saturated index, primitive vector, pairings and test classes OK
+m = 8 mixed contractions, saturated index, primitive vector, pairings and test classes OK
+arXiv attempts, parsed responses, distinct identifiers 27 13 240
+GitHub queries and distinct visible URLs 75 201

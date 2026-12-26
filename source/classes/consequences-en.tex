@@ -1,0 +1,46 @@
+\section{Flow and category consequences}\label{h:joyce}
+Fix any of the examples of Theorem~\ref{h:gap}. For an integral current, the condition of having phase within $\epsilon$ of $s$ requires a Lagrangian tangent plane and an oriented phase in this arc at almost every point. For immersed representatives it suffices that this holds on every sheet almost everywhere.
+
+\begin{prop}\label{h:phase}
+Every class $w$ admitting integral cycles with phase within $\epsilon$ of $s$ for arbitrarily small $\epsilon$ belongs to $\cS(X)$. In fact such a class has a calibrated integral representative if nonzero. For each $V<\infty$, there exists $b=b(X,V)>0$ such that every closed oriented smooth Lagrangian immersion in a class outside $\cS(X)$ of volume at most $V$ satisfies
+\begin{equation}\label{h:energy}
+                           \int_L |H_L|\,d\mu_L\ge b ,
+\end{equation}
+where $H_L$ is the mean curvature vector in the trace convention. This includes ungraded immersions.
+\end{prop}
+\begin{proof}
+For the first assertion let $Z(w)=\langle[\Omega],w\rangle$. The mass, or even the volume counting sheets, is at most $\re(e^{-\ii s} Z(w))/\cos\epsilon$ for $\epsilon<\pi/2$. Take a flat limit along $\epsilon\to0$. The class is retained, and the lower semicontinuity and comass inequalities give equality of the mass with the pairing with $\re(e^{-\ii s}\Omega)$. A nonzero class gives a nonzero calibrated limit. The argument also works for varying $s$ by passing to a subsequence modulo $2\pi$.
+
+Here is a short proof of \eqref{h:energy} for these tori. Suppose a violating sequence has $E_i=\int|H_i|\to0$. On its source the phase map to the circle has differential of norm $|H_i|$ by the Lagrangian mean curvature identity. Choose integers $N_i\to\infty$ so slowly that $N_i E_i\to0$. Subdivide the circle by $N_i$ equally spaced cuts with a common rotation chosen so that all are regular values and the sum of their level-set volumes is at most $2N_iE_i/(2\pi)$. Such rotations exist by coarea and Sard's theorem, also when $E_i=0$.
+
+Push forward the oriented levels. Each is an integral $(m-1)$-cycle of small mass. By the local isoperimetric inequality for small cycles on a compact manifold \cite{FF,Fed} it has an integral filling of mass at most a constant times its mass to the power $m/(m-1)$. Use the same filling at the common cut of adjacent bands. Correct each oriented band by the two fillings with the signs canceling its boundary. The resulting closed currents $T_{i,a}$ sum to the original current, and the sum of all filling costs tends to zero. Writing $s_{i,a}$ for a band centre and $v_{i,a}$ for its volume, we have uniformly in the bands
+\[
+ \M(T_{i,a})\le v_{i,a}+o(1),\quad
+ T_{i,a}(\re(e^{-\ii s_{i,a}}\Omega))
+                  \ge v_{i,a}\cos(\pi/N_i)-o(1).
+\]
+If for infinitely many $i$ one band had class outside $\cS(X)$, choose one such band each time. Pass to a flat limit, with centres convergent modulo $2\pi$ and band volumes convergent in $[0,V]$. The inequalities give a calibrated cycle or zero. The integral classes eventually equal its class, by testing on a finite integral cohomology basis of the torus. This contradicts the choice. Thus all corrected bands, hence their sum, have class in $\cS(X)$.
+\end{proof}
+
+\begin{cor}\label{h:duration}
+For any such class outside $\cS(X)$ and initial volume at most $V>0$, smooth Lagrangian mean curvature flow has duration at most $V^2/b^2$. The same bound holds for a flow with locally finitely many replacements that preserve the total class and do not increase volume, provided it is smooth between replacements and satisfies the volume dissipation inequality across each piece.
+\end{cor}
+\begin{proof}
+At smooth times $\int |H_L|^2\ge b^2/V$ by Cauchy--Schwarz. Integrate the first variation inequality for volume and sum across the replacements.
+\end{proof}
+
+\begin{prop}[A necessary condition for the singular conjecture]\label{h:HN}
+Let a triangulated category $\cD$ have an additive class map $\kappa:K_0(\cD)\to H_m(X;\Z)$ and a stability condition with the finite Harder--Narasimhan property. Assume for each nonzero semistable object either a special Lagrangian integral representative of its class or integral representatives of that class with arbitrarily narrow phase about the prescribed angle. Then
+\[
+                   \kappa(K_0(\cD))\ \subset\ \Z[A]+\Z[B] .
+\]
+In particular each such class has both intersection numbers with $A$ and $B$ divisible by $d^m$. For $w_d$ both have absolute value $d^{m-1}$.
+\end{prop}
+\begin{proof}
+Apply Proposition~\ref{h:phase} to the factors of a finite Harder--Narasimhan filtration, and add their classes using the distinguished triangles. Now use Theorem~\ref{h:gap}. The intersection calculation uses $[A]^2=[B]^2=0$ by disjoint translations and $|[A]\cdot[B]|=d^m$ with constant local sign.
+\end{proof}
+
+This applies to the class map of Joyce \cite[Conjecture 3.2(a)]{J} together with (c) or (c)$'$ when the proposed representatives give closed integral currents with that class. In particular it applies if negligible singular sets are allowed while retaining those current properties. If the category retains the standard rank-one branes on $A,B$, the image under these hypotheses is exactly $\cS(X)$, since the two subtori have injective fundamental groups in the aspherical torus and bound no nonconstant holomorphic discs. A finite integral terminal splitting as envisaged in \cite[Conjecture 3.34]{J} also forces the initial class into $\cS(X)$ whenever the total class is preserved.
+
+\subsection{Where unobstructedness enters}
+Lemma~\ref{h:PT} is an immersion theorem, with no assertion about the Maurer--Cartan equation. A brane in class $w_d$ with a bounding cochain, retained with its class by the proposed category, would contradict the hypotheses of Proposition~\ref{h:HN} taken together. We have not constructed such a brane. In dimension three Proposition~\ref{h:surgery} ensures that a disc boundary lifting continuously to the source is nullhomologous there. A disc with one branch change instead gives a path between different preimages. Surjectivity on fundamental groups, which here follows from surjectivity on $H_1$ and commutativity of $\pi_1 X$, even allows one to modify such a path by a loop to obtain a contractible image in $X$. Thus this topology does not exclude a single branch change. The vanishing criterion in \cite[Proposition 13.9]{AJ} requiring both $H_{m-2}(L;\Q)=0$ and no branch generator of index two does not apply to this construction. A failure of unobstructedness on the whole complement of $\cS(X)$ is compatible with the results here. In particular this paper gives no counterexample to Joyce's compact Fukaya-category conjecture.

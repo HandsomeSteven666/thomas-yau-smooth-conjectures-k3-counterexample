@@ -1,0 +1,50 @@
+\section{稳定切丛结构与整数提升}\label{h:formal}
+Rathel-Fournier \cite{RF} 在恰当辛流形情形的前人工作基础上，以稳定切丛结构研究一般拉格朗日浸入配边。这里仅需求普通同调中的像。我们加入自旋与分次条件，把有理提升问题从整数切丛问题中分离出来。
+
+用 $\Omega$ 平凡化 $TX$ 的行列式，记 $\tau:X\to B\SU$ 为其虚秩零的稳定分类映射。实丛复化给出 $c:B\Spin\to B\SU$，其中行列式用定向平凡化。取同伦拉回和另一个同伦纤维
+\[
+ \cB=X\times^h_{B\SU}B\Spin,\qquad
+ \cE=\hofib\bigl(\xi:X\longrightarrow K(\Q^r,2)\bigr),\qquad
+ \cB_\xi=\cB\times_X\cE .
+\]
+这里 $\xi$ 分类式 \eqref{h:xidef} 的上同调类组，到 $X$ 的映射取纤维化模型。以 $\gamma$ 表示从 $B\Spin$ 拉回的秩零万有稳定实自旋丛，在 $\cB_\xi$ 上沿用此记号。令
+\[
+         M=\Th_{\cB}(-\gamma),\qquad M_\xi=\Th_{\cB_\xi}(-\gamma).
+\]
+这是两个负次同伦群为零的 Thom 谱。均以 $\h$ 表示整数稳定 Hurewicz 映射再接定向 Thom 同构。投影 $\cB\to X$ 记为 $q$，遗忘映射 $j:\cB_\xi\to\cB$ 及相应的 Thom 谱映射同记为 $j$。
+
+\begin{lem}\label{h:PT}
+有 $\cL(X)=(qj)_*\h(\pi_m M_\xi)$。
+\end{lem}
+\begin{proof}
+由稳定切丛结构的 Pontryagin--Thom 定理（例如 \cite[\S 2.3]{RF}），$\pi_m M$ 的代表是光滑闭 $m$ 维流形 $L$，带稳定切丛的自旋结构、映射 $f:L\to X$ 和保行列式的稳定同构
+\begin{equation}\label{h:SU}
+                   TL\otimes\C\simeq f^*TX.
+\end{equation}
+事实上，数据包括 $TL-\R^m$ 与 $\gamma$ 的拉回之间的稳定同构，以及同伦拉回中的特殊酉分类映射间的道路。到普通同调的 Thom 映射给出沿结构映射推到 $\cB$ 的基本类。对 $M_\xi$ 还要给出 $\xi f$ 的零伦。这恰好要求所有 $f^*\xi_j$ 消失，等价于 $f^*[\omega]$ 在实上同调中为零。后一等价用到 $L$ 上的有理基及式 \eqref{h:xidef} 中的线性无关性。
+
+稳定自旋结构诱导切丛的自旋结构。式 \eqref{h:SU} 中的特殊酉丛已在秩 $m$ 上同构。事实上，相邻映射 $B\SU(a)\to B\SU(a+1)$ 的同伦纤维是 $S^{2a+1}$，故当 $a\ge m$ 时它在 $m$ 维复形 $L$ 上的丛分类集合间诱导单射。$m=1$ 时带行列式平凡化的两个丛均平凡。光滑逼近后，在 $L$ 上选度量并取光滑特殊酉同构。限制到实部便得覆盖 $f$、相位恒为一的拉格朗日丛单射。由 $f^*[\omega]=0$，Gromov--Lees 浸入定理 \cite[定理 2.3]{RF} 给出经拉格朗日丛单射到一个浸入微分的同伦。沿同伦可输运实分次，映射同伦类和 $L$ 上的自旋结构均保持。
+
+反之，在浸入诱导度量下，拉格朗日浸入微分的复化为酉同构。其行列式是相位，分次给出此行列式到常值一的同伦。等价地，取实提升 $\theta$ 并乘以 $e^{-\ii\theta/m}$ 即得到特殊酉同构。同时 $\omega$ 的拉回为零。故自旋分次浸入提供所需全部数据，两向得证。
+\end{proof}
+
+\begin{lem}\label{h:cofiber}
+对 $a\in\pi_m M$，有 $a\in j_*(\pi_m M_\xi)$ 当且仅当张量 $\R$ 后成立。
+\end{lem}
+\begin{proof}
+对每个素数 $p$，底空间遗忘映射 $j$ 的纤维 $K(\Q^r,1)$ 的正次模 $p$ 同调消失。它可由 $(S^1)^r$ 依次乘 $2,3,4,\ldots$ 的映射望远镜建模。基本群是直极限 $\Q^r$，高阶同伦群消失。正次模 $p$ 同调的直系统每逢 $p$ 的倍数就经过零映射。因此 Serre 同调谱序列给出底空间的模 $p$ 同调同构。由 Thom 同构，$M_\xi\to M$ 的同伦余纤维 $D$ 负次同伦群为零，且对所有 $p$ 都有 $H_*(D;\mathbb F_p)=0$。
+
+在 $D$ 上乘 $p$ 的余纤维的整数同调为零，因为将此余纤维列与 $H\Z$ 作粉碎积，第三项的同伦群计算的正是 $H_*(D;\mathbb F_p)$。此余纤维的负次同伦群也为零，对首个可能非零的次数用稳定 Hurewicz 定理，知其可缩。故每个素数的乘法在 $\pi_*D$ 上都可逆。这些群是有理向量空间，$a$ 的提升障碍在 $\pi_m D$ 中，扩张到 $\R$ 后为零就已为零。由同伦正合列得结论。
+\end{proof}
+
+\begin{prop}[整数判据]\label{h:integer}
+令
+\[
+                K^m_\xi=\ker\bigl(j^*:H^m(\cB;\R)\to H^m(\cB_\xi;\R)\bigr).
+\]
+则 $w\in\cL(X)$ 当且仅当存在 $a\in\pi_m M$ 满足整数等式 $q_*\h(a)=w$，且 $\h(a)_\R$ 零化 $K^m_\xi$。
+\end{prop}
+\begin{proof}
+谱的有理稳定 Hurewicz 同构再接 Thom 同构，把实系数下的遗忘同伦映射识别为底空间普通实同调上的 $j_*$。在域上其像恰为上同调拉回核的零化子。应用引理 \ref{h:PT} 与 \ref{h:cofiber}。
+\end{proof}
+这里的整数提升 $a$ 无须在 $f^*[\omega]$ 上施加条件。命题通过 $q_*\h(a)=w$ 保留扭元信息，未断言实系数像内每个整数类都具有这种提升。

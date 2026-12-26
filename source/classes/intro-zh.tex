@@ -1,0 +1,47 @@
+\noindent{\color{accent}\sffamily\small 辛拓扑\enspace / \enspace 校准几何}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\LARGE 分次拉格朗日浸入与\\[3pt]特殊拉格朗日分解的整同调障碍}\par
+\titleline
+\noindent\textbf{摘要}\quad
+本文确定紧 Calabi--Yau 流形中闭自旋分次拉格朗日浸入类的有理张成空间，并以一个稳定切丛配边群及一次实上同调计算给出整数判据。若底空间是环面且特殊酉切丛平凡，整数答案恰为辛类的帽积核。在每个复维数至少为三的维度上，我们构造平坦 Calabi--Yau 环面，使特殊拉格朗日积分闭链生成的子群在浸入类群中的指数可以是任意给定的有限正整数。我们还证明子群外每个浸入类的质量都有严格正的间隙，并讨论这对流的延拓以及 Fukaya 范畴的同调像有何约束。本文未证明这些类的浸入无阻碍。
+
+\section{中维同调中的两个子群}\label{h:intro}
+设 $X$ 是连通紧 Kähler 流形，复维数 $m\ge1$，辛形式为 $\omega$，平行全纯体积形式 $\Omega$ 的余质量归一为一。本文的源流形均紧且无边界。考虑 $H_m(X;\Z)$ 的下列子群。
+\begin{itemize}
+\item $\cL(X)$ 由自旋定向分次拉格朗日浸入 $f:L\looparrowright X$ 的类 $f_*[L]$ 组成。源允许不连通。分次是 $\Omega$ 在定向切平面上的相位的实角提升。反向时在角上加 $\pi$，不交并对应同调类相加。
+\item $\cS(X)$ 由特殊拉格朗日积分闭链的类生成。此处非零的这种闭链指无边界的积分流，由某个常数 $s$ 对应的 $\re(e^{-\ii s}\Omega)$ 校准。不同加项允许有不同相位。除积分闭链及校准条件外，不对奇异集另加拓扑或正则性要求。
+\end{itemize}
+一般的 $X$ 上不预设两个子群有包含关系。写成
+\begin{equation}\label{h:xidef}
+         [\omega]=\sum_{j=1}^r \lambda_j \xi_j,\qquad
+         \xi_j\in H^2(X;\Q),
+\end{equation}
+实数 $\lambda_j$ 在 $\Q$ 上线性无关。具体可在有理上同调基下取 $[\omega]$ 的坐标，以这些实坐标张成的有理向量空间的一组基重新展开。因此对整数或有理类 $w$，实系数下 $[\omega]\cap w=0$ 等价于有理系数下所有 $\xi_j\cap w=0$。
+
+\begin{thm}\label{h:statement}
+$\cL(X)$ 在 $H_m(X;\Q)$ 中张成的有理向量空间恰为
+\begin{equation}\label{h:ann}
+ \bigcap_j\ker(\xi_j\cap\,\cdot\,)
+       \ \cap\ \bigcap_{k\ge 1}\ker(c_{2k+1}(TX)\cap\,\cdot\,).
+\end{equation}
+对于整数类 $w$ 有如下结论。
+\begin{enumerate}
+\item $m\le 3$ 时，$w\in\cL(X)$ 当且仅当实系数下 $[\omega]\cap w=0$。
+\item $m=4$ 时还须有闭自旋四维流形到 $X$ 的映射代表 $w$，且 $\langle c_2(TX),w\rangle\in48\Z$。这些条件也充分。
+\item 在任何维数，若 $X$ 微分同胚于环面，$TX$ 作为 $\SU(m)$ 丛平凡，判据仍然只有实系数下 $[\omega]\cap w=0$。
+\end{enumerate}
+所有维数通用的整数判据见命题 \ref{h:integer}。
+\end{thm}
+
+\begin{thm}\label{h:gap}
+给定 $m\ge3$ 和 $d\ge2$，存在平坦 Calabi--Yau $m$ 维复环面 $X$，包含体积为一、切空间互补的定向拉格朗日子环面 $A,B$，满足
+\[
+ \begin{gathered}\cS(X)=\Z[A]+\Z[B],\qquad
+ \cL(X)=\cS(X)+\Z w_d,\\
+ w_d=\frac{[A]-(-1)^m[B]}{d},\qquad
+ \cL(X)/\cS(X)\cong\Z/d .\end{gathered}
+\]
+每个特殊拉格朗日积分闭链都是 $A,B$ 的平移的整系数组合。若 $\lambda[A]+\mu[B]\in\cL(X)\setminus\cS(X)$，则该类的任何积分闭链的质量均严格大于 $|\lambda|+|\mu|$，正间隙只需依赖此类。
+\end{thm}
+
+质量结论按固定同调类陈述。这里质量有上界的范围内只有有限多个可能的同调类。环境同调虽无扭元，分解障碍却依赖整系数，不能用实线性泛函分离得到。从 $\cL(X)$ 进一步进入有边界上链的对象所能实现的类，仍需单独论证。第 \ref{h:joyce} 节给出对 Joyce 猜想 \cite{J} 的确切逻辑推论。

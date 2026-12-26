@@ -1,0 +1,53 @@
+\section{Excluding all other calibrated integral cycles}\label{h:calib}
+Let $\alpha=\dd x_1\wedge\cdots\wedge\dd x_m$ and $\beta=\dd y_1\wedge\cdots\wedge\dd y_m$ be the parallel volume forms of the two summands, extended by orthogonal projection. Here we use $\det C=1$.
+
+\begin{lem}\label{h:planes}
+For any unit simple $m$-vector $\tau$ and $m\ge3$ one has
+\[
+                         |\alpha(\tau)|+|\beta(\tau)|\le 1 .
+\]
+Equality holds precisely on the planes $U,V$, with either orientation.
+\end{lem}
+\begin{proof}
+Take principal angles $a_i\in[0,\pi/2]$ with $U$. The two terms are $\prod_i\cos a_i$ and $\prod_i\sin a_i$, as is also seen by diagonalizing the squared projection onto $U$ on the given plane. The sum using only the first two factors is $\cos(a_1-a_2)\le1$. For equality we need $a_1=a_2$. If this common angle is interior, both products are positive at this stage, and multiplying by the third factors strictly decreases their sum. At an endpoint every remaining angle must be the same endpoint.
+\end{proof}
+
+\begin{lem}\label{h:constancy}
+Suppose $m\ge2$. Every integral $m$-cycle on $X$ whose approximate tangent plane equals $U$ or $V$ almost everywhere is a finite integer combination of translates of $A,B$.
+\end{lem}
+\begin{proof}
+Let $\tau_U,\tau_V$ be the parallel oriented unit vectors of the two planes. Write the current as $\tau_U\nu_U+\tau_V\nu_V$ with signed finite measures supported, up to null sets, on the corresponding rectifiable parts. The two boundaries vanish separately. Indeed for an $(m-1)$-form using only the $\dd x_i$ as exterior factors, with arbitrary smooth coefficients, the differential vanishes on $\tau_V$ since $m-1\ge1$. Such tests recover all distributional derivatives of $\nu_U$ along $U$, by omitting each $\dd x_i$ in turn. These derivatives are zero, so $\nu_U$ is invariant under translations by $A$ (differentiate integrals of translates of a smooth function). The same holds for $\nu_V$ and $B$.
+
+For clarity, a finite $A$-invariant signed measure has the representation
+\[
+       \nu_U=\int_{X/A}\HH^m\!\llcorner A_z \,d\eta(z),
+       \qquad A_z=\operatorname{pr}_A^{-1}(z),\qquad
+       \eta=(\operatorname{pr}_A)_*\nu_U ,
+\]
+where $\operatorname{pr}_A:X\to X/A$ is the quotient. This follows by averaging a test function over $A$, whose total volume is one. Its variation has the same formula with $|\eta|$, since the sign of $\eta$ pulls back from the quotient. For all sufficiently small $\rho$,
+\[
+  |\nu_U|(B_\rho(x))
+       \le C_0\rho^m\,|\eta|\bigl(B_\rho(\operatorname{pr}_A x)\bigr)
+\]
+by the flat local product charts and the quotient metric. Away from atoms in the quotient this would give zero $m$-density. But $|\nu_U|$ is a restriction of the mass of an integer rectifiable current and has positive integer density almost everywhere with respect to itself \cite{Fed}. Thus $|\eta|$ is purely atomic, and each atom has absolute weight a positive integer by the same density calculation on its coset. Finiteness gives finitely many atoms. Apply the identical argument to the second measure.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{h:gap}]
+Since $\alpha,\beta$ pair as the dual basis on $[A],[B]$, every integral cycle $T$ of class $\lambda[A]+\mu[B]$ satisfies
+\begin{equation}\label{h:mass}
+ \M(T)\ \ge\ \int \bigl(|\alpha(\tau)|+|\beta(\tau)|\bigr)\,d\|T\|
+              \ \ge\ |\lambda|+|\mu| .
+\end{equation}
+Equality throughout forces the planes of Lemma~\ref{h:planes} and hence the integer coefficients of Lemma~\ref{h:constancy}. No Lagrangian condition on $T$ is needed for this implication.
+
+For a special Lagrangian integral cycle, its class has the indicated form by Lemma~\ref{h:lattice} and the equality case of the special Lagrangian calibration \cite{HL}. But
+\[
+          \M(T)=\big|T(\Omega)\big|=|\lambda+\ii^m\mu|
+                            \le |\lambda|+|\mu| .
+\]
+Thus both lemmas apply. Conversely $A,B$ themselves are calibrated, so $\cS(X)=\Z[A]+\Z[B]$. In view of \eqref{h:latticeeq}, projection to $\mu\bmod\Z$ identifies the quotient with $(\tfrac1d\Z)/\Z$. For odd $m$ a single calibrated cycle cannot use both directions because of the strict complex triangle inequality in that case.
+
+Finally the infimum of mass among integral cycles in a fixed such class is attained, by compactness for integral currents and lower semicontinuity \cite{FF,Fed}. In this application the real homology class is retained by testing against closed forms, and this fixes the integral class because the torus has no torsion in homology. Equality in \eqref{h:mass} is excluded outside $\cS(X)$, so even the minimum is strictly larger there.
+\end{proof}
+
+For example $m=3,d=2$ gives the primitive class $([A]+[B])/2$, central period $(1-\ii)/2$, and minimum integral mass strictly greater than $1$. For $m$ a multiple of four even the period of $w_d$ vanishes. Neither example permits a finite integral decomposition into calibrated cycles of arbitrary phases. Allowing rational weights would undo the obstruction immediately.

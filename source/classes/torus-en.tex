@@ -1,0 +1,34 @@
+\section{The integral lattice on a flat torus}\label{h:torus}
+Let $U,V$ be two copies of $\R^m$ with bases $u_i,v_i$ and coordinates $x_i,y_i$. For an integer $d\ge2$ let
+\[
+  h_i=\frac{u_i+v_i}{d},\qquad
+  \Lambda_d=\sum_i(\Z u_i+\Z v_i+\Z h_i),\qquad
+  X=(U\oplus V)/\Lambda_d .
+\]
+The vectors $u_i,h_i$ form a lattice basis since $v_i=d h_i-u_i$. Moreover $U\cap\Lambda_d=\sum_i\Z u_i$ and $V\cap\Lambda_d=\sum_i\Z v_i$, by comparing coordinates in this basis. Write $A,B$ for their oriented quotient tori in $X$. They meet transversely at $d^m$ points, since $\Lambda_d/(\sum_i\Z u_i+\sum_i\Z v_i)\cong(\Z/d)^m$.
+
+Choose a real matrix $C$ of positive determinant with its $m^2$ entries linearly independent over $\Q$. Such matrices exist by avoiding countably many hyperplanes in an open set. A common positive rescaling makes $\det C=1$ without changing linear independence. Use the flat unitary coframe and resulting forms
+\begin{equation}\label{h:metric}
+ \zeta_i=\dd x_i+\ii(C\,\dd y)_i,\quad
+ g=|\dd x|^2+|C\,\dd y|^2,\quad
+ \omega=\sum_{i,j} C_{ij}\dd x_i\wedge\dd y_j,\quad
+ \Omega=\zeta_1\wedge\cdots\wedge\zeta_m .
+\end{equation}
+These descend under translations and give a normalized Calabi--Yau structure. The $x_i,y_i$ need not themselves be real-valued functions on $X$. Their differentials have rational periods. The subtori $A,B$ are orthogonal, of volume one and phases $1,\ii^m$. In particular they are special Lagrangian.
+
+\begin{lem}\label{h:lattice}
+For $m\ge2$ the integral kernel of $[\omega]\cap\,\cdot$ with real target is exactly
+\begin{equation}\label{h:latticeeq}
+ \bigl\{\lambda[A]+\mu[B] :
+           \lambda+(-1)^m\mu\in\Z,\ d\mu\in\Z\bigr\}
+       =\Z[A]\oplus\Z w_d .
+\end{equation}
+It contains the class of every integral cycle whose approximate tangent planes are Lagrangian almost everywhere.
+\end{lem}
+\begin{proof}
+Identify the integral homology with the exterior algebra of $\Lambda_d$. For an integral $m$-class the cap condition implies vanishing of every contraction by $\dd x_i\wedge\dd y_j$, by the independence in \eqref{h:metric}. Expand the class rationally in the basis $u_i,v_j$. A mixed monomial contains both some $u_i$ and some $v_j$ and its coefficient can be read off, up to sign, after that contraction. Thus only the multiples of $[A]=\bigwedge_i u_i$ and $[B]=\bigwedge_i v_i$ remain. Conversely all these satisfy the cap condition.
+
+In the integral basis $u_i,h_i$, expand $[B]=\bigwedge_i(dh_i-u_i)$. The coefficient of $[A]$ in the combination is $\lambda+(-1)^m\mu$. The coefficients using exactly $k\ge1$ of the $h_i$ are $\pm d^k\mu$ on each of the corresponding monomials. This proves \eqref{h:latticeeq}, and $w_d$ has a coefficient of absolute value one. For the last assertion the current vanishes on $\omega\wedge\eta$ for every smooth $(m-2)$-form $\eta$, which implies the cap condition.
+\end{proof}
+
+Theorem~\ref{h:statement} therefore identifies \eqref{h:latticeeq} with $\cL(X)$. In particular it realizes $w_d$ itself. For $d=1$ the same construction works with the product lattice and the obvious index one statement.

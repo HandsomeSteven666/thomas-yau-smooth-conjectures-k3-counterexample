@@ -1,0 +1,31 @@
+\section{Integral consequences}\label{h:low}
+\begin{proof}[Proof of the remaining statements of Theorem~\ref{h:statement}]
+For $m\le3$ every class in $H_m(X;\Z)$ is represented by the image of a closed oriented manifold. Indeed the edge map of the Atiyah--Hirzebruch spectral sequence for oriented bordism is onto in these degrees since $\Omega_i^{\mathrm{SO}}(\mathrm{pt})=0$ for $1\le i\le3$ and the theory is connective \cite{St}. Every oriented manifold of dimension at most three is spin. In dimension two this follows from the even Euler number, and in dimension three from the Wu formula, since $\mathrm{Sq}^2$ vanishes on degree one. All special unitary bundles are trivial on a complex of dimension at most three in this range. Hence $q_*\h(\pi_m M)$ is the whole group. Apply Corollary~\ref{h:small}.
+
+For $m=4$ any formal representative in Lemma~\ref{h:PT} satisfies
+\[
+ \langle c_2(TX),w\rangle
+     =-\langle p_1(TL),[L]\rangle=-3\sigma(L)\in48\Z
+\]
+by the signature theorem and Rokhlin's theorem \cite{MS,GS}. Conversely start with a spin map representative, joining components by connected sums mapped along paths. This leaves the integral class unchanged, as seen by the trace of adding the connecting handles. The signature is a multiple of $16$. Add copies of a K3 surface or its orientation reverse by connected sum, with the added manifolds mapped constantly. These surfaces are spin with signatures $-16,16$. The divisibility permits the signature to be adjusted to the precise prescribed number $-\langle c_2(TX),w\rangle/3$. On the resulting connected oriented four-manifold $c_2$ of the two bundles in \eqref{h:SU} now agrees as a class, since $H^4(L;\Z)\simeq\Z$. It classifies special unitary bundles here by the $4$-stage of $B\SU$. This gives the required formal representative. Corollary~\ref{h:small} finishes the proof in this case. The zero class may also be represented by the empty manifold.
+
+Now fix a special unitary trivialization of $TX$ in part 3. Use the more restrictive framed tangential problem, with bases $X,\cE$ and spectra $\Sigma^\infty X_+,\Sigma^\infty\cE_+$ respectively. Any closed stably framed manifold mapped to $X$ has the spin and stable special unitary data above by complexifying the framing. The proof of Lemma~\ref{h:cofiber} applies unchanged to these two spectra. The kernel of $H^m(X;\R)\to H^m(\cE;\R)$ is $\sum_j\xi_jH^{m-2}$, by the proof of Lemma~\ref{h:modellem} with just the $e_j$ variables. The framed Hurewicz map onto $H_m(X;\Z)$ is surjective, since products of coordinate circles with their tangent framings represent an integral basis in any fixed torus coordinates. If $[\omega]\cap w=0$, take any such framed lift of $w$. It lifts further to the framed group over $\cE$ by the preceding kernel calculation and the cofibre argument. Its representative yields the desired immersion by Lemma~\ref{h:PT}. Necessity follows directly from $f^*\omega=0$ and the projection formula.
+\end{proof}
+
+\begin{prop}[A direct construction in dimension three]\label{h:surgery}
+Let $X$ be a six-torus as in Theorem~\ref{h:statement}. Every $w$ in the kernel of $[\omega]\cap\,\cdot$ has a spin graded Lagrangian immersion $f:L\to X$ with $L$ connected and $f_*:H_1(L;\Z)\to H_1(X;\Z)$ an isomorphism.
+\end{prop}
+\begin{proof}
+Start with a signed sum of coordinate three-tori mapped to $X$, joining them by connected sums. Add three-manifolds $S^1\times S^2$ mapped through the circle to any missing coordinate generators, again by connected sum. This gives a map, still called $f$, onto $H_1(X;\Z)$ from a free $H_1(L;\Z)$ and representing $w$. If necessary start with these added pieces alone.
+
+The kernel is a direct summand. Represent a basis element of it by an embedded oriented knot $K$ using general position. It is primitive in $H_1(L;\Z)$. Write $N=L\setminus\operatorname{int}\nu K$ for its exterior. Excision and the Thom isomorphism give
+\[
+ H_2(L;\Z)\xrightarrow{\ \cdot K\ }\Z
+      \longrightarrow H_1(N;\Z)\longrightarrow H_1(L;\Z)\longrightarrow 0 .
+\]
+Primitivity and Poincaré duality make the first arrow onto, so that the inclusion is an isomorphism on $H_1$, and the meridian dies. Fill $N$ by a solid torus with new meridian any framed longitude of $K$. Mayer--Vietoris identifies the new $H_1$ with $H_1(L;\Z)/\Z[K]$. The map extends over the two-handle trace since $f(K)$ is nullhomotopic in the torus. The fundamental class image is unchanged, and the new $H_1$ map is the factor of the old one through this quotient. Repeat until the kernel vanishes.
+
+Now $f^*$ is onto in $H^1(-;\R)$. The pairing of $f^*[\omega]$ with every class of $H^1(L;\R)$ is zero by $[\omega]\cap w=0$. By Poincaré duality $f^*[\omega]=0$. As in the low-dimensional argument, the formal special unitary data exist. Gromov--Lees finishes the construction without changing the induced maps on homology.
+\end{proof}
+
+Small perturbations through Lagrangian immersions can ensure transverse double points and no higher intersections. For example, perturb in local charts on the source by differentials of functions with small support, using a symplectic immersion of a neighbourhood of the zero section in $T^*L$ extending $f$. Distinct preimages can be varied independently in their normal directions, and source variables give the tangent directions. Multijet transversality off the diagonals gives the claim, as triple points have expected dimension $-m$. A grading transports along these perturbations.

@@ -1,0 +1,53 @@
+\section{排除其余全部校准积分闭链}\label{h:calib}
+令 $\alpha=\dd x_1\wedge\cdots\wedge\dd x_m$ 和 $\beta=\dd y_1\wedge\cdots\wedge\dd y_m$ 是两个直和因子的平行体积形式，经正交投影延拓。这里用了 $\det C=1$。
+
+\begin{lem}\label{h:planes}
+若 $m\ge3$，则每个单位单 $m$ 向量 $\tau$ 满足
+\[
+                         |\alpha(\tau)|+|\beta(\tau)|\le 1 .
+\]
+等号恰好在平面 $U,V$ 上取得，定向任意。
+\end{lem}
+\begin{proof}
+取与 $U$ 所成的主角 $a_i\in[0,\pi/2]$。两项分别为 $\prod_i\cos a_i$ 与 $\prod_i\sin a_i$，对给定平面上到 $U$ 的投影所诱导的平方范数作对角化亦可看出。只取前两个因子时和为 $\cos(a_1-a_2)\le1$。若要取等须 $a_1=a_2$。若共同值在区间内部，此时两项皆正，乘入第三对因子后和严格减小。若为端点则余下各角均须等于同一端点。
+\end{proof}
+
+\begin{lem}\label{h:constancy}
+设 $m\ge2$。$X$ 上近似切平面几乎处处为 $U$ 或 $V$ 的任何 $m$ 维积分闭链都是有限多个 $A,B$ 平移的整系数组合。
+\end{lem}
+\begin{proof}
+令 $\tau_U,\tau_V$ 是这两个平面的平行定向单位向量。把积分流写成 $\tau_U\nu_U+\tau_V\nu_V$，其中带符号有限测度分别集中在相应的可求长部分上。两部分的边界各自为零。事实上，取外因子仅用 $\dd x_i$、系数任意光滑的 $(m-1)$ 形式测试，由 $m-1\ge1$ 知其微分在 $\tau_V$ 上为零。依次漏掉每个 $\dd x_i$，这样的测试就给出 $\nu_U$ 沿 $U$ 的所有分布导数。这些导数为零，所以 $\nu_U$ 在 $A$ 的平移下不变，具体可对光滑函数的平移积分求导。$\nu_V$ 与 $B$ 同理。
+
+详细说，$A$ 平移不变的有限带符号测度有表示
+\[
+       \nu_U=\int_{X/A}\HH^m\!\llcorner A_z \,d\eta(z),
+       \qquad A_z=\operatorname{pr}_A^{-1}(z),\qquad
+       \eta=(\operatorname{pr}_A)_*\nu_U ,
+\]
+其中 $\operatorname{pr}_A:X\to X/A$ 是商映射。此式由在总体积为一的 $A$ 上平均测试函数得到。全变差也有同样的公式，以 $|\eta|$ 替换 $\eta$，因为符号可以从商空间拉回。由平坦局部乘积图及商度量，当 $\rho$ 充分小时，
+\[
+  |\nu_U|(B_\rho(x))
+       \le C_0\rho^m\,|\eta|\bigl(B_\rho(\operatorname{pr}_A x)\bigr).
+\]
+商空间的非原子点上方因而具有零 $m$ 维密度。但 $|\nu_U|$ 是整数可求长流的质量测度的限制，对其自身几乎处处有正整数密度 \cite{Fed}。于是 $|\eta|$ 为纯原子测度，在每个原子对应的陪集上由同一密度计算知权重绝对值为正整数。有限性给出仅有限多个原子。第二个测度照此处理。
+\end{proof}
+
+\begin{proof}[定理 \ref{h:gap} 的证明]
+因 $\alpha,\beta$ 在 $[A],[B]$ 上给出对偶基，任何类为 $\lambda[A]+\mu[B]$ 的积分闭链 $T$ 均满足
+\begin{equation}\label{h:mass}
+ \M(T)\ \ge\ \int \bigl(|\alpha(\tau)|+|\beta(\tau)|\bigr)\,d\|T\|
+              \ \ge\ |\lambda|+|\mu| .
+\end{equation}
+两处都取等即迫使切平面如引理 \ref{h:planes} 所述，继而由引理 \ref{h:constancy} 得到整数系数。此蕴含无须 $T$ 拉格朗日。
+
+对特殊拉格朗日积分闭链，由特殊拉格朗日校准的取等条件 \cite{HL} 和引理 \ref{h:lattice} 可知其类有上述形式。然而
+\[
+          \M(T)=\big|T(\Omega)\big|=|\lambda+\ii^m\mu|
+                            \le |\lambda|+|\mu| .
+\]
+故两条引理适用。反之 $A,B$ 各自被校准，所以 $\cS(X)=\Z[A]+\Z[B]$。由式 \eqref{h:latticeeq}，投影到 $\mu\bmod\Z$ 把商群识别为 $(\tfrac1d\Z)/\Z$。若 $m$ 为奇数，单个校准闭链不能同时用两个方向，此时复数三角不等式会严格成立。
+
+最后，在上述固定同调类内，积分流紧致性及质量下半连续性 \cite{FF,Fed} 保证积分闭链的质量下确界可以达到。这里测试闭形式能保留实同调类，而环面同调无扭，故整同调类也保留。$\cS(X)$ 之外不可能在式 \eqref{h:mass} 中取等，所以即使最小值也严格较大。
+\end{proof}
+
+例如 $m=3,d=2$ 给出本原类 $([A]+[B])/2$，中心周期为 $(1-\ii)/2$，积分闭链的质量最小值严格大于 $1$。当 $m$ 为四的倍数时，$w_d$ 的周期甚至为零。两者都不允许分解成任意相位校准闭链的有限整数和。若允许有理权重，这一障碍便立即消失。

@@ -1,0 +1,50 @@
+\section{Tangential structures and a lifting argument}\label{h:formal}
+The use of stable tangential structures to study Lagrangian immersion cobordism is due in this setting to Rathel-Fournier \cite{RF}, building on earlier work for exact manifolds. We only need the image in ordinary homology. We impose spin and grading, and separate a rational lifting problem from an integral tangential one.
+
+Use $\Omega$ to trivialize the determinant of $TX$ and let $\tau:X\to B\SU$ classify its stable class of virtual rank zero. Complexification defines $c:B\Spin\to B\SU$ using the orientation for the determinant. Take the homotopy pullback and the additional homotopy fibre
+\[
+ \cB=X\times^h_{B\SU}B\Spin,\qquad
+ \cE=\hofib\bigl(\xi:X\longrightarrow K(\Q^r,2)\bigr),\qquad
+ \cB_\xi=\cB\times_X\cE .
+\]
+Here $\xi$ classifies the tuple in \eqref{h:xidef}, and we use fibration models for the maps to $X$. Write $\gamma$ for the pullback from $B\Spin$ of the universal stable real spin bundle of rank zero, including on $\cB_\xi$. Put
+\[
+         M=\Th_{\cB}(-\gamma),\qquad M_\xi=\Th_{\cB_\xi}(-\gamma).
+\]
+These are connective Thom spectra. On either one let $\h$ be the integral stable Hurewicz map followed by the oriented Thom isomorphism. Denote the projection $\cB\to X$ by $q$ and the forgetful map by $j:\cB_\xi\to\cB$, also using $j$ for the Thom map.
+
+\begin{lem}\label{h:PT}
+One has $\cL(X)=(qj)_*\h(\pi_m M_\xi)$.
+\end{lem}
+\begin{proof}
+By the Pontryagin--Thom theorem for stable tangential structures (see e.g.\ \cite[\S 2.3]{RF}), cycles for $\pi_m M$ consist of smooth closed $m$-manifolds $L$ with a spin structure on the stable tangent bundle, a map $f:L\to X$ and an identification, stably with determinant,
+\begin{equation}\label{h:SU}
+                   TL\otimes\C\simeq f^*TX.
+\end{equation}
+Indeed the structure includes the stable identification of $TL-\R^m$ with the pullback of $\gamma$ and the path of special unitary classifying maps in the homotopy pullback. The Thom map to ordinary homology sends this cycle to the fundamental class pushed forward by the structure map to $\cB$. For $M_\xi$ one also gives a nullhomotopy of $\xi f$. This exists precisely when all $f^*\xi_j$ vanish, equivalently when $f^*[\omega]=0$ in real cohomology. The latter equivalence uses a rational basis on $L$ and the independence in \eqref{h:xidef}.
+
+A stable spin structure gives a spin structure on the tangent bundle. The two special unitary bundles in \eqref{h:SU} are isomorphic at rank $m$ already. Indeed the successive maps $B\SU(a)\to B\SU(a+1)$ have homotopy fibre $S^{2a+1}$, so that the map on classes of bundles on the $m$-complex $L$ is injective for $a\ge m$. For $m=1$ both bundles with determinant are trivial. After smooth approximation choose a smooth special unitary isomorphism, using a metric on $L$. Its real restriction is a Lagrangian bundle monomorphism over $f$ of constant phase one. The Gromov--Lees immersion theorem \cite[Theorem 2.3]{RF} uses $f^*[\omega]=0$ to deform this through Lagrangian monomorphisms to the differential of an immersion. The homotopy transports the real grading, preserves the homotopy class of the map, and does not change the spin structure on $L$.
+
+Conversely the complexification of the differential of a Lagrangian immersion with the induced metric is unitary. Its determinant is the phase, and a grading gives a homotopy of this determinant to one. Equivalently, multiplying by $e^{-\ii\theta/m}$ for a real lift $\theta$ makes the identification special unitary. The pullback of $\omega$ is zero. A spin graded immersion therefore supplies all the required data. This proves both inclusions.
+\end{proof}
+
+\begin{lem}\label{h:cofiber}
+For $a\in\pi_m M$, membership in $j_*(\pi_m M_\xi)$ is equivalent to membership after tensoring with $\R$.
+\end{lem}
+\begin{proof}
+For each prime $p$ the fibre $K(\Q^r,1)$ of $j$ on bases is mod-$p$ acyclic in positive degree. It is modeled by the mapping telescope of $(S^1)^r$ under multiplication successively by $2,3,4,\ldots$. The fundamental group is the direct limit $\Q^r$, the higher homotopy groups vanish, and in every positive homological degree the mod-$p$ direct system becomes zero on passing through a multiple of $p$. The Serre homology spectral sequence thus gives an isomorphism on mod-$p$ homology of the bases. By the Thom isomorphism the homotopy cofibre $D$ of $M_\xi\to M$ is connective with $H_*(D;\mathbb F_p)=0$ for every $p$.
+
+The cofibre of multiplication by $p$ on $D$ has zero integral homology, since smashing that cofibre sequence with $H\Z$ computes $H_*(D;\mathbb F_p)$ on the third term. It is connective, hence contractible by the stable Hurewicz theorem applied in the first possible nonzero degree. Thus multiplication by each prime acts invertibly on $\pi_*D$. These groups are rational vector spaces, so the obstruction in $\pi_m D$ to lifting $a$ vanishes if it vanishes after extending scalars to $\R$. The homotopy exact sequence gives the assertion.
+\end{proof}
+
+\begin{prop}[Integral test]\label{h:integer}
+Let
+\[
+                K^m_\xi=\ker\bigl(j^*:H^m(\cB;\R)\to H^m(\cB_\xi;\R)\bigr).
+\]
+Then $w\in\cL(X)$ if and only if there is $a\in\pi_m M$ with $q_*\h(a)=w$ integrally and $\h(a)_\R$ annihilating $K^m_\xi$.
+\end{prop}
+\begin{proof}
+The rational stable Hurewicz isomorphism for spectra, followed by Thom, identifies the forgetful map on homotopy over $\R$ with the map $j_*$ on ordinary real homology of the bases. Over a field its image is precisely the annihilator of the kernel of pullback. Apply Lemmas~\ref{h:PT} and~\ref{h:cofiber}.
+\end{proof}
+The integral lift $a$ here does not require any condition on $f^*[\omega]$. The proposition retains torsion information through $q_*\h(a)=w$. It is not a claim that every integral class in the real image has such a lift.

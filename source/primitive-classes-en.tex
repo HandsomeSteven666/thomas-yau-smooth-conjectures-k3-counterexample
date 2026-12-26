@@ -1,0 +1,27 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\newcommand{\hdr}{Graded immersions and integral classes}
+\newcommand{\ftr}{Research manuscript\quad 26 December 2026\quad ·\quad Not peer reviewed}
+\input{classes/preamble}
+\hypersetup{pdftitle={Graded Lagrangian immersions and an integral obstruction to special Lagrangian decompositions}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-13pt plus -2pt minus -1pt}{6pt}{\large\sffamily\bfseries\color{deepblue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-10pt plus -2pt minus -1pt}{4pt}{\normalsize\sffamily\bfseries\color{accent}}}
+\makeatother
+\setlength{\parindent}{1.3em}
+\linespread{1.03}
+\begin{document}
+\input{classes/intro-en}
+\input{classes/formal-en}
+\input{classes/rational-en}
+\input{classes/low-en}
+\input{classes/torus-en}
+\input{classes/calibration-en}
+\input{classes/consequences-en}
+\input{classes/references}
+\end{document}
