@@ -1,0 +1,307 @@
+% !TeX program = xelatex
+\documentclass[11pt,UTF8,fontset=none,scheme=plain]{ctexart}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\newcommand{\hdr}{平坦 Liouville 流形的周期障碍}
+\newcommand{\ftr}{研究稿\quad 2026 年 12 月 26 日\quad ·\quad 未经同行评审}
+\input{liouville/preamble}
+\hypersetup{pdftitle={平坦 Calabi–Yau Liouville 流形的周期差距与有限时间障碍}}
+\ctexset{section={format=\large\sffamily\bfseries\color{deepblue},beforeskip=13pt,afterskip=6pt},
+subsection={format=\normalsize\sffamily\bfseries\color{accent},beforeskip=9pt,afterskip=4pt}}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proof}[1][\proofname]{\par\noindent{\bfseries #1}\quad\pushQED{\qed}\ignorespaces}
+\renewcommand{\endproof}{\popQED\par}
+\linespread{1.12}
+\begin{document}
+\noindent{\color{accent}\sffamily\small 辛几何\quad / \quad 几何分析}\par
+\vspace{6pt}
+\noindent{\sffamily\bfseries\LARGE 平坦 Calabi--Yau Liouville 流形的\\[3pt]周期差距与有限时间障碍}\par
+\titleline
+\noindent\textbf{摘要}\quad
+在每个正复维，本文构造两个与环面余切丛正合辛同构的平坦 Calabi--Yau 流形。二者都有自 Floer 上同调非零的紧致正合分级环面。第一个流形的全纯体积形式正合。第二个流形的中维周期映射是单射，但每个非零周期的紧支撑闭流，其质量与周期模长的比都严格大于同一个大于一的常数。我们在一个哈密顿同位类内算出这个常数和相位半径的最佳下界。即使加入任意紧致奇异闭链，Joyce 猜想 3.2 要求的特殊代表及任意逼近同相位的代表也无法存在。另一个凸函数论证排除了任意紧致浸入拉格朗日平均曲率流的光滑长期存在。两个流形都有完备的有限型 Liouville 向量场及严格多重次调和穷竭函数。其平坦黎曼度量不完备，故须明确无穷远凸性的含义。
+
+\section{结论与适用范围}\label{s:scope}
+沿用 Joyce \cite[定义 2.1]{J} 的归一化。对定向拉格朗日子流形 $L$，
+\[
+  \omega^m/m!=(-1)^{m(m-1)/2}(\ii/2)^m\Omega\wedge\bar\Omega ,
+  \qquad \Omega|_L=e^{\ii\theta_L}\,\dvol_L .
+\]
+对质量有限的紧支撑 $m$ 维闭流 $T$（几何测度论中的 current），记质量为 $\M(T)$，周期为 $Z(T)=T(\Omega)$。若所配对的形式只在支撑附近定义，取在支撑附近恒为一的截断函数。记周长为一的平坦圆柱为 $\CC=\C/\Z$。
+
+\begin{thm}\label{t:main}
+任给 $m\ge1$，存在平坦 Calabi--Yau $m$ 维复流形 $M_0$ 和 $M_a$（$a>0$），各含一个紧致嵌入分级自旋环面 $L$，满足以下结论。
+\begin{enumerate}
+\item 每对 $(M,L)$ 均辛同构于带零截面的 $(T^*\TT^m,\TT^m)$，可用标准原始一形式的拉回作原始一形式。给定的复结构均有光滑严格多重次调和穷竭函数。$L$ 配平凡秩一局部系统和 $b=0$ 是无阻碍对象，自 Floer 上同调非零。
+\item $M_0$ 上 $\Omega$ 正合。$M_a$ 上的积分映射把 $H_m(M_a;\Z)$ 同构到 $\Z\subset\C$，且 $Z(L)=1$。对 $M_a$ 上任意质量有限、紧支撑且 $Z(T)\ne0$ 的实 $m$ 维闭流，
+\begin{equation}\label{mass}
+       \M(T)>c_a|Z(T)|,\qquad
+       c_a=\sqrt{1+16a^2},\qquad \delta_a=\arctan(4a).
+\end{equation}
+\item 在 $M_a$ 中，$L$ 的哈密顿同位类内体积下确界为 $c_a$。覆盖全部相位的圆弧半径的下确界为 $\delta_a$。两者均不取到。若允许改变 $a$，初始环面的相位振幅可任意小。
+\item 在两个流形中，任何非空紧致无边界浸入拉格朗日平均曲率流的光滑存在时间均有限，无需分级或同调假设。
+\end{enumerate}
+\end{thm}
+
+\subsection{所检验的猜想}
+Joyce \cite[猜想 3.2、3.34]{J} 写的是 “either compact or suitably convex at infinity”。定义 2.1 未要求度量完备。第 4.1 节专论 $(M,\omega)$ 为 Liouville 流形且对象正合的情形。文中未把 “suitably” 明确成一组几何假设。本文检验如下解释。
+\begin{quote}
+正合辛流形为 Liouville 域的完备化。紧致对象的 Fukaya 理论允许使用无穷远处为接触型的辅助 Floer 数据。
+\end{quote}
+给定复结构还有严格多重次调和穷竭函数。我们未要求该函数诱导给定的 Kähler 形式，也未将给定的 Calabi--Yau 复结构视作辅助柱状复结构。\textbf{两个例子的 Calabi--Yau 度量均不完备。} 若要求度量完备或环境紧致，需另行论证。Li \cite[第 2.1 节]{Li} 除了为 Fukaya 理论要求凸性，还明定度量完备，第 5 节另要求正则尺度在无穷远增长。Kapota--Solomon \cite[第 5.2 节]{KS} 在相关问题中明确要求完备且有界几何的度量。
+
+对象依照 \cite[第 2.5、3.1、4.1 节]{J} 取为紧致几何对象。我们对奇异代表的要求是，非零几何代表按重数有正的有限体积，各片给出 $M$ 内的紧支撑闭流，相位条件相对于该体积几乎处处成立。通常的定向特殊拉格朗日整闭流满足这些要求。证明不需要在奇点定义 Floer 运算。若允许在理想边界终止的相对链或度量完备化内的闭链，问题就发生了改变。
+
+\begin{cor}\label{c:joyce}
+在上述辛凸解释下，只要所设想的扩充保留定理 \ref{t:main} 的非零对象，就有以下障碍。
+\begin{enumerate}
+\item $M_0$ 上没有以 Joyce 猜想 3.2(a) 的周期为中心荷的稳定条件。
+\item $M_a$ 上没有稳定条件能满足 3.2(c) 的几何存在性，甚至无法满足 3.2(c)$'$ 的任意逼近性。此处取上述紧致代表，论证不需中心荷公式。
+\item 复维一的 $M_a$ 上，定义 3.4 的某个容许切角下没有非零几何对象，故猜想 3.5 所说的有界心不成立。
+\item 两个例子均排除猜想 3.34 中最后一个正则时间区间为光滑浸入流的版本，特别是 3.34(i),(ii) 的 $m=1,2$。下文也给出结论适用的一类奇异流的精确定义。
+\end{enumerate}
+\end{cor}
+四条证明均不预设环境稳定条件。后三条仅用非零周期的例子即可。
+
+\section{两个由单个闭路生成的覆盖}\label{s:cover}
+覆盖曲面上的形式和度量均从底空间拉回。第一个例子取
+\[
+ N_0=\C\setminus\{-1/2,1/2\},\qquad
+ \gamma_0(t)=\sin t+\ii\sin(2t),\quad t\in\R/2\pi\Z .
+\]
+第二个例子固定 $0<a<b$，取
+\[
+ \begin{split}
+   P=(0,-a),\qquad Q=(1/2,a),\qquad
+   N_a&=\CC\setminus\{P,Q\},\\
+   \gamma_a(x)&=x-\ii b\cos(2\pi x),\quad x\in\R/\Z .
+ \end{split}
+\]
+写 $z=x+\ii y$，圆柱上 $x$ 模一。两者都用平坦数据 $(|dz|^2,dx\wedge dy,dz)$。取基点覆盖 $p:S\to N$，对应于 $\pi_1(N)$ 中由基点闭路 $\gamma$ 生成的子群。记经过所选基点的闭提升为 $\ell$。这里 $p$ 通常不是正规覆盖。下标 $0$ 仅标识另一构造，不能用第二个公式取 $a=0$ 得到。
+\input{liouville/curves}
+\noindent{\small\color{slate}两个底空间中的闭路。右图左右两边相认，两个符号表示穿过横带的两段曲线。下文会在覆盖曲面上赋予这两个符号。}\par
+
+\begin{lem}\label{l:surface}
+$S$ 是开环带，核心圈 $\ell$ 嵌入且可分级。$\ell$ 两侧的面积都无穷，$S$ 的平坦度量不完备。
+\end{lem}
+\begin{proof}
+$\gamma_0$ 的两瓣都是简单闭曲线，以相反方向各绕一个穿孔一次。事实上 $0<|x|<1$ 时两层高度为 $\pm 2|x|\sqrt{1-x^2}$。适当排列后全圈的同调类为 $(1,-1)$。唯一二重点在原点，在提升中分开，因为两次经过原点之间的一瓣仅绕一个穿孔，不可能属于所选子群。速度 $(\cos t,4\cos^2t-2)$ 不为零，经由可缩参数区间 $\cos t\in[-1,1]$ 分解，故转数为零。图像 $\gamma_a$ 显然嵌入，水平次数为一，切向量的水平分量为正，相位为 $\arctan(2\pi b\sin(2\pi x))$。两例中闭路都生成无限循环群，$\ell$ 生成 $\pi_1(S)$。
+
+两个底空间都是至少穿了三个孔的球面。由单值化定理，$S$ 是圆盘模一个由无不动点双曲或抛物自同构生成的循环群所得的曲面。在上半平面上，适当共轭及换生成元后，变换为伸缩或平移。第一种情形取对数，均得到共形圆柱 $(\R/\Z)\times I$，$I$ 为开区间。因此嵌入的生成圈分开两端。
+
+在两个指定的穿孔附近各取一个避开底空间闭路的小穿孔圆盘。原像的每个分支都是它的万有覆盖。的确，绕孔圈的任何非零次幂均不属于所选子群的任何共轭。$N_0$ 中用两个绕数即知。$N_a$ 中绕孔圈水平次数为零且阶无限，所选子群的非幺元水平次数均非零。一个小球在这种分支内有无穷多不交的提升，故分支面积无穷。在第一个例子中，两瓣定向相反，各自的内部沿光滑边界弧位于不同的定向侧。在第二个例子中，$P,Q$ 分别位于图像上方、下方。取从相应光滑弧出发、出发后避开底空间闭路并进入相应穿孔圆盘的路径。从 $\ell$ 提升这些路径，可知 $\ell$ 两侧各包含一整个提升分支。最后，趋向穿孔的径向路径提升后长度有限，在 $S$ 中没有极限。
+\end{proof}
+
+\begin{lem}\label{l:liouville}
+$S$ 上有全局坐标 $(Q_1,P_1)\in(\R/\Z)\times\R$，使得 $\omega=dQ_1\wedge dP_1$ 且 $\ell=\{P_1=0\}$。
+\end{lem}
+\begin{proof}
+用光滑环带定理选取定向乘积坐标 $(q,t)$，把核心圈拉直到 $t=0$，并写 $\omega=h(q,t)dq\wedge dt$，$h>0$。令
+\[
+ H(t)=\int_0^1 h(q,t)\,dq,\qquad
+ Q_1=\frac{\int_0^q h(r,t)\,dr}{H(t)}\pmod1,\qquad
+ P_1=\int_0^t H(s)\,ds .
+\]
+两侧面积无穷保证 $P_1$ 满射。每个 $t$ 上的圆周映射为微分同胚，微分即得所称公式。
+\end{proof}
+
+现作乘积
+\[
+ M=S\times\CC^{m-1},\qquad
+ L=\ell\times(\R/\Z)^{m-1},\qquad
+ \Omega=p^*dz\wedge dz_2\wedge\cdots\wedge dz_m .
+\]
+其中 $z_j=x_j+\ii y_j$，实圈取 $y_j=0$。度量及 Kähler 形式取乘积。由平坦坐标可知归一化和分级成立。环面可自旋。其余因子取 $Q_j=x_j$，$P_j=y_j$。原始一形式 $-\sum_j P_j\,dQ_j$ 在 $L$ 上为零，其 Liouville 向量场 $\sum_j P_j\partial_{P_j}$ 完备，沿单位余球丛向外横截。这个符号在 $d(p\,dq)$ 约定下等于取余切坐标 $-P_j$。在 $S$ 的共形圆柱坐标中，对区间坐标取非负光滑严格凸函数，并使之在两端趋于无穷，例如取平方加上到每个有限端点距离的倒数。再加上 $\sum_{j\ge2}y_j^2$ 即得严格多重次调和穷竭函数。
+
+用紧致正合对象的通常 Floer 理论，辅助数据在无穷远取为接触型 \cite{Se}。由 Stokes 公式及能量正性，没有非常值全纯球面和以 $L$ 为边界条件的非常值全纯圆盘。因此平凡秩一局部系统配零界链无阻碍，且
+\begin{equation}\label{self}
+    HF^*((L,\mathbf 1,0),(L,\mathbf 1,0))\cong H^*(\TT^m;\mathbb K)\ne0 .
+\end{equation}
+这是正合自 Floer 上同调的通常计算。在自态射的 Morse 模型中所有正面积圆盘项都消失，只剩 Morse 微分。可取特征零系数并扩张到 Novikov 域。这一步不依赖奇异对象或生成定理。对扩充后的范畴只用 \eqref{self} 中的非零性。
+
+流形形变收缩到 $L$。在 $M_0$ 中，$p^*z\,dz_2\wedge\cdots\wedge dz_m$ 是 $\Omega$ 的全局原始形式。在 $M_a$ 中 $\int_L\Omega=1$。至此证明了定理 \ref{t:main} 的拓扑和 Floer 断言。
+
+\section{由两次穿越构造闭一形式}\label{s:mass}
+本节用第二个例子，省略 $dx,dy,y$ 的拉回符号。考虑两条在穿孔圆柱中嵌入且为闭子集的射线
+\[
+ R_-=\{x=0,\ y<-a\},\qquad R_+=\{x=1/2,\ y>a\}.
+\]
+都用 $y$ 增大的方向定向。$\gamma_a$ 与其有向交数均为 $+1$。射线在穿孔底空间中是闭子集，在其中无边界。由同伦圆柱上的横截原像，交数在紧同伦下不变。$S$ 中任意闭路在自由同伦意义下是 $\ell$ 的幂，故其投影与两条射线的交数\textbf{相等}。
+
+\begin{lem}\label{l:band}
+取 $V=S$，$r=a$。或者取含 $\ell$ 且以它为生成圈的相对紧开环带 $V\Subset S$，选取充分靠近 $a$ 的 $a<r<b$，使
+\[
+     p(V)\cap R_-\subset\{y<-r\},\qquad
+     p(V)\cap R_+\subset\{y>r\}.
+\]
+对任意 $C>1/(4r)$，$V$ 上均有光滑闭一形式 $\beta=s\,dy$，满足
+\[
+   \int_\ell\beta=1,\qquad |s|\le C,\qquad ds=s_y\,dy,\qquad
+   \sup_V |s_y|<\infty .
+\]
+\end{lem}
+\begin{proof}
+相对紧时 $p(\ol V)$ 避开穿孔，故所需 $r$ 存在。$\ell$ 在横带 $B=\{u\in V:|y(u)|<r\}$ 上的上升弧、下降弧落在不同连通分支。否则可用 $B$ 内一条路径连接两段弧在 $y=0$ 的点。取 $\ell$ 上从上升弧该点经最高点到下降弧该点的一段，再由这条路径闭合。该段投影与 $R_+$ 正向相交一次，避开 $R_-$，闭合路径的投影避开两条射线。这与两个交数相等矛盾。
+
+在 $B$ 上定义局部常值函数 $\sigma$，在上升弧所在分支取 $+1$，在下降弧所在分支取 $-1$，其余分支取零。取 $\rho\in C_c^\infty((-r,r))$，使 $0\le\rho\le C$ 且 $\int\rho(y)\,dy=1/2$。因 $2rC>1/2$，对常数函数作光滑截断再缩放即可。在 $B$ 上令 $s=\sigma\rho(y)$，其外令 $s=0$。于是 $s_y=\sigma\rho'(y)$，同样零延拓。两次穿越各贡献周期 $1/2$，结论得证。
+\end{proof}
+
+\begin{proof}[式 \eqref{mass} 的证明]
+由引理 \ref{l:liouville} 选一个相对紧开环带 $V$，包含 $\supp T$ 的投影及核心圈，并如上固定 $r>a$。在 $V$ 上，由生成圈上的周期相等，$[\beta]=[dx]$。闭一形式
+\[
+       \eta=\frac{C^2\,dx+\beta}{1+C^2}
+\]
+代表 $[dx]$。由正交性，其范数不超过 $C/\sqrt{1+C^2}$。在 $V\times\CC^{m-1}$ 上令
+\[
+       \Psi=\eta\wedge dx_2\wedge\cdots\wedge dx_m .
+\]
+$\Psi$ 的余质量也满足相同上界。所有 $dy_j$，包括 $dy$，均正合，故 $\Psi$ 与 $\Omega$ 有相同的 de Rham 类。由 $T$ 闭且紧支撑，$T(\Psi)=Z(T)$。从而
+\[
+       \M(T)\ \ge\ \sqrt{1+C^{-2}}\,|Z(T)| .
+\]
+令 $C\downarrow1/(4r)$ 即得到常数 $c_r>c_a$ 的下界。严格改进依赖于支撑，下文逼近下确界时这项改进会消失。
+\end{proof}
+
+\subsection{相位障碍}
+设定向拉格朗日代表在抵消前按重数计的体积为 $v>0$，给出紧支撑闭流 $T$。若相位几乎处处落在以 $e^{\ii\vartheta}$ 为中心、半径为 $\delta\le\delta_a$ 的弧上，则
+\begin{equation}\label{cal}
+ |Z(T)|\ \ge\ \re(e^{-\ii\vartheta}Z(T))
+       \ \ge\ v\cos\delta\ \ge\ v/c_a>0 .
+\end{equation}
+但 $\M(T)\le v$，与 \eqref{mass} 矛盾。这里允许浸入的各片，也不需要相位有全局实提升。在 $M_0$ 中周期恒为零，同样的投影排除半径严格小于 $\pi/2$ 的任何弧。
+
+\subsection{在一个哈密顿同位类内达到最佳下界的极限}
+在 $\R/\Z$ 上取连续分段仿射函数 $u_\eta$，在 $0,1/2,1$ 依次取值 $-(a+\eta),a+\eta,-(a+\eta)$，其间线性，$\eta>0$。其均值为零，斜率为 $\pm4(a+\eta)$。取积分为一的非负光滑周期磨光核卷积，尺度取得使一致误差小于 $\eta/2$。所得光滑图像函数 $v_\eta$ 仍有均值零且
+\[
+ v_\eta(0)<-a,\qquad v_\eta(1/2)>a,\qquad
+ \|v_\eta'\|_\infty\le 4(a+\eta).
+\]
+从 $y_0(x)=-b\cos(2\pi x)$ 到 $v_\eta$ 的线性插值避开穿孔，故可提升到 $S$ 中的嵌入曲线同位。对乘积同位，速度与 $\omega$ 收缩后拉回运动环面得 $-(v_\eta-y_0)dx$，由均值为零知其正合。因此同位在重参数化意义下为哈密顿同位。具体地，按哈密顿符号约定取原函数，沿运动环面用管状邻域及紧支撑截断延拓成含时哈密顿函数。两速度的差由拉格朗日性知为切向。此构造在覆盖空间中进行，且在那里紧支撑。
+
+提升图像与其余实圈的乘积体积至多为 $c_{a+\eta}$，相位全在 $[-\delta_{a+\eta},\delta_{a+\eta}]$ 中。令 $\eta\downarrow0$，结合 \eqref{mass}、\eqref{cal} 即证两个下确界及其不可取到性。若取 $b=2a$，令 $a\downarrow0$，各例初始相位振幅 $2\arctan(4\pi a)$ 趋于零。对固定的 $a$，允许奇异代表仍不能消除正的差距。
+
+\section{稳定性与空的几何心}\label{s:heart}
+非零三角范畴若有稳定条件，就有非零半稳定对象。事实上，对非零对象取有限 Harder--Narasimhan 塔，因锥为零的三角中第一个映射是同构，至少一个因子非零。每个非零半稳定因子的中心荷均非零 \cite[定义 3.1]{J}。这不需要局部有限性或支撑性质。
+
+在 $M_0$ 中，即使 Grothendieck 群添入任意新类，要求的中心荷仍恒为零，因为它经过 $H_m$ 上的零周期映射。在 $M_a$ 中，任取所设想稳定条件下的非零半稳定对象。3.2(c) 的几何代表，或 3.2(c)$'$ 对 $\eps\le\delta_a$ 给出的代表，均与 \eqref{cal} 及质量估计矛盾。这证明了推论 \ref{c:joyce} 的前两项。特别地，未假定所选环面半稳定。单凭 $M_a$ 的这个论证，不能排除以周期为中心荷但不要求几何实现的抽象稳定条件。
+
+还可直接核对 \cite[定义 3.4]{J}。取切角 $\alpha=-1/2$，$M_a$ 中原图像环面为正对象，即相位在 $(-\pi/2,\pi/2)$ 中。每个非零正对象的周期都是正整数。只要所设想的同调中心荷对三角可加，该定义中就不存在以此环面为中项、以两个非零正对象为因子的三角，因为两正整数之和不可能为 $1$。中心荷良定义时，同构闭包内也一样。这穷尽了该切角下的所有此类分解，仅用中心荷公理。上段给出的矛盾连此项三角检验也不需要。
+
+\begin{prop}\label{p:heart}
+在复维一取 $M_a=S$ 及 $\alpha=-\delta_a/\pi$。射线 $e^{\ii\pi\alpha}(0,\infty)$ 避开所有周期。不存在相位在 $(\pi\alpha,\pi(\alpha+1))$ 中的上述非空紧致无边界拉格朗日代表。
+\end{prop}
+\begin{proof}
+所有周期均为实数。对 $0\le t\le1$，在底圆柱上用圆值函数
+\[
+   q_t=x+\frac{t}{4a}y\pmod1 .
+\]
+因为 $\im(e^{\ii\delta_a}dz)=\sin(\delta_a)dq_1$，此切角下的正性等价于 $dq_1$ 在定向切向量上为正。若有这样的代表 $T$，其类为 $k[\ell]$，其中 $k=T(dq_1)>0$。下证总交数 $k$ 中至少有 $2k$ 次贡献。为允许奇异闭流，改用光滑形式计数。
+
+如引理 \ref{l:band} 选取包含 $\supp T$ 的 $V\Subset S$。在 $V\times[0,1]$ 上写圆值函数
+\[
+ w_-(u,t)=q_t(p(u))-q_t(P),\qquad
+ w_+(u,t)=q_t(p(u))-q_t(Q).
+\]
+取小的 $d>0$ 及光滑函数 $0\le\chi_\pm(y)\le1$，使 $\chi_-$ 在 $y\le-a-d$ 为一，在 $y\ge-a+d$ 为零，$\chi_+$ 在 $y\ge a+d$ 为一，在 $y\le a-d$ 为零。取 $d<\min(a,b-a)$。选积分为一、支撑在圆周零点充分小邻域中的光滑非负函数 $h$，则
+\[
+       \xi_\pm=\chi_\pm(y)\,h(w_\pm)\,d w_\pm
+\]
+在整个乘积上闭。事实上在下方过渡条带上，若 $\operatorname{dist}(w_-,0)<\epsilon$，则投影点到 $P$ 的垂直距离至多 $d$，水平距离至多 $\epsilon+d/(4a)$。先选 $d$ 再选 $\epsilon$ 充分小，使此矩形与 $p(\ol V)$ 不交。$Q$ 处相同。因此 $d\chi_\pm$ 在相应 $h$ 非零处消失。这里 $d w_\pm$ 含 $dt$ 项。
+
+由 Stokes 公式，沿 $\ell\times\{t\}$ 的积分不变。$t=0$ 时由图像公式两个积分均为一，必要时再缩小 $h$ 的支撑。$t=1$ 时 $q_1(P)=-1/4\equiv3/4=q_1(Q)$，故两个限制形式之和为
+\[
+   (\chi_-+\chi_+)h(q_1-3/4)dq_1 .
+\]
+因 $\chi_-+\chi_+\le1$ 且各片上 $dq_1$ 为正，其沿 $T$ 的积分至多为 $T(h(q_1-3/4)dq_1)=k$。但在 $V$ 内由生成圈上的周期可知两项各自积分均为 $k$，矛盾。
+\end{proof}
+
+取此切角下几何对象的同构闭包仍不能得到非零对象。由有限截断塔，非零三角范畴的有界心非零，故推论 \ref{c:joyce}(3) 成立。此证明独立于猜想 3.2。
+
+\section{有限时间障碍}\label{s:barrier}
+以下局部微分论证排除经有限次拓扑改变后无限期延续的平均曲率流。它同时处理了 \cite[猜想 3.34(e)]{J} 中极限可能为零的问题。
+\begin{lem}\label{l:hess}
+两个乘积上都有光滑函数 $F\ge0$，使对每个有限 $B\ge0$ 存在 $\kappa_B>0$，对任意拉格朗日切 $m$ 维平面 $E$，
+\begin{equation}\label{hess}
+       \tr_E\Hess F\ \ge\ \kappa_B\qquad(F\le B).
+\end{equation}
+\end{lem}
+\begin{proof}
+若 $e_1,\ldots,e_m$ 是 $E$ 的正交归一基，则 $(e_j,Je_j)_{j=1}^m$ 是环境切空间的正交归一基。到第一个复因子的正交投影与 $J$ 交换，故
+\[
+   \sum_{j=1}^m \big(dx(e_j)^2+dy(e_j)^2\big)=1 .
+\]
+在 $M_0$ 上取 $F=|p^*z|^2$。其 Hessian 在第一因子是平坦度量的两倍，其他方向均为零。
+
+在 $M_a$ 上，对整个 $S$ 用引理 \ref{l:band}，取 $r=a$，固定 $C>1/(4a)$。闭形式 $dx-s\,dy$ 在 $\ell$ 上的周期为零，故在 $S$ 上有单值光滑原函数 $f$。置
+\[
+   A=1+\sup_S|s_y|,\qquad F=\log\cosh f + A y^2 .
+\]
+平坦余标架 $dx,dy$ 平行。因此
+\[
+  \Hess F=(\cosh f)^{-2}(dx-s\,dy)^2
+                         +(2A-\tanh(f)s_y)\,dy^2 .
+\]
+第二个系数至少为 $1$。若 $F\le B$，第一个系数至少为 $e^{-2B}$。对实数 $u,v$ 有 $u^2+v^2\le2(u-sv)^2+(2C^2+1)v^2$，故可取 $\kappa_B=\min(e^{-2B}/2,1/(2C^2+1))$。无需 $F$ 的次水平集紧致。
+\end{proof}
+
+设紧致光滑流 $i_t$ 速度为平均曲率向量 $H$，取迹约定。由链式法则，
+\[
+    (\partial_t-\Delta_{L_t})(F\circ i_t)
+        =-\tr_{TL_t}\Hess F .
+\]
+切向速度只增加漂移项，可由重参数化消去。取任意正则初始时刻 $t_0$，若像非空，记 $B=\max_{L_{t_0}}F$。由每点处迹为正，最大值先知非增，再由 \eqref{hess} 得
+\begin{equation}\label{lifespan}
+       0\le\max_{L_t}F\ \le\ B-\kappa_B(t-t_0).
+\end{equation}
+这证明了定理 \ref{t:main}(4)，也允许不连通的浸入。
+
+在 $L$ 的哈密顿同位类中取带有输运数据的对象。由正合性和哈密顿不变性，它仍无阻碍且非零，故论证适用于猜想中所考虑的每个一般位置选择。猜想 3.34(b),(c) 给出有限多个例外时刻，其他时刻的对象都与原对象同构，故非零。在最后一个例外时刻之后取 $t_0$，若没有例外则任取正时刻。空代表只能给出零对象。复维一、二时要求的最后一段光滑嵌入或浸入流与 \eqref{lifespan} 矛盾。无需假设手术保持同调类，也未用极限流的性质。
+
+\subsection{一个明确的奇异推广}
+为把偏微分方程结论与奇异几何对象的定义分开，设末段演化给出整 $m$ 维 varifold 的 Radon 测度族 $\mu_t$，其近似切平面几乎处处拉格朗日。设任意紧时间区间上的空间支撑都含于 $M$ 中某个共同紧集，几乎处处时刻的一阶变分为 $-H\,\mu_t$ 而无边界项，并且对任意子区间 $[s,t]$ 和非负紧支撑光滑测试函数满足积分形式的 Brakke 不等式
+\[
+ \mu_t(\phi_t)-\mu_s(\phi_s)
+ \le \int_s^t\!\int
+   \big(\partial_\tau\phi+\langle\nabla\phi,H\rangle-\phi|H|^2\big)\,d\mu_\tau\,d\tau .
+\]
+各项满足通常的局部可积性时，逼近可得对 $C^2$ 测试函数也成立。
+
+由一阶变分将中间项的积分替换成 $-\tr_E\Hess\phi$ 的积分。若初始测度非零，令 $B=\max_{\supp\mu_{t_0}}F$，先取 $\phi=(F-B)_+^3$，再乘一个在所论区间共同紧集附近恒为一的空间截断函数。对非减凸函数 $u\mapsto u_+^3$ 用链式法则，结合 \eqref{hess} 知右端非正。初始积分为零，故 $\supp\mu_t\subset\{F\le B\}$。再取 $\phi=(F+\kappa_B(t-t_0)-B)_+^3$ 即得 $\supp\mu_t\subset\{F\le B-\kappa_B(t-t_0)\}$。当 $t>t_0+B/\kappa_B$ 时，此集为空。截断函数可依赖于有限时间区间，$\kappa_B$ 不依赖于该区间。因此在满足这些假设的奇异解释下，也不可能在所有正则时刻都代表非零对象。这里没有假定所有奇异拉格朗日演化的定义都满足这些条件。
+
+\section{完备的近 Calabi--Yau 对照例}\label{s:almost}
+需区分 Kähler 度量完备、用于校准的共形度量完备以及 $\Omega$ 平行三项条件。下述结果改变 Kähler 形式，当 $m\ge2$ 时可同时保留前两项。
+\begin{prop}\label{p:almost}
+在上述两个复流形上保持原来的 $\Omega$，都能用严格多重次调和穷竭函数给出完备的 Kähler 度量 $g'$，其 Liouville 向量场完备且为有限型，同一个环面仍正合且可分级。若 $m\ge2$，还可使 $g'$ 的共形类中归一化 $\Omega$ 的度量 $\widetilde g$ 也完备。$M_0$ 上的零周期障碍及 $M_a$ 上半径不超过 $\delta_a$ 的任意相位弧内无紧致代表的结论仍成立。这里环境是近 Calabi--Yau 流形。
+\end{prop}
+\begin{proof}
+取引理 \ref{l:surface} 中 $(\R/\Z)\times I$ 上的共形坐标 $u+\ii v$。写 $p^*dz=D(u,v)(du+\ii\,dv)$，$D$ 处处非零。令 $W(v)$ 为 $1+v^2$ 加上到 $I$ 各有限端点距离的倒数平方之和。取正光滑函数 $w(v)$，使对所有 $u$ 都有
+\[
+ w\ge W(1+|D|^2),\qquad
+ |D|^{2/m} w^{1-1/m}\ge W\quad(m\ge2).
+\]
+因 $u$ 所在圆周紧致，只需找区间上局部有界函数的光滑上界，用局部有限单位分解组合局部常数上界即可。
+
+取 $\Phi''=w$，令 $U=\Phi(v)+\frac12\sum_{j=2}^m y_j^2$。用约定 $d^cU=-dU\circ J$，则
+\[
+    d^cU=-\Phi'(v)\,du-\sum_{j=2}^m y_j\,dx_j,\qquad
+    \omega'=dd^c U=w(v)\,du\wedge dv+\sum_{j=2}^m dx_j\wedge dy_j .
+\]
+因 $\int_\ell du=\pm1$，对 $\Phi$ 加 $v$ 的线性函数可使 $\int_\ell d^cU=0$，故 $L$ 正合。$w$ 的下界保证 $\Phi$ 在两端都趋于无穷，且 $\Phi':I\to\R$ 为微分同胚。在这些动量坐标下 Liouville 向量场为径向场。因 $\sqrt W\,|dv|$ 在两端的积分都无穷，$g'$ 完备。以此环面为边界条件的全纯圆盘不能有正面积。分级不变，故 \eqref{self} 仍成立。
+
+第一因子上 $g'=\lambda^2 g$，其中 $\lambda=\sqrt w/|D|$，其余因子的度量不变。故 $\Omega$ 在 $g'$ 的定向拉格朗日单位平面上的模为 $\lambda^{-1}$，归一化后为 $\widetilde g=\lambda^{-2/m}g'$。在 $m\ge2$ 时，$\widetilde g$ 的第一因子不小于 $W(du^2+dv^2)$。因此有限长度路径在第一因子内始终留在一个紧子环带中，其上其余因子的度量与原完备平坦度量一致可比。由此得 $\widetilde g$ 完备。若 $m=1$，归一化度量即原来不完备的度量。
+
+式 \eqref{mass} 的证明中的 $\Psi$ 恰含一个第一因子余向量及 $m-1$ 个其他因子的余向量。从 $g$ 到 $g'$ 使其余质量除以 $\lambda$，最后的共形变换又乘回 $\lambda$。因此 \eqref{mass} 对 $\widetilde g$ 也成立。在 \eqref{cal} 中用 $\widetilde g$ 的体积即得结论，$M_0$ 同样用相位投影即可。
+\end{proof}
+这里 $\lambda$ 在 $S$ 两端趋于无穷，故 $\Omega$ 对 $g'$ 不平行。若 $m\ge2$，其余因子内不可缩圆周的 $\widetilde g$ 长度为 $\lambda^{-1/m}$，故 $\widetilde g$ 的单射半径无一致正下界。此结果不满足 \cite[第 5 节]{Li} 或 \cite[第 5.2 节]{KS} 的更强条件。改变度量后，本文不主张原哈密顿类的最佳常数或平均曲率流障碍仍成立。
+
+\section{两种紧性条件的区别}
+正合余切丛结构足以为紧致正合对象提供良好的 Floer 紧性控制。给定平坦度量下的体积极小化序列却可能逃逸。在逼近最佳常数的序列中，$x=0,1/2$ 处两极值点逼近穿孔。由引理 \ref{l:band}，限制在 $M_a$ 的任何固定紧集上都会得到严格改进的常数。若改为带标记曲面的相对周期问题，如 Haiden--Katzarkov--Kontsevich \cite[定理 5.2，式 (5.9)]{HKK}，则闭链和范畴都会变化。
+
+在复维一，可以直接检查完备性的作用。连通完备平坦 Calabi--Yau 曲线以欧氏平面为万有覆盖。甲板变换保持平行全纯一形式，故均为平移。非平凡离散平移子群秩为一或二。每个非零格向量都给出直的闭测地线，在平行坐标中周期即为该非零向量。因此本文的两个障碍都不会出现在完备平坦圆柱上。这里不对一般紧致或度量完备版本作结论。
+\input{liouville/references}
+\end{document}

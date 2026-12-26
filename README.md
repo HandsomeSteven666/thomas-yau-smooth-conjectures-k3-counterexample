@@ -10,7 +10,11 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 ## 允许奇异代表的后续研究
 
-**最新研究**　[椭圆 K3 的纤维生成与特殊拉格朗日极限](k3-comparison-zh.pdf) · [证明依赖、适用范围及逐项自审](comparison-review-zh.md) · [LaTeX 入口](source/k3-comparison-zh.tex) · [分节源码](source/proof/)
+**2026 年 12 月 26 日独立研究**　[平坦 Liouville 流形的周期障碍](liouville-obstruction-zh.pdf) · [English proof](liouville-obstruction-en.pdf) · [逐项自审、原始假设及检索记录](liouville-review-zh.md)
+
+在将无穷远凸性解释为有限型 Liouville 辛凸时，两个例子分别排除 Joyce 猜想 3.2(a) 的中心荷和 3.2(c)、(c)′ 的几何代表。质量下界对任意紧支撑闭流成立。主例的 Calabi–Yau 度量不完备。第 6 节的完备对照例没有平行体积形式。这组结果不裁决紧致或度量完备的 Calabi–Yau 情形。
+
+**椭圆 K3 研究**　[椭圆 K3 的纤维生成与特殊拉格朗日极限](k3-comparison-zh.pdf) · [证明依赖、适用范围及逐项自审](comparison-review-zh.md) · [LaTeX 入口](source/k3-comparison-zh.tex) · [分节源码](source/proof/)
 
 新稿为下文定理 26 的两种比较给出证明候选。定理 17 处理单对光滑端的有限窗口，定理 27 处理正则纤维族，定理 38 在指定嵌入模型的三角闭包中推出纤维检测及厚生成。稳定条件在此之后构造。第 16、17 节讨论五个尖点图的相位逼近和极限积分流。依赖预印本及新增的 Floer 分析，仍需独立评审。
 
@@ -18,7 +22,7 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 **上一稿**　[从纤维限制到 Floer 检测与厚生成](joyce-detection-zh.pdf) · [证明依赖、未解决环节及检索](detection-review-zh.md) · [LaTeX 源码](source/joyce-detection-zh.tex)
 
-该稿接续更早稿的定理 19。定理 13 给出无需环境稳定条件的孤立点分裂与生成判据。定理 17 处理只在尖点纤维上有探测支撑的光滑端。命题 18、20 用 K3 周期排除两类正维支撑的几何数据。定理 26 在额外的单对 Floer 比较和正则族输入下推出指定纤维的幂等元检测和厚生成。该稿将这两项比较保留为输入，后续论证见上方最新研究。
+该稿接续更早稿的定理 19。定理 13 给出无需环境稳定条件的孤立点分裂与生成判据。定理 17 处理只在尖点纤维上有探测支撑的光滑端。命题 18、20 用 K3 周期排除两类正维支撑的几何数据。定理 26 在额外的单对 Floer 比较和正则族输入下推出指定纤维的幂等元检测和厚生成。该稿将这两项比较保留为输入，后续论证见上方椭圆 K3 研究。
 
 [K3 尖点的内在参数与整体 Fukaya 对象](joyce-intrinsic-zh.pdf) · [逐项自审、假设和文献](intrinsic-review-zh.md) · [LaTeX 源码](source/joyce-intrinsic-zh.tex)
 

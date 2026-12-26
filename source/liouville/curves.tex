@@ -1,0 +1,30 @@
+\par\medskip\noindent
+\begin{minipage}{.415\linewidth}\centering
+\begin{tikzpicture}[x=2.25cm,y=1.25cm,scale=.95]
+ \draw[slate!55,->] (-1.32,0)--(1.32,0) node[below] {$x$};
+ \draw[slate!55,->] (0,-1.3)--(0,1.32) node[left] {$y$};
+ \draw[deepblue,very thick,samples=241,domain=0:360,smooth] plot({sin(\x)},{sin(2*\x)});
+ \draw[deepblue,very thick,->] (.985,.338)--(1,.02);
+ \draw[deepblue,very thick,->] (-.985,.338)--(-1,.02);
+ \foreach \s in {-.5,.5}{\draw[draw=ochre,fill=white,thick](\s,0) circle (2pt);}
+ \node[below,ochre] at (-.5,-.025) {$-\tfrac12$};
+ \node[below,ochre] at (.5,-.025) {$\tfrac12$};
+ \node[slate] at (0,-1.57){$N_0$};
+\end{tikzpicture}\end{minipage}\hfill%
+\begin{minipage}{.57\linewidth}\centering
+\begin{tikzpicture}[x=6.35cm,y=1.25cm,scale=.95]
+ \fill[accent!8](-.18,-.62) rectangle (.82,.62);
+ \foreach \y in {-.62,.62}{\draw[accent!65,dashed](-.18,\y)--(.82,\y);}
+ \foreach \x in {-.18,.82}{\draw[slate!55](\x,-1.36)--(\x,1.36);}
+ \draw[slate!55,->](-.24,0)--(.94,0) node[below] {$x$};
+ \draw[deepblue,very thick,domain=-.18:.82,samples=145,smooth] plot(\x,{-cos(360*\x)});
+ \draw[deepblue,very thick,->] (.211,-.243)--(.25,0);
+ \draw[deepblue,very thick,->] (.711,.243)--(.75,0);
+ \draw[ochre,thick](0,-.62)--(0,-1.39) node[below] {$R_-$};
+ \draw[ochre,thick](.5,.62)--(.5,1.39) node[right] {$R_+$};
+ \draw[draw=ochre,fill=white,thick](0,-.62) circle (2pt) node[above] {$P$};
+ \draw[draw=ochre,fill=white,thick](.5,.62) circle (2pt) node[below] {$Q$};
+ \node[accent] at (.33,-.28) {$+$};
+ \node[accent] at (.665,-.28) {$-$};
+ \node[slate] at (.32,-1.57){$N_a$};
+\end{tikzpicture}\end{minipage}\par

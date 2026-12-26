@@ -1,0 +1,310 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\newcommand{\hdr}{Period obstructions on flat Liouville manifolds}
+\newcommand{\ftr}{Research manuscript\quad 26 December 2026\quad ·\quad Not peer reviewed}
+\input{liouville/preamble}
+\hypersetup{pdftitle={Period gaps and finite-time obstructions on flat Calabi–Yau Liouville manifolds}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-13pt plus -2pt minus -1pt}{6pt}{\large\sffamily\bfseries\color{deepblue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-10pt plus -2pt minus -1pt}{4pt}{\normalsize\sffamily\bfseries\color{accent}}}
+\makeatother
+\setlength{\parindent}{1.3em}
+\linespread{1.03}
+\begin{document}
+\noindent{\color{accent}\sffamily\small SYMPLECTIC GEOMETRY\enspace / \enspace GEOMETRIC ANALYSIS}\par
+\vspace{6pt}
+\noindent{\sffamily\bfseries\LARGE Period gaps and finite-time obstructions on\\[2pt] flat Calabi--Yau Liouville manifolds}\par
+\titleline
+\noindent\textbf{Abstract.}
+In every positive complex dimension we construct two flat Calabi--Yau manifolds exact symplectomorphic to a cotangent torus. Both contain a compact exact graded torus with nonzero self-Floer cohomology. On one, the holomorphic volume form is exact. On the other its middle period is injective, yet the mass of every compact cycle with nonzero period exceeds its absolute period by a uniform factor. We compute the optimal factor and the optimal phase radius in one Hamiltonian class. No enlargement by compact singular cycles can supply the special or arbitrarily close to special representatives required by Joyce's Conjecture 3.2. A convex function also forces finite lifespan for every compact immersed Lagrangian mean curvature flow. The examples have complete finite-type Liouville fields and strictly plurisubharmonic exhaustions. Their flat metrics are incomplete. Thus the interpretation of convexity at infinity matters.
+
+\section{Statements and scope}\label{s:scope}
+We use the normalization of Joyce \cite[Definition 2.1]{J},
+\[
+  \omega^m/m!=(-1)^{m(m-1)/2}(\ii/2)^m\Omega\wedge\bar\Omega ,
+  \qquad \Omega|_L=e^{\ii\theta_L}\,\dvol_L
+\]
+for oriented Lagrangians. For a compactly supported closed current $T$ of dimension $m$ and finite mass put $Z(T)=T(\Omega)$. The pairing with a form defined near the support uses a cutoff identically one there. Write $\M(T)$ for its mass and $\CC=\C/\Z$ for the flat cylinder of circumference one.
+
+\begin{thm}\label{t:main}
+For every $m\ge1$ there are flat Calabi--Yau $m$-folds $M_0$ and $M_a$ for $a>0$, each with an embedded compact graded spin torus $L$.
+\begin{enumerate}
+\item Each pair $(M,L)$ is symplectomorphic to $(T^*\TT^m,\TT^m)$ with the zero section. The primitive can be chosen to be the pullback of the standard primitive. Both complex manifolds admit smooth strictly plurisubharmonic exhaustions. The trivial rank-one brane on $L$ is unobstructed with $b=0$ and has nonzero self-Floer cohomology.
+\item On $M_0$, $\Omega$ is exact. On $M_a$, integration of $\Omega$ identifies $H_m(M_a;\Z)$ with $\Z\subset\C$, with $Z(L)=1$. For any compactly supported closed real $m$-current of finite mass on $M_a$ with $Z(T)\ne0$,
+\begin{equation}\label{mass}
+       \M(T)>c_a|Z(T)|,\qquad
+       c_a=\sqrt{1+16a^2},\qquad \delta_a=\arctan(4a).
+\end{equation}
+\item On $M_a$, the infimum of volume in the Hamiltonian class of $L$ is $c_a$. The infimum of the radius of a circular arc containing all phases in that class is $\delta_a$. Neither is attained. A representative can have phase oscillation as small as desired if $a$ is allowed to decrease.
+\item In either manifold every nonempty compact boundaryless immersed Lagrangian mean curvature flow has finite smooth lifespan. This holds without any grading or homology hypothesis.
+\end{enumerate}
+\end{thm}
+
+\subsection{Which conjectures are tested}
+Joyce \cite[Conjectures 3.2, 3.34]{J} writes “either compact or suitably convex at infinity.” Definition 2.1 imposes no completeness condition. In \S4.1 he treats the case in which $(M,\omega)$ is Liouville and the branes are exact. The adjective “suitably” is not made into an explicit list of geometric conditions there. We test the following interpretation:
+\begin{quote}
+The exact symplectic manifold is the completion of a Liouville domain. Compact Fukaya theory may use auxiliary Floer data of contact type at infinity.
+\end{quote}
+In fact the given complex structures also admit strictly plurisubharmonic exhaustions. We do not identify the given Calabi--Yau complex structure with an auxiliary cylindrical one, or require that the exhaustion induce the specified Kähler form. \textbf{The Calabi--Yau metrics in this paper are incomplete.} Any interpretation requiring metric completeness or compactness of $M$ requires a separate argument. Li \cite[\S2.1]{Li} explicitly requires completeness in addition to the convexity used for Fukaya theory, and in \S5 also assumes asymptotic growth of a regularity scale. Kapota--Solomon \cite[\S5.2]{KS} specify a complete metric of bounded geometry in a related problem.
+
+The objects used here are compact branes as in \cite[\S\S2.5, 3.1, 4.1]{J}. For singular representatives our conclusions apply whenever a nonzero geometric representative has nonzero positive volume with multiplicities, its sheets define a closed compactly supported current in $M$, and the phase assertion holds almost everywhere with respect to that volume. This includes the usual oriented special Lagrangian integral cycles. We never require a Floer construction at their singularities. Relative chains ending at ideal boundary points or cycles in a metric completion would change the question.
+
+\begin{cor}\label{c:joyce}
+Under the symplectic interpretation just specified, the following obstructions hold for any proposed enlargement retaining the nonzero brane of Theorem~\ref{t:main}.
+\begin{enumerate}
+\item On $M_0$ no stability condition has the central charge required by Joyce's Conjecture 3.2(a).
+\item On $M_a$ no stability condition can have the geometric existence property in 3.2(c), or even the approximation property in 3.2(c)$'$, with compact representatives as above. This obstruction does not require the central charge formula.
+\item In dimension one on $M_a$ an admissible cut in Definition 3.4 has no nonzero geometric objects. This contradicts the bounded heart assertion of Conjecture 3.5.
+\item On both examples Conjecture 3.34 is impossible with a smooth immersed final time interval, in particular in the dimensions $m=1,2$ specified in 3.34(i),(ii). The same conclusion holds for a class of singular flows made precise below.
+\end{enumerate}
+\end{cor}
+The arguments for the four assertions are independent of the existence of an ambient stability condition. The nonzero-period example alone gives the last three obstructions.
+
+\section{Two cyclic covers}\label{s:cover}
+All forms and metrics on a covering surface will be pulled back from the base. For the first example put
+\[
+ N_0=\C\setminus\{-1/2,1/2\},\qquad
+ \gamma_0(t)=\sin t+\ii\sin(2t),\quad t\in\R/2\pi\Z .
+\]
+For the second fix $0<a<b$ and put
+\[
+ \begin{split}
+   P=(0,-a),\qquad Q=(1/2,a),\qquad
+   N_a&=\CC\setminus\{P,Q\},\\
+   \gamma_a(x)&=x-\ii b\cos(2\pi x),\quad x\in\R/\Z .
+ \end{split}
+\]
+Here and below $z=x+\ii y$, with $x$ taken modulo one on $\CC$. Use the flat data $(|dz|^2,dx\wedge dy,dz)$ in either case. Let $p:S\to N$ be the connected based cover corresponding to the subgroup generated by the based loop $\gamma$. Its preferred closed lift is denoted by $\ell$. In particular $p$ is generally not a regular cover. The subscript $0$ is a label for a different construction, not specialization of the second formula at $a=0$.
+\input{liouville/curves}
+\noindent{\small\color{slate}The base loops. The two signs in the right panel label separate traversals of the open band. They will be assigned on the covering surface. The sides of the right panel are identified.}\par
+
+\begin{lem}\label{l:surface}
+The surface $S$ is an open annulus. Its core $\ell$ is embedded and graded. Each side of $\ell$ has infinite area, and $S$ is incomplete for its flat metric.
+\end{lem}
+\begin{proof}
+The two lobes of $\gamma_0$ are simple and encircle different punctures once with opposite orientations. Indeed for $0<|x|<1$ the two heights are $\pm 2|x|\sqrt{1-x^2}$. The abelianized class of the full loop is $(1,-1)$ in a suitable order. The sole double point, at the origin, separates in the lift: the intermediate lobe has class supported on just one puncture and cannot lie in the cyclic subgroup. The velocity is $(\cos t,4\cos^2 t-2)$. It never vanishes and factors through a contractible interval in the parameter $\cos t$, so has winding zero. For the graph $\gamma_a$, embeddedness is immediate and its horizontal degree is one. The tangent has positive horizontal component, with phase $\arctan(2\pi b\sin(2\pi x))$. In both cases the group generated by the loop is infinite cyclic and the lifted curve generates $\pi_1(S)$.
+
+Both bases are spheres with at least three punctures. By uniformization $S$ is the disc modulo a cyclic group generated by a fixed-point-free hyperbolic or parabolic automorphism. In the upper half-plane these are conjugate, up to inversion, to a dilation or a translation. Taking a logarithm in the first case, we obtain in either case a conformal cylinder $(\R/\Z)\times I$ for an open interval $I$. Hence the embedded generator separates the two ends.
+
+For either of the two indicated punctures take a small punctured disc disjoint from the base loop. Each component of its inverse image covers it universally: no nonzero peripheral power belongs to any conjugate of the covering subgroup. For $N_0$ this follows from the two winding numbers. For $N_a$ a peripheral loop has zero horizontal degree and infinite order, whereas every nonidentity element of the covering subgroup has nonzero horizontal degree. Such a lifted disc has infinite area, by taking the disjoint lifts of any small ball in it. In the first example the two lobe interiors lie on opposite oriented sides of the loop along their smooth boundary arcs. In the second, $P$ and $Q$ lie respectively above and below the graph. Paths from the two local sides into the corresponding punctured discs, missing the base loop after departure, lift from $\ell$ to those sides of $S\setminus\ell$. Thus each side contains a whole component of a lifted disc. Finally a lifted radial path to a puncture has finite length and cannot converge in $S$.
+\end{proof}
+
+\begin{lem}\label{l:liouville}
+There are global coordinates $(Q_1,P_1)\in(\R/\Z)\times\R$ on $S$ with $\omega=dQ_1\wedge dP_1$ and $\ell=\{P_1=0\}$.
+\end{lem}
+\begin{proof}
+Use the smooth annulus theorem to choose oriented product coordinates $(q,t)$ straightening the core to $t=0$ and write $\omega=h(q,t)dq\wedge dt$, $h>0$. Set
+\[
+ H(t)=\int_0^1 h(q,t)\,dq,\qquad
+ Q_1=\frac{\int_0^q h(r,t)\,dr}{H(t)}\pmod1,\qquad
+ P_1=\int_0^t H(s)\,ds .
+\]
+The area assertion makes $P_1$ onto. The circle map at each $t$ is a diffeomorphism. Differentiation gives the formula.
+\end{proof}
+
+Form the product
+\[
+ M=S\times\CC^{m-1},\qquad
+ L=\ell\times(\R/\Z)^{m-1},\qquad
+ \Omega=p^*dz\wedge dz_2\wedge\cdots\wedge dz_m .
+\]
+Here $z_j=x_j+\ii y_j$ and the real circles have $y_j=0$. We use the product metric and Kähler form. The normalization and the grading follow in the flat charts. The torus is spin. On the other factors let $Q_j=x_j$, $P_j=y_j$. The primitive $-\sum_j P_j\,dQ_j$ vanishes on $L$ and its Liouville field $\sum_j P_j\partial_{P_j}$ is complete and outward transverse to the unit cosphere bundle. The minus sign amounts to using fibre momenta $-P_j$ for the convention $d(p\,dq)$. In the conformal cylinder description of $S$, take a nonnegative smooth strictly convex function of the interval coordinate tending to infinity at both ends (use its square plus reciprocal distances to any finite endpoints). Adding $\sum_{j\ge2}y_j^2$ gives the promised strictly plurisubharmonic exhaustion.
+
+Use ordinary exact compact-brane Floer theory with contact-type auxiliary data at infinity \cite{Se}. There are no nonconstant spheres or discs with boundary on $L$, by Stokes and positivity of energy. Thus the trivial rank-one local system with zero bounding cochain is unobstructed and
+\begin{equation}\label{self}
+    HF^*((L,\mathbf 1,0),(L,\mathbf 1,0))\cong H^*(\TT^m;\mathbb K)\ne0 .
+\end{equation}
+This is the usual exact self-Floer calculation. In the Morse model for self-cochains the positive-area disc terms vanish, leaving the Morse differential. One can use characteristic zero and extend scalars to the Novikov field. This calculation needs neither singular objects nor generation. In any enlargement the only categorical input we retain is the nonvanishing in \eqref{self}.
+
+The manifold retracts onto $L$. On $M_0$, $p^*z\,dz_2\wedge\cdots\wedge dz_m$ is a global primitive of $\Omega$. On $M_a$ one has $\int_L\Omega=1$. This proves the topological and Floer assertions of Theorem~\ref{t:main}.
+
+\section{A closed form supported on two traversals}\label{s:mass}
+Work in the second example. Omit all pullbacks of $dx,dy,y$. Orient the two proper rays
+\[
+ R_-=\{x=0,\ y<-a\},\qquad R_+=\{x=1/2,\ y>a\}
+\]
+by increasing $y$. Both signed intersection numbers of $\gamma_a$ with the rays are $+1$. Each ray is closed as a subset of the punctured base and has no boundary there. Intersection with it is invariant under compact homotopy, as follows by transverse preimage in the homotopy cylinder. Thus a closed loop in $S$ has \emph{equal} intersection numbers after projection to $N_a$, since its class is a power of $\ell$ up to free homotopy.
+
+\begin{lem}\label{l:band}
+Let $V=S$, $r=a$, or let $V\Subset S$ be an open annulus containing $\ell$, with $\ell$ a generator, and choose $a<r<b$ sufficiently close to $a$ that
+\[
+     p(V)\cap R_-\subset\{y<-r\},\qquad
+     p(V)\cap R_+\subset\{y>r\}.
+\]
+For every $C>1/(4r)$ there is a smooth closed one-form $\beta=s\,dy$ on $V$ such that
+\[
+   \int_\ell\beta=1,\qquad |s|\le C,\qquad ds=s_y\,dy,\qquad
+   \sup_V |s_y|<\infty .
+\]
+\end{lem}
+\begin{proof}
+Such $r$ exists in the relatively compact case because $p(\ol V)$ misses the punctures. The upward and downward arcs of $\ell$ in $B=\{u\in V:|y(u)|<r\}$ are in different components. If a path in $B$ joined their midpoints, use it to close the segment of $\ell$ running from the rising midpoint through its maximum to the falling midpoint. Its projection crosses $R_+$ once positively and misses $R_-$. The closing path misses both rays. This contradicts the equality of the two intersection numbers.
+
+On $B$ let $\sigma$ be locally constant with values $+1$ on the rising component, $-1$ on the falling component and zero on all others. Choose $\rho\in C_c^\infty((-r,r))$ with $0\le\rho\le C$ and $\int\rho(y)\,dy=1/2$. This is possible by a smooth cutoff of a constant followed by rescaling, since $2rC>1/2$. Put $s=\sigma\rho(y)$ on $B$ and zero elsewhere. Now $s_y=\sigma\rho'(y)$ with the same zero extension. Both traversals contribute $1/2$ to the period. This proves all assertions.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{mass}]
+Choose a relatively compact open subannulus $V$ containing the projection of $\supp T$ and the core, for instance using Lemma~\ref{l:liouville}. Fix $r>a$ as above. On $V$ we have $[\beta]=[dx]$ since the two periods on its generator agree. The one-form
+\[
+       \eta=\frac{C^2\,dx+\beta}{1+C^2}
+\]
+is closed, represents $[dx]$, and has norm at most $C/\sqrt{1+C^2}$ by orthogonality. On $V\times\CC^{m-1}$ set
+\[
+       \Psi=\eta\wedge dx_2\wedge\cdots\wedge dx_m .
+\]
+The same bound holds for its comass. Its de Rham class equals that of $\Omega$, since all $dy_j$, including $dy$, are exact. By closedness and compact support, $T(\Psi)=Z(T)$. Hence
+\[
+       \M(T)\ \ge\ \sqrt{1+C^{-2}}\,|Z(T)| .
+\]
+Taking $C\downarrow1/(4r)$ gives the bound with $c_r>c_a$. The strict improvement depends on the support. It will disappear in the sharp sequence.
+\end{proof}
+
+\subsection{The phase obstruction}
+Suppose an oriented Lagrangian representative has positive volume $v$ counted with multiplicities before any cancellations, and closed compactly supported current $T$. If the phases lie almost everywhere in an arc about $e^{\ii\vartheta}$ of radius $\delta\le\delta_a$, then
+\begin{equation}\label{cal}
+ |Z(T)|\ \ge\ \re(e^{-\ii\vartheta}Z(T))
+       \ \ge\ v\cos\delta\ \ge\ v/c_a>0 .
+\end{equation}
+But $\M(T)\le v$, contradicting \eqref{mass}. This proof allows immersed sheets and does not assume a global real lift of phase. On $M_0$ the same projection argument excludes every arc of radius strictly less than $\pi/2$, since the period vanishes.
+
+\subsection{Optimality within one Hamiltonian class}
+On $\R/\Z$ let $u_\eta$ be the continuous piecewise affine function having values $-(a+\eta),a+\eta,-(a+\eta)$ at $0,1/2,1$ and linear between, $\eta>0$. It has mean zero and slopes $\pm4(a+\eta)$. Convolve with a nonnegative smooth periodic mollifier of unit mass at sufficiently small scale that the error in supremum norm is less than $\eta/2$. The resulting smooth graph function $v_\eta$ still has mean zero and
+\[
+ v_\eta(0)<-a,\qquad v_\eta(1/2)>a,\qquad
+ \|v_\eta'\|_\infty\le 4(a+\eta).
+\]
+The straight interpolation from $y_0(x)=-b\cos(2\pi x)$ to $v_\eta$ stays clear of the punctures, so lifts to an isotopy of embedded curves in $S$. For the product isotopy the contraction of the velocity with $\omega$, pulled back to the moving torus, is $-(v_\eta-y_0)dx$. It is exact by the mean-zero property. Thus the isotopy is Hamiltonian up to reparametrization: extend a primitive, with the Hamiltonian sign convention, from the moving tori to a time-dependent Hamiltonian using tubular neighborhoods and a compact cutoff. The difference of velocities is tangent because the tori are Lagrangian. This construction takes place upstairs and has compact support there.
+
+The product of the lifted graph with the remaining real circles has volume at most $c_{a+\eta}$ and all phases in $[-\delta_{a+\eta},\delta_{a+\eta}]$. Sending $\eta\downarrow0$ and using \eqref{mass} and \eqref{cal} proves both infima and nonattainment. Taking for example $b=2a$ and letting $a\downarrow0$ makes the initial phase oscillation $2\arctan(4\pi a)$ tend to zero across examples. For fixed $a$, even allowing singular representatives cannot eliminate the positive gap.
+
+\section{Stability and an empty geometric heart}\label{s:heart}
+A nonzero triangulated category with a stability condition has a nonzero semistable object. Indeed, in the finite Harder--Narasimhan tower of a nonzero object at least one factor must be nonzero, since a triangle with zero cone has an isomorphism as its first map. Each such factor has nonzero central charge \cite[Definition 3.1]{J}. This argument uses neither local finiteness nor the support property.
+
+On $M_0$ the required central charge vanishes identically, even if arbitrary new classes are added to the Grothendieck group, because it factors through the zero period map on $H_m$. On $M_a$ choose any nonzero semistable object for a putative stability condition. A geometric representative as in 3.2(c), or in 3.2(c)$'$ with $\eps\le\delta_a$, contradicts \eqref{cal}. This proves the first two parts of Corollary~\ref{c:joyce}. In particular no semistability assumption on the distinguished torus was made. The argument on $M_a$ alone does not exclude an abstract stability condition with period central charge and no geometric realization property.
+
+There is a more direct test in the language of \cite[Definition 3.4]{J}. At the cut $\alpha=-1/2$ the original graph torus on $M_a$ is positive, meaning its phases are in $(-\pi/2,\pi/2)$. Every nonzero positive brane has a positive integer period. Whenever the proposed homology charge is additive on triangles, no triangle in that definition can have this torus as middle term and two nonzero positive factors: their periods would add to $1$. The same applies to the isomorphism closure with a well-defined charge. This observation checks all such triangles at once, conditional only on the charge axiom. The preceding contradiction needs no triangle test at all.
+
+\begin{prop}\label{p:heart}
+In dimension one take $M_a=S$ and $\alpha=-\delta_a/\pi$. The ray $e^{\ii\pi\alpha}(0,\infty)$ misses every period. No nonempty compact closed Lagrangian representative as above has phases in $(\pi\alpha,\pi(\alpha+1))$.
+\end{prop}
+\begin{proof}
+All periods are real. For $0\le t\le1$ use the circle functions on the cylinder
+\[
+   q_t=x+\frac{t}{4a}y\pmod1.
+\]
+Positivity for this cut is exactly positivity of $dq_1$ on the oriented tangent, since
+$\im(e^{\ii\delta_a}dz)=\sin(\delta_a)dq_1$.
+If $T$ were such a representative, its class would be $k[\ell]$ with $k=T(dq_1)>0$. We show that this forces a count of at least $2k$ inside a total count of $k$. To handle singular cycles we do this with smooth forms.
+
+Choose $V\Subset S$ as in Lemma~\ref{l:band} containing $\supp T$. On $V\times[0,1]$ write
+\[
+ w_-(u,t)=q_t(p(u))-q_t(P),\qquad
+ w_+(u,t)=q_t(p(u))-q_t(Q)
+\]
+as circle functions. Choose a small $d>0$ and smooth functions $0\le\chi_\pm(y)\le1$, with $\chi_-=1$ for $y\le-a-d$, zero for $y\ge-a+d$, and $\chi_+=1$ for $y\ge a+d$, zero for $y\le a-d$. Take $d<\min(a,b-a)$. For a smooth nonnegative circle bump $h$ of integral $1$ supported sufficiently near zero the forms
+\[
+       \xi_\pm=\chi_\pm(y)\,h(w_\pm)\,d w_\pm
+\]
+are closed on the whole product. Indeed, on the lower transition strip with $\operatorname{dist}(w_-,0)<\epsilon$, the projected point lies within $d$ vertically and $\epsilon+d/(4a)$ horizontally of $P$. First choose $d$, then $\epsilon$, small enough that this misses $p(\ol V)$. The same holds at $Q$. Thus $d\chi_\pm$ vanishes wherever its factor $h$ is nonzero. The differential $d w_\pm$ here includes the $dt$ term.
+
+By Stokes the integrals on $\ell\times\{t\}$ are constant. At $t=0$ both equal one by the graph formula, shrinking the bump if necessary. At $t=1$ we have $q_1(P)=-1/4\equiv3/4=q_1(Q)$. Hence the sum of the restrictions at $t=1$ is
+\[
+   (\chi_-+\chi_+)h(q_1-3/4)dq_1 .
+\]
+Since $\chi_-+\chi_+\le1$ and $dq_1$ is positive on the sheets, its integral on $T$ is at most $T(h(q_1-3/4)dq_1)=k$. But each summand has integral $k$ by its period on the generating loop in $V$. This is impossible.
+\end{proof}
+
+Taking the isomorphism closure of the geometric objects at this cut cannot produce a nonzero object. A bounded heart in a nonzero triangulated category is nonzero by the finite truncation tower. This proves Corollary~\ref{c:joyce}(3), independently of Conjecture 3.2.
+
+\section{A finite-time barrier}\label{s:barrier}
+There is a local differential reason the flow cannot be continued indefinitely by finitely many changes of topology. It also deals with the possibility of a zero limit in \cite[Conjecture 3.34(e)]{J}.
+
+\begin{lem}\label{l:hess}
+On either product there is a smooth $F\ge0$ such that for every finite $B\ge0$ there is $\kappa_B>0$ with
+\begin{equation}\label{hess}
+       \tr_E\Hess F\ \ge\ \kappa_B\qquad(F\le B)
+\end{equation}
+for every Lagrangian tangent $m$-plane $E$.
+\end{lem}
+\begin{proof}
+If $e_1,\ldots,e_m$ is an orthonormal basis of $E$, then $(e_j,Je_j)_{j=1}^m$ is an orthonormal basis of the ambient tangent space. Orthogonal projection to the first complex factor commutes with $J$, so
+\[
+   \sum_{j=1}^m \big(dx(e_j)^2+dy(e_j)^2\big)=1 .
+\]
+On $M_0$ take $F=|p^*z|^2$. Its Hessian on the first factor is twice the flat metric and vanishes in all other directions.
+
+On $M_a$ apply Lemma~\ref{l:band} on $S$ with $r=a$ and any fixed $C>1/(4a)$. The closed form $dx-s\,dy$ has zero period on $\ell$, hence has a single-valued smooth primitive $f$ on $S$. Put
+\[
+   A=1+\sup_S|s_y|,\qquad F=\log\cosh f + A y^2 .
+\]
+The flat coframe $dx,dy$ is parallel. Therefore
+\[
+  \Hess F=(\cosh f)^{-2}(dx-s\,dy)^2
+                         +(2A-\tanh(f)s_y)\,dy^2 .
+\]
+The second coefficient is at least $1$. If $F\le B$, the first is at least $e^{-2B}$. For real $u,v$ we have $u^2+v^2\le2(u-sv)^2+(2C^2+1)v^2$. Thus one can take $\kappa_B=\min(e^{-2B}/2,1/(2C^2+1))$. No properness of $F$ is needed.
+\end{proof}
+
+For a smooth compact flow $i_t$ with velocity equal to its mean curvature vector $H$ (the trace convention), the chain rule gives
+\[
+    (\partial_t-\Delta_{L_t})(F\circ i_t)
+        =-\tr_{TL_t}\Hess F .
+\]
+Tangential velocity only adds a drift and is removable by reparametrization. On any interval starting at $t_0$ with nonempty compact initial image, let $B=\max_{L_{t_0}} F$. First the maximum is nonincreasing by positivity of the trace at every point. Now \eqref{hess} gives
+\begin{equation}\label{lifespan}
+       0\le\max_{L_t}F\ \le\ B-\kappa_B(t-t_0).
+\end{equation}
+This proves Theorem~\ref{t:main}(4), even for disconnected immersions.
+
+Start with a brane in the Hamiltonian class of $L$, with its transported data. It remains unobstructed and nonzero by exactness and Hamiltonian invariance. In particular the argument holds for every generic choice contemplated there. Conjecture 3.34(b),(c) gives a finite sequence of exceptional times, with a nonzero isomorphic brane at every other time. Choose $t_0$ strictly after the last exception (positive if there were none). An empty representative would be the zero object. In dimensions one and two the required smooth embedded or immersed final flow now contradicts \eqref{lifespan}. No persistence of a homology class across surgery, nor any assumption about the limiting current, enters this argument.
+
+\subsection{A precise singular extension}
+To distinguish the PDE assertion from choices of singular brane theory, suppose a final interval carries a family of Radon measures $\mu_t$ of integral $m$-varifolds with Lagrangian approximate tangent planes almost everywhere. Assume that the spatial supports on each compact time interval lie in a common compact set in $M$, that the first variation is $-H\,\mu_t$ with no boundary part for almost every time, and that the integrated Brakke inequality holds on every subinterval $[s,t]$:
+\[
+ \mu_t(\phi_t)-\mu_s(\phi_s)
+ \le \int_s^t\!\int
+   \big(\partial_\tau\phi+\langle\nabla\phi,H\rangle-\phi|H|^2\big)\,d\mu_\tau\,d\tau
+\]
+for nonnegative compactly supported smooth tests. With the usual local integrability of these terms, the same inequality holds for $C^2$ tests by approximation. For these assumptions we give the full argument.
+
+First variation replaces the integral of the middle term by the integral of $-\tr_{E}\Hess\phi$. Use $\phi=(F-B)_+^3$ where $B=\max_{\supp\mu_{t_0}}F$ for a nonzero initial measure. Multiply by a spatial cutoff equal to one near the common compact set for the interval under consideration. The chain rule for the nondecreasing convex function $u\mapsto u_+^3$ and \eqref{hess} show the right side is nonpositive. The initial integral is zero, so $\supp\mu_t\subset\{F\le B\}$. Repeating with $\phi=(F+\kappa_B(t-t_0)-B)_+^3$ now gives $\supp\mu_t\subset\{F\le B-\kappa_B(t-t_0)\}$. This is empty for $t>t_0+B/\kappa_B$. The cutoff can depend on the finite interval, while $\kappa_B$ is independent of it. Consequently a nonzero object at all regular times is impossible for any singular interpretation satisfying these assumptions. We do not assume that every possible notion of singular Lagrangian evolution satisfies them.
+
+\section{A complete almost Calabi--Yau comparison}\label{s:almost}
+It is helpful to separate three conditions: completeness of the Kähler metric, completeness of the conformal metric used for calibration, and parallelism of $\Omega$. The following result retains the first two in dimension at least two. It changes the Kähler form.
+
+\begin{prop}\label{p:almost}
+On either complex manifold above, with exactly the same $\Omega$, there is a complete Kähler metric $g'$ from a strictly plurisubharmonic exhaustion with complete finite-type Liouville field, for which the same torus is exact and graded. For $m\ge2$ one may also take the metric $\widetilde g$ conformal to $g'$ normalizing $\Omega$ to be complete. The zero-period obstruction on $M_0$ and the exclusion of compact representatives in any phase arc of radius at most $\delta_a$ on $M_a$ persist. These are almost Calabi--Yau examples.
+\end{prop}
+\begin{proof}
+Use the conformal coordinates $u+\ii v$ on $(\R/\Z)\times I$ from Lemma~\ref{l:surface}. Write $p^*dz=D(u,v)(du+\ii\,dv)$ with $D$ nowhere zero. Let $W(v)$ be $1+v^2$ plus the inverse squares of the distances to finite endpoints of $I$. Choose a positive smooth $w(v)$ such that, for every $u$,
+\[
+ w\ge W(1+|D|^2),\qquad
+ |D|^{2/m} w^{1-1/m}\ge W\quad(m\ge2).
+\]
+This requires only a smooth majorant of a locally bounded function on an interval, since the $u$-circle is compact. A locally finite partition of unity with local constant upper bounds supplies one.
+
+Choose $\Phi''=w$ and set $U=\Phi(v)+\frac12\sum_{j=2}^m y_j^2$. With $d^cU=-dU\circ J$ we have
+\[
+    d^cU=-\Phi'(v)\,du-\sum_{j=2}^m y_j\,dx_j,\qquad
+    \omega'=dd^c U=w(v)\,du\wedge dv+\sum_{j=2}^m dx_j\wedge dy_j .
+\]
+Adding a linear function of $v$ to $\Phi$ makes $\int_\ell d^cU=0$ since $\int_\ell du=\pm1$. Now $L$ is exact. The bounds on $w$ imply $\Phi\to\infty$ at both ends and $\Phi':I\to\R$ is a diffeomorphism. In these momentum coordinates the Liouville field is radial. The Kähler metric $g'$ is complete, since $\sqrt W\,|dv|$ has infinite integral at both ends. No holomorphic disc on the torus can have positive area. The grading is unchanged, so \eqref{self} still holds.
+
+On the first factor write $g'=\lambda^2 g$ with $\lambda=\sqrt w/|D|$. On all other factors the metric is unchanged. Thus $|\Omega|$ on oriented Lagrangian unit planes for $g'$ is $\lambda^{-1}$ and $\widetilde g=\lambda^{-2/m}g'$ normalizes it. For $m\ge2$ the first factor of $\widetilde g$ dominates $W(du^2+dv^2)$. A path of finite length therefore stays in a compact subannulus in the first factor, where the other factors remain uniformly comparable to their complete flat metrics. This proves completeness of $\widetilde g$. For $m=1$ the normalized metric is the original incomplete one.
+
+A form $\Psi$ from the proof of \eqref{mass} has exactly one first-factor covector and $m-1$ other covectors. Passing from $g$ to $g'$ divides its comass by $\lambda$, and the final conformal change multiplies it by $\lambda$. Therefore \eqref{mass} holds for $\widetilde g$ as well. Use volume for $\widetilde g$ in \eqref{cal} to get the assertion, including the analogous projection argument for $M_0$.
+\end{proof}
+Here $\lambda\to\infty$ at the ends of $S$. Hence $\Omega$ is not parallel for $g'$. When $m\ge2$ the noncontractible circles in a remaining factor have $\widetilde g$-length $\lambda^{-1/m}$, so $\widetilde g$ has no uniform positive injectivity radius. This result does not meet the stronger hypotheses of \cite[\S5]{Li} or \cite[\S5.2]{KS}. We assert neither the sharp Hamiltonian infima nor the mean curvature barrier for the changed metric.
+
+\section{What the examples distinguish}
+An exact cotangent bundle structure gives ample control over Floer compactness for compact exact branes. It gives no corresponding control over sequences of cycles minimizing volume for the specified flat metric. In the sharp sequence the two extremal heights at $x=0,1/2$ approach punctures. Any fixed compact part of $M_a$ gives a strictly better constant by Lemma~\ref{l:band}. Changing to the relative period problem on a marked surface, as in Haiden--Katzarkov--Kontsevich \cite[Theorem 5.2, (5.9)]{HKK}, changes both the cycles and the category.
+
+There is a simple check on the role of completeness in dimension one. A connected complete flat Calabi--Yau curve has universal cover the Euclidean plane. Its deck transformations preserve the parallel holomorphic one-form and hence are translations. A nontrivial discrete translation subgroup has rank one or two. Each nonzero lattice vector gives a straight closed geodesic, with a nonzero period equal to the vector in the parallel coordinate. The two obstructions constructed above cannot occur on a complete flat cylinder. We draw no conclusion here about the general compact or metrically complete versions of the conjectures.
+
+\input{liouville/references}
+\end{document}
