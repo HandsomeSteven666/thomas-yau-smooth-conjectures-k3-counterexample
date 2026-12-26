@@ -1,3 +1,30 @@
+# Thomas–Yau–Joyce 奇异代表研究
+
+2026 年 12 月 26 日 · Codex 研究稿与自审记录 · 未经独立同行评审
+
+**允许奇异代表的一般猜想仍未在这里解决。** 下列研究稿分别讨论 K3 尖点、已有流的极限、特定 Fukaya 范畴和几何障碍。各稿的假设与未决问题见复核记录。Liouville 情形取决于无穷远凸性的解释，紧致流的收敛结果以流已存在为前提。
+
+| 主题 | 中文 | English | 复核 |
+|---|---|---|---|
+| K3 尖点纤维 | [PDF](joyce-cusp-zh.pdf) | — | [记录](joyce-review-zh.md) |
+| 有限覆盖 | [PDF](joyce-covers-zh.pdf) | — | [记录](joyce-review-zh.md) |
+| 内蕴对象 | [PDF](joyce-intrinsic-zh.pdf) | — | [记录](intrinsic-review-zh.md) |
+| 纤维检测 | [PDF](joyce-detection-zh.pdf) | — | [记录](detection-review-zh.md) |
+| K3 比较问题 | [PDF](k3-comparison-zh.pdf) | — | [记录](comparison-review-zh.md) |
+| Liouville 情形的障碍 | [PDF](liouville-obstruction-zh.pdf) | [PDF](liouville-obstruction-en.pdf) | [记录](liouville-review-zh.md) |
+| 紧致情形的流与体积 | [PDF](compact-flow-zh.pdf) | [PDF](compact-flow-en.pdf) | [记录](flow-review-zh.md) |
+| 弱分次的紧性问题 | [PDF](weak-grading-zh.pdf) | [PDF](weak-grading-en.pdf) | [记录](weak-review-zh.md) |
+| 带实角度的流 | [PDF](lifted-flows-zh.pdf) | [PDF](lifted-flows-en.pdf) | [记录](lift-review-zh.md) |
+| 整同调类 | [PDF](primitive-classes-zh.pdf) | [PDF](primitive-classes-en.pdf) | [记录](classes-review-zh.md) |
+| 解析指标 | [PDF](analytic-index-zh.pdf) | [PDF](analytic-index-en.pdf) | [记录](index-review-zh.md) |
+| 解析生成 | [PDF](analytic-generation-zh.pdf) | [PDF](analytic-generation-en.pdf) | [记录](generation-review-zh.md) |
+| 平坦环面上的稳定性 | [PDF](torus-stability-zh.pdf) | [PDF](torus-stability-en.pdf) | [记录](slicing-review-zh.md) |
+| 双平面刚性与特殊代表 | [PDF](two-plane-rigidity-zh.pdf) | [PDF](two-plane-rigidity-en.pdf) | [记录](planes-review-zh.md) |
+
+[手稿源码](source/) · [检索与检查记录](checks/) · [后续研究问题](positions-open-zh.md)
+
+---
+
 # Thomas–Yau 原始光滑猜想的 K3 反例候选
 
 **A proposed K3 counterexample to the smooth Thomas–Yau conjectures**
