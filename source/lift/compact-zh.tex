@@ -1,0 +1,41 @@
+\section{静态紧性与变分推论}\label{l:compactsec}
+\begin{thm}\label{l:static}
+设 $\wideT_i$ 满足 \eqref{l:admiss}，分次在同一紧区间中，且 $v_i,\E_i$ 一致有界。则存在子列依整平坦范数收敛到同一类容许闭流中的一个闭流，且
+\[
+      \G_i\rightharpoonup\G,\qquad
+      H_i\G_i\rightharpoonup H\G,\qquad
+      \E(\wideT)\le\liminf_i\E_i .
+\]
+第二种收敛是关于全部三个变量的向量值测度对连续向量场检验的弱收敛。任取非负连续函数 $u(x,\theta)$ 都有
+\begin{equation}\label{l:lsc}
+   \int u\,|H|^2\,d\lambda\le\liminf_i\int u\,|H_i|^2\,d\lambda_i .
+\end{equation}
+\end{thm}
+\begin{proof}
+用 \eqref{l:graph} 及固定紧管中的 Federer--Fleming 紧性 \cite{FF,Fe}。另提取 $\G_i,\lambda_i$ 的弱极限，暂记为 $\G_*,\lambda_*$。以 $\alpha_\theta$ 乘标量函数检验，得
+\[
+         \lambda_*=\alpha_\theta(\xi_h)\|\wideT\|
+                    \ \le\ |\xi_h|\|\wideT\| .
+\]
+水平向量测度 $\xi_h\|\wideT\|$ 是 $\G_*$ 的水平单位向量在 $\lambda_*$ 上的重心测度。其变差至多为 $\lambda_*$。两边只能相等，故水平校准条件成立且 $\lambda_*=h\|\wideT\|$。条件均值的长度为一迫使在 $\lambda_*$ 几乎每一点，条件分布集中于唯一的定向单位向量 $\tau$，因为此时到均值的平均平方距离为零。
+
+竖直部分令 $b_i=\xi_{i,v}/h_i$。以 $d\theta\wedge\zeta$ 型形式检验流，得向量测度 $b_i\lambda_i$ 弱收敛到 $\xi_v\|\wideT\|$。利用变差界和光滑逼近，可使用连续检验。任取依赖于位置和角度的连续 $(m-1)$ 次余向量场 $z$ 和连续 $u\ge0$，有
+\begin{equation}\label{l:dual}
+  2\int u\, z(\xi_v)\,d\|\wideT\|-\int u|z|^2\,d\lambda_*
+         \ \le\ \liminf_i\int u|b_i|^2\,d\lambda_i .
+\end{equation}
+先令 $u=1$。将检验场乘任意标量，得极限向量测度定义了 $L^2(\lambda_*)$ 上的有界泛函，因而绝对连续且密度平方可积。在纯竖直单位切向量上，$\xi_h=0$ 且 $|\xi_v|=1$，故这类切向量的提升质量为零。现在密度恰为 $b=\xi_v/h$。在 \eqref{l:dual} 中取上确界，利用连续场在 $L^2(u\lambda_*)$ 中的稠密性，得到加权下界。这就证明容许性。由定理~\ref{l:slope}，$|b|=|H|$ 且 $|b_i|=|H_i|$，得到 \eqref{l:lsc} 及第一种收敛。
+
+为说明对曲率的线性检验，若 $v'$ 在定向为 $\tau$ 的平面内且 $b=v'\intp\tau$，则对每个环境向量 $e$ 有 $\pair{v',e}=\pair{b,e\intp\tau}$。因此对 $H_i\G_i$ 的连续检验可写成对 $b_i$ 的线性检验，系数连续依赖于 $(x,\theta,\tau_i)$。在极限中 $\tau$ 是 $(x,\theta)$ 的可测函数。在 $L^2(\lambda_*)$ 中用只依赖于 $(x,\theta)$ 的连续系数逼近极限系数。由联合弱收敛，在 $\G_i$ 上的平方误差趋于极限平方误差。Cauchy--Schwarz 不等式和一致能量界控制这些误差与 $b_i$ 配对所产生的误差。对每个逼近系数，已有 $b_i\lambda_i$ 的收敛。至此得其余结论。
+\end{proof}
+
+\begin{cor}\label{l:min}
+固定 $X$ 中的整同调类，限制 $v\le V$ 和分次在 $I$ 中。若满足 \eqref{l:admiss} 的提升闭流组成的竞争类非空，则 $\E$ 的下确界达到。下确界为零当且仅当该同调类是有限个分次在 $I$ 中、质量之和至多为 $V$ 的特殊拉格朗日整闭流的同调类之和。
+\end{cor}
+\begin{proof}
+取极小化序列。由定理知体积连续，普通整闭流平坦收敛推出整同调类最终相同。事实上，小平坦差可写成边界加一个小整闭流，后者由紧流形上的小闭流等周不等式 \cite{Fe,FF} 可填充。
+
+若能量为零，则 $w=0$ 且对每个光滑 $a$ 有 $\partial T^a=0$。按角度的任意区间限制得到带整数重数的可求长流，这是已证的重数描述的结果。在角度测度的 $L^1$ 中逼近示性函数可知它是闭流。质量至多为 $V$ 的整闭流只有有限多个可能的周期，因为与固定的去挠整上同调基的配对是有界整数。对角度测度支集中的任一点，取以它为中心的逐渐缩短的区间。若区间长度小于 $\pi/2$ 且有正质量，则周期非零，它等于在这些片上对 $e^{\ii\theta}$ 的积分。其模至少为有限列表中的最小正模。因此每个支集角度都至少带有这么多质量，故只有有限多个角度。单一角度的每个流都由该角度的校准形式校准。反之，把这样的分解中的各流放在对应的常数高度就得到能量为零的提升。
+\end{proof}
+
+在连通环境中，$X\times\R$ 到 $X$ 的投影也保留了提升闭流同调类的全部信息。该变分结论在几何竞争类中极小化曲率能量，未断言极小者给出指定的 Fukaya 范畴对象。

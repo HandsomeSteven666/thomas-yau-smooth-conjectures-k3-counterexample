@@ -1,0 +1,64 @@
+\section{在整闭流上增加实角度坐标}\label{l:staticsec}
+给 $X\times\R$ 赋乘积度量，第二因子的坐标为 $\theta$。定义水平形式 $\alpha_\theta=\re(e^{-\ii\theta}\Omega)$，它在水平平面上的余质量为一。在单位单纯水平 $m$ 向量上取值一，等价于该向量为相位 $e^{\ii\theta}$ 的拉格朗日向量。事实上，对实正交标架使用复行列式不等式得模至多为一，取等恰好要求它是酉标架。
+
+设 $\wideT$ 是 $X\times\R$ 中支于 $X\times I$ 的 $m$ 维整闭流。将其单位定向向量写成
+\[
+            \xi=\xi_h+\partial_\theta\wedge\xi_v,\qquad
+            h=|\xi_h|.
+\]
+多向量范数均取内积范数。要求
+\begin{equation}\label{l:admiss}
+      \alpha_\theta(\xi_h)=h,\qquad
+      \E(\wideT)=\int\frac{|\xi_v|^2}{h}\,d\|\wideT\|<\infty.
+\end{equation}
+对单位向量，若 $h=0$ 则被积函数取 $+\infty$。故依此质量几乎处处 $h>0$。置
+\[
+        d\lambda=h\,d\|\wideT\|,\qquad \tau=\xi_h/h,\qquad
+        \mu=(\pr_X)_\#\lambda,\qquad v=\lambda(1).
+\]
+水平投影将切平面同构地映到 $m$ 维平面 $P$。逆映射的图由 $P$ 上的线性泛函 $w^\flat$ 给出，其中 $w\in P$。因此
+\begin{equation}\label{l:graph}
+     \xi_v/h=w\intp\tau,\qquad
+     \E=\int |w|^2\,d\lambda,\qquad
+     \M(\wideT)=\int\sqrt{1+|w|^2}\,d\lambda\le v+\sqrt{v\E}.
+\end{equation}
+收缩使用度量和第一个位置，故 $e_j\intp(e_1\wedge\cdots\wedge e_m)$ 的符号为 $(-1)^{j-1}$。投影的雅可比为 $h$。由面积公式，$\mu$ 以及可求长载体上各分次的重数均为整数。几乎处处只有有限多个正重数的分次。投影平面几乎处处等于载体的渐近切平面。这由可数个可求长图表上的面积公式和重叠处渐近切平面的相等性得到。因此 $\lambda,\tau$ 给出整数分次片 $\G$，普通流为 $(\pr_X)_\#\wideT$。
+
+对光滑分次浸入 $i$，将源流形通过 $(i,\theta)$ 推前就得到这样的整闭流。在同一位置同一分次上不会相消，因为正图面积的重叠处切平面几乎处处相同，且水平正定向已经确定。由通常的公式 $H=J\nabla_L\theta$，能量为按片计数的 $\int|H|^2$。
+
+\begin{thm}[恢复竖直斜率]\label{l:slope}
+对每个满足 \eqref{l:admiss} 的整闭流，空间整 varifold 的第一变分为 $-H\mu$，其中 $H\in L^2(\mu)$，且
+\begin{equation}\label{l:slopes}
+        w(x,\theta)=-JH(x)\quad \lambda\text{ 几乎处处}.
+\end{equation}
+特别地，即使有正测度重叠，仍有 $\E=\int_X|H|^2\,d\mu$。对任意光滑实函数 $a$ 和光滑空间向量场 $Y$，
+\begin{equation}\label{l:div}
+  \int a\,\divr_P Y\,d\lambda
+     =-\int\left(a'\pair{w,Y}+a\pair{Jw,Y}\right)d\lambda .
+\end{equation}
+对加权流 $T^a(\eta)=\int a(\theta)\eta(\tau)\,d\lambda$ 有
+\begin{equation}\label{l:chain}
+    \partial T^a(\zeta)=-\int a'(\theta)\,\zeta(w\intp\tau)\,d\lambda .
+\end{equation}
+\end{thm}
+\begin{proof}
+以 $a(\theta)\iota_Y\alpha_\theta$ 检验 $\wideT$ 的闭性。这里及类似检验中均可加入在 $I$ 邻域恒为一的截断。$d\iota_Y\alpha_\theta$ 的空间部分在 $\tau$ 上等于 $\divr_P Y$。为此固定 $\theta$，用李导数、平行性及恒等式
+\[
+   (\iota_Y\alpha_\theta)(e_j\intp\tau)=\pair{Y,e_j},\qquad
+   (\iota_Y\partial_\theta\alpha_\theta)(e_j\intp\tau)=\pair{Y,Je_j}.
+\]
+将 $Y$ 在酉标架 $e_j,Je_j$ 中展开，并用 $\partial_\theta\alpha_\theta=\im(e^{-\ii\theta}\Omega)$ 即得。结合 \eqref{l:graph} 得到 \eqref{l:div}。改用 $a(\theta)\zeta$ 检验得到 \eqref{l:chain}。令 $a=1$，得第一变分的表示，此时 $H(x)$ 是 $Jw$ 对各分次的条件平均。由 Jensen 不等式可知其平方可积。还需排除各片偏离该均值的可能。
+
+由 Menne \cite[定理 1]{M}，空间测度集中在可数个 $C^2$ 子流形上，且几乎处处广义平均曲率与所在子流形的经典平均曲率相同。对 $X$ 取欧氏空间中的等距嵌入。欧氏平均曲率多出一项 $\tr_P A_X$，其中 $A_X$ 为 $X$ 的第二基本形式。为说明欧氏 $C^2$ 片能在共同切平面处局部投影到 $X$，注意在共同集合上几乎处处，切平面包含在 $TX$ 中，故最近点投影限制在该片上局部为浸入。在局部参数中，该片与其投影在共同集合上一致。对二者之差及其一阶导数先后使用零集上导数几乎处处为零的事实，知它们的一、二阶导数在该集合几乎所有密度点处相同。因此投影片的欧氏曲率在那里等于原片的欧氏曲率。减去 $\tr_P A_X$ 就得到 $X$ 内的结论。可数个局部片已足够。
+
+在这样的 $C^2$ 片 $S$ 上，取它与空间载体交集中的几乎所有相对密度点。张量 $\omega|_S$ 在该交集上除零测集外为零，故它的一阶导数在那里几乎处处为零。对局部正交标架，微分 $\omega(e_j,e_k)$ 并用该点处平面的拉格朗日性质，得 $\pair{A_S(e_i,e_j),Je_k}$ 在该点完全对称。在该点附近，$\Omega(e_1,\ldots,e_m)$ 有 $C^1$ 的局部辐角 $\psi$，因为其在该点处模为一。由平行性和刚证的对称性，
+\[
+            d\psi(e_i)=\sum_j\pair{A_S(e_i,e_j),Je_j}
+                       =\pair{H_S,Je_i}.
+\]
+计算不要求整个 $S$ 都是拉格朗日子流形。
+
+交集上的每个分次均为 $\psi+k\pi$，其中 $k$ 是整数。因此 $\wideT$ 的载体除零测集外由这些函数在各片上的可数个 $C^1$ 图覆盖。空间零测集的原像关于提升质量也为零，这是面积公式和 $h>0$ 的结果。在每个重叠处，提升载体的切平面几乎处处等于函数图的切平面。因此 $w=\nabla_S\psi=-JH_S=-JH$，即 \eqref{l:slopes}。
+\end{proof}
+
+这还表明位置与角度的边缘测度已经唯一确定这一类中的整个流。其空间投影几乎处处决定 $P,H$，分次决定定向，\eqref{l:slopes} 决定 \eqref{l:graph} 中的剩余分量。式 \eqref{l:chain} 推出 \FL\ 第 2 节的相位边界估计，其中被积因子为 $|a'||H|$。

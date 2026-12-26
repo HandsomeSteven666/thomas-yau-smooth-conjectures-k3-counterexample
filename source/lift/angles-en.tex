@@ -1,0 +1,86 @@
+\section{Intermediate times and tangents at arbitrary points}\label{l:angles}
+The integer jump formula admits a useful strengthening without an integrality assumption on the \emph{later} measure. This matters both for intermediate slices of an approximating sequence at a jump and for blow-ups based at an exceptional point of a fixed trace.
+
+\begin{lem}\label{l:lattice}
+Let $N,N',Q$ be finite positive measures of compact support on $\R$, with $N$ supported on $p+\pi\Z$ and $N-N'=(1+\td^2)Q$. Then $N'$ is supported on the same lattice. Equations \eqref{l:pairs} hold with $d_j=N(\{p_j\})-N'(\{p_j\})$ and $b_j$ nonnegative real numbers. In particular $N'\le N$ and if $N$ has no pair of atoms at distance $\pi$, then $Q=0$.
+\end{lem}
+\begin{proof}
+As in \eqref{l:pairs}, convolution with the forward sine kernel shows that $Q=q(\theta)\,d\theta$ with $q$ continuous and nonnegative, since convolution of a finite measure with this continuous bounded kernel is continuous. Use the continuous test equal to $\sin(\theta-p_j)$ on $[p_j,p_{j+1}]$ and zero elsewhere. Its image under $1+\td^2$ is $\delta_{p_j}+\delta_{p_{j+1}}$. Mollifying the test, then passing to the limit using continuity of $q$, gives
+\[
+       -\int_{(p_j,p_{j+1})}\sin(\theta-p_j)\,dN'
+                       =q(p_j)+q(p_{j+1}).
+\]
+The left side is nonpositive and the right side is nonnegative. Thus $N'$ has no mass in the open interval. The proof of \eqref{l:pairs} applies, now without integrality. A positive $b_j$ requires positive mass at both endpoints in $N$.
+\end{proof}
+
+\begin{prop}\label{l:inter}
+For \emph{any} $s_i\to t$ in the interior, every weak subsequential limit $\lambda^*$ of $\lambda_{i,s_i}$ satisfies
+\[
+           \lambda_t^+\le\lambda^*\le\lambda_t^- .
+\]
+At almost every position, the passage from $\lambda_t^-$ to $\lambda^*$ and from $\lambda^*$ to $\lambda_t^+$ consists of subtracting nonnegative real amounts of adjacent pairs as in Lemma~\ref{l:lattice}. These two amounts for each edge of the lattice add up to the integer $b_j$ in \eqref{l:pairs}. We do not claim integrality of intermediate weights or convergence of their oriented planes.
+\end{prop}
+\begin{proof}
+Split $\Ds_i$ at $s_i$ and take weak limits of both parts. Let $Q_1,Q_2$ be the respective time atoms at $t$, so $Q_1+Q_2=\Ds_{\{t\}}$. Integration of \eqref{l:test} from a fixed earlier continuity time up to $s_i$, and from $s_i$ to a later continuity time, yields, on bringing those two fixed times to $t$,
+\[
+   \lambda_t^--\lambda^*=(1+\td^2)Q_1,\qquad
+   \lambda^*-\lambda_t^+=(1+\td^2)Q_2.
+\]
+Indeed the linear terms cost at most a constant times the square root of the time length and the errors are $o(1)$ on each fixed compact interval. Testing by $a=1$ gives domination for the spatial marginals. Disintegrate as in \eqref{l:atom}, apply Lemma~\ref{l:lattice} twice and use the linear recurrence for $b_j$.
+\end{proof}
+
+\begin{thm}[A condition excluding concentration at a point]\label{l:cone}
+Consider the limiting evolution of Theorem~\ref{l:main}. Fix \emph{any} $x\in X$ and $0<t<T_*$, and scales $r_i\downarrow0$. Dilate space about $x$ by $r_i^{-1}$, divide masses by $r_i^m$ and write $s=(\sigma-t)/r_i^2$ for the new time. Pass to a subsequence. The following conclusions hold locally in the dilated space $T_xX$.
+\begin{enumerate}
+\item At negative times, the position-angle marginals of either trace converge, uniformly weakly on compact negative time intervals, to
+\[
+                  \lambda^c=\sum_p\|C_p\|\otimes\delta_p .
+\]
+Here $C_p$ are finitely many integral special Lagrangian cones of distinct real angles $p$. The set of angles and their vertex densities do not depend on the scales. The densities sum to $\Theta(x,t)$.
+\item Further subsequential limits $\lambda^{0,-},\lambda^{0,+}$ of the two marginals at $t$ satisfy
+\[
+          \lambda^{0,+}\le\lambda^{0,-}\le\lambda^c .
+\]
+Each of the two decreases, even the decrease to the \emph{left} trace, consists pointwise almost everywhere of subtraction of nonnegative real amounts of adjacent pairs. For each decrease the angle density of the corresponding rescaled curvature expenditure is given by \eqref{l:pairs}, respectively from times strictly before $t$ and from the time atom.
+\item If no two of the angles differ by exactly $\pi$, then both terminal limits equal $\lambda^c$, and for every fixed $R<\infty$
+\begin{equation}\label{l:energyzero}
+   \lim_{r\downarrow0}r^{-m}
+       \kappa([t-R^2r^2,t]\times \ol B_{Rr}(x))=0 .
+\end{equation}
+In this case the joint measures including orientations converge to those of the cones even at varying bounded times $s\le0$ along the chosen subsequence. Both $\mu_t^\pm$ have ordinary density $\Theta(x,t)$ at $x$. This applies in particular if $\Theta(x,t)<2$ or $|I|<\pi$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+For $\rho=\rho_{x,t}$, use \eqref{l:law} and \eqref{l:div} with the angle factor $a$ in the computation of \eqref{l:huisken}. The result in the original time $\sigma<t$ is
+\begin{align}
+ d_\sigma\lambda_\sigma(\rho a)
+   ={}&-\left[\int\rho\left(a(|W|^2+\pair{W,F})+
+                                      a''|H|^2\right)d\lambda_\sigma\right]\dd\sigma
+                  \notag\\
+     &-\int_{X\times I}\rho(a+a'')\,d\Ds^{\,d}.\label{l:weighted}
+\end{align}
+Here $d_\sigma$ denotes the distributional time differential, and the superscript on $\Ds^{\,d}$ still denotes the defect. In the embedding extend \eqref{l:div} to Euclidean vector fields using $\bar H$ as for \eqref{l:huisken}. The additional divergence term $a'\pair{w,Y}$ cancels $a'\,d\rho(JH)$ since $Y=-\nabla\rho$ and $w=-JH$. Thus this identity holds without a smooth time interval.
+
+Use $a=1$ and then $a(\theta)=\theta^2$. Boundedness of the Gaussian integrals, $|F|\le B$ and bounded labels give
+\[
+   \int_{t/2}^{t}\int\rho\,|W|^2\,d\mu_\sigma\,\dd\sigma
+           +\int_{(t/2,t)\times X\times I}\rho\,d\Ds <\infty .
+\]
+Indeed $|W|^2+\pair{W,F}\ge |W|^2/2-B^2/2$ and $(\theta^2)''=2$. Therefore each fixed smooth angle test in \eqref{l:weighted} has a unique limiting Gaussian integral from the left, by finite total variation. The scaled $\Ds$ (divide the pushed measure by $r_i^m$) tends to zero on compact negative cylinders by the positive lower bound of the rescaled kernel there. The spacetime integrals of $|y^\perp|^2$ in dilated coordinates on those cylinders tend to zero as well, since $W$ scales to the rescaled Euclidean mean curvature plus $y^\perp/(-2s)$, the embedding error is $O(r_i)$ and \eqref{l:dom} controls the curvature. The local mass bounds follow from \eqref{l:upper}.
+
+Choose good times in the dilated interval $[-2,-1]$ where the rescaled slice integrals of $|H|^2+|y^\perp|^2$ tend to zero on every fixed ball. Use averaging with an exhaustion by balls increasing sufficiently slowly and choose in $A$ in original time. Local static compactness as in Section~\ref{l:traces} gives a horizontal lifted integral cycle with zero slope. Its position-angle marginal $\lambda^c$ is the common limit for all negative times, including varying times on compact negative intervals, by \eqref{l:law}, Cauchy--Schwarz and the vanishing expenditure. At almost every position for this marginal $y^\perp=0$ by the joint convergence on the chosen good slices.
+
+For any Borel interval of angles, \eqref{l:chain} and \eqref{l:div} with zero slope, by local $L^1$ approximation of the indicator, give closedness of the associated current and stationarity of the integral varifold counting all these sheets. The latter is conical: test first variation by $u(y)y$ to get $\int (m u+y\cdot\nabla u)=0$, hence homogeneity by integration in the dilation parameter. Each nonzero restricted cone has mass at least the volume of the unit $m$-ball in the unit ball, by stationary monotonicity at a point of density at least one and passage to infinite radius. Consequently there can be only finitely many distinct support angles, by taking disjoint intervals around any finite collection. Each angle separately gives a closed calibrated integral cone. Its normalized Gaussian integral is its vertex density. The Gaussian tail bound by \eqref{l:upper} permits passing the Gaussian angle tests to the limit. Uniqueness of their limits proves the assertions on the list and densities.
+
+The scaled expenditure is locally bounded also on $[-b,0]$ for fixed $b>0$, including the time atom. Indeed apply the area law to a squared spatial cutoff equal to one on the desired ball, starting slightly earlier. Absorb half the weighted squared curvature using \eqref{l:dom} and Cauchy--Schwarz. The cost from the squared gradient of the cutoff is bounded by the time length times a local mass bound in the rescaled variables. The linear terms of the transport law integrated on any such cylinder tend to zero, by first stopping at $-\delta$ and then using the bound $O(\sqrt\delta)$ on the remaining interval. Take local limits $Q_1,Q_2$ of the scaled measures of expenditure, separated into $[-b,0)$ and the time atom, retaining position and angle. Both limits are at time zero and independent of $b$ along this subsequence. Thus
+\[
+     \lambda^c-\lambda^{0,-}=(1+\td^2)Q_1,\qquad
+     \lambda^{0,-}-\lambda^{0,+}=(1+\td^2)Q_2.
+\]
+This follows from the integrated law against compact product tests. As before, spatial domination permits disintegration. At almost every position of $\lambda^c$ all contributing cones have the same unoriented tangent and the possible labels lie on a common $\pi$-lattice. Apply Lemma~\ref{l:lattice} successively. In the absence of adjacent pairs both $Q_j$ vanish. This proves \eqref{l:energyzero} for every sequence by subsequence extraction, using a slightly larger compact cylinder to cover the prescribed closed one.
+
+In that case the transport estimates also give the same marginal for all varying times through zero. For orientations at any such varying times, approximate the selected one-sided traces by good slices in $A$, from the correct side and as close as needed in the scaled variables, using the one-sided continuity proved in Section~\ref{l:traces}. In approximating a right trace at the terminal time by later slices we may ensure the extra scaled expenditure is $o(1)$ by continuity from above on $(t,t+\delta]$ for each fixed scale. Now repeat the terminal projection argument of Section~\ref{l:traces} at almost every point of $\lambda^c$, dilating a second time and choosing indices sufficiently late at each second scale. Here it is applied to the limiting evolution with endpoint in $A$. Its transport bound \eqref{l:local} follows from \eqref{l:law} with $K=|H|$ and $\kappa$ in place of $\kappa_i$, choosing either trace consistently. The slice hypotheses hold on $A$, and \eqref{l:energyzero} gives the small expenditure on the required backward cylinders. This identifies the joint limits even if angles differing by $3\pi$ had canceled in the ordinary current. Finally every terminal tangent is now conical with the given vertex density and zero mass on the unit sphere, so both ordinary densities exist and have the claimed value. If $\Theta(x,t)<2$ there is at most one nonzero angle cone since each carries density at least one.
+\end{proof}
+
+In particular Lemma~\ref{l:lattice} can be applied directly to the terminal measure equation of \FL\ Theorem~16. For that smooth incoming flow, exclusion of angle differences of exactly $\pi$ suffices to exclude terminal expenditure at the point, including cases with possible cancellation between more distant lifts.

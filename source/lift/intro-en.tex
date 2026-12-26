@@ -1,0 +1,37 @@
+\noindent{\color{accent}\sffamily\small GEOMETRIC ANALYSIS\enspace / \enspace CALIBRATED GEOMETRY}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\LARGE Compactness with angle labels and\\[2pt] mass jumps of Lagrangian flows}\par
+\titleline
+\noindent\textbf{Abstract.}
+An integer current in the product with the real angle line records different gradings on overlapping sheets. A horizontal calibration condition and a quadratic bound on the vertical part give compactness. We show that the vertical slope is determined almost everywhere by the ordinary varifold mean curvature. We then study limits of sequences of compact graded Lagrangian mean curvature flows. At every interior time the one-sided traces have integer multiplicities with their gradings. Each jump deletes pairs of sheets whose real angles differ by exactly $\pi$. For a common interval of angles shorter than $\pi$ we obtain uniform weak convergence on compact interior time intervals, including oriented planes, and no jump in the limit. A non-atomic curvature defect remains possible in the estimates. We also prove convergence at infinite time for limits on an infinite interval.
+
+\section{Results and scope}\label{l:intro}
+Fix a closed Calabi--Yau $m$-fold $(X,g,J,\omega,\Omega)$ with $\Omega$ parallel and normalized, and $m\ge1$. A grading is a real lift $\theta$ of the phase of an oriented Lagrangian plane. We use a common compact interval $I\subset\R$ containing all labels involved. An integer collection of graded sheets means a positive measure $\G$ on triples $(x,\theta,\tau)$ where the spatial marginal $\mu$ is integer $m$-rectifiable, and at $\HH^m$-almost every point of its carrier the labels carry positive integer multiplicities summing to the multiplicity of $\mu$. The variable $\tau$ is the orientation of the approximate tangent plane with $\Omega_x(\tau)=e^{\ii\theta}$. Write $\lambda$ for the marginal in position and angle and
+\[
+                   T(\eta)=\int \eta_x(\tau)\,d\G
+\]
+for the ordinary current. For a smooth immersed graded Lagrangian use the volume of the source, counting every sheet. Different gradings of the same plane over a point are retained. There can be cancellation in $T$.
+
+\begin{thm}[Sequential compactness and jumps]\label{l:main}
+Let $L_i(t)$ be smooth mean curvature flows of compact oriented immersed graded Lagrangians without boundary, on $[0,T_*)$, $0<T_*\le\infty$. It suffices also that their intervals exhaust this interval, in the sense of eventual existence on each compact subinterval. Assume that the initial volumes are at most $V$ and their initial gradings lie in $I$. Transport the gradings continuously. A subsequence has the following properties.
+\begin{enumerate}
+\item The ordinary currents converge locally uniformly in time in integral flat norm to a continuous path of integral cycles $T(t)$. The volume functions converge pointwise to a nonincreasing $v$. There are left and right traces $\G_t^-,\G_t^+$ at every $0<t<T_*$, consisting of integer graded sheets of mass $v(t-)$ and $v(t+)$, both giving the ordinary current $T(t)$.
+\item For $t_i\to t$ in the interior, if $\vol(L_i(t_i))\to v(t-)$, then $\G_{i,t_i}\rightharpoonup\G_t^-$. If the volume tends to $v(t+)$ the limit is $\G_t^+$. The traces on either side tend to the corresponding trace as the time approaches $t$ strictly from that side.
+\item At each $t$ the right trace is obtained from the left trace by deleting, almost everywhere in space, a nonnegative integer number of pairs of sheets with labels $p,p+\pi$. Different pairs may use different $p$. Thus the traces agree outside the at most countably many jumps of $v$.
+\item If $|I|<\pi$, the limit has no interior jumps. The joint measures converge uniformly in the weak topology on every compact interior time interval. At each such time the mass measure of the ordinary current is the full limiting spatial measure.
+\end{enumerate}
+The same conclusions hold for piecewise smooth Lagrangian families, smooth up to each end of each piece, with locally finitely many replacements for each $i$ and the outgoing slice used at a replacement. Require a common bound $\theta\in I$ at all times, continuous choices of grading on the smooth pieces, the same initial volume bound, and for each $b<T_*$
+\begin{equation}\label{l:smallerrors}
+ \int_0^b\!\int |R_i|^2\,d\mu_i\,dt
+   +\sum_{0<t\le b}\|\lambda_i(t+)-\lambda_i(t-)\|_{\rm TV}\longrightarrow0 .
+\end{equation}
+Here the normal velocity on the smooth pieces is $H_i+R_i$, and the sum is over replacement times, with the total variation norm on $X\times I$.
+
+The subsequence satisfies the curvature and transport conclusions of Sections~\ref{l:time}--\ref{l:traces}. If $T_*=\infty$ the two traces converge to the same finite sum of special Lagrangian integral cycles with labels, as stated in Theorem~\ref{l:long}.
+\end{thm}
+
+The proof combines a compactness result at one time with separate arguments at exceptional times. Theorems~\ref{l:slope} and \ref{l:static} treat integral cycles in $X\times\R$. These avoid averaging different lifts into a scalar on $X$. We use Menne's second-order rectifiability theorem \cite{M} to recover the slope. For flows, the weak limit of the curvature expenditure need not be identified with the squared curvature of the limit. We keep the entire positive measure, use the angle heat equation and prove the rule for its time atoms. At a jump the statement concerns the two traces. An arbitrary intermediate value of the volume in the approximating sequence is not an endpoint hypothesis in part 2.
+
+We cite two arguments in the accompanying paper \cite{F}, denoted by \FL, with their precise inputs. These are its end-time projection estimate to handle orientation cancellation, and its volume inequality for the infinite-time result. The jump rule and the uniform convergence conclusion for $|I|<\pi$ can be proved without the projection estimate. The location of each use is indicated below.
+
+For Joyce \cite[Conjecture 3.34]{J}, the question of constructing the approximating evolutions, continuing the brane and proving the stability assertions remains. We do not infer a general existence theorem from compactness. Our jumps are measure-theoretic. A canceled pair of labels by itself gives no isomorphism to a zero object in a Fukaya category.

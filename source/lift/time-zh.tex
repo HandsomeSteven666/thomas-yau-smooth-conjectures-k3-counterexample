@@ -1,0 +1,85 @@
+\section{保留曲率测度的时间紧性}\label{l:time}
+\subsection{逼近序列上的估计}
+在光滑段上记法向速度为 $U_i=H_i+R_i$。精确的流取 $R_i=0$。每段均可使用法向参数化。以迹定义 $H$，由 $\Omega$ 平行及拉格朗日条件，
+\[
+   \nabla_L\theta=-JH,\qquad \partial_t\theta=\divr_L(-JU),\qquad
+   \partial_t\dvol=-\pair{H,U}\dvol.
+\]
+中间一式可由在移动正交标架上微分辐角得到，虚部为 $\sum_j\pair{\nabla_{e_j}U,Je_j}$。第一式用定理~\ref{l:slope} 中的对称性。因此对精确的流，分次满足热方程，保持初始上下界。对光滑空间函数 $u$ 和光滑实函数 $a$，分部积分得，略去下标 $i$，
+\begin{equation}\label{l:test}
+   \frac{d}{dt}\lambda_t(u a)
+       =\int\left[a\,du(U)+a'\,du(JU)
+                    -u(a+a'')\pair{H,U}\right]d\lambda_t .
+\end{equation}
+乘积在 $(x,\theta)$ 上求值，速度在源流形上求值。定理~\ref{l:slope} 保证重合片上的曲率几乎处处相同，而修正项 $R$ 可以依赖于具体薄片。
+
+令 $\sigma_i$ 在每个替换时刻取值为 $\lambda_i$ 跳跃的变差测度向空间的投影。记 $v_i(t)=\vol(L_i(t))$，$h_i(t)^2=\int|H_i|^2\,d\mu_{i,t}$。取 $u=a=1$，以 Cauchy--Schwarz 不等式吸收一半的曲率平方，利用 \eqref{l:smallerrors}，则在每个从零开始的固定紧时间区间上有
+\[
+    \sup_t v_i(t)\le V+o(1),\qquad
+    \int h_i^2\,dt\le2V+o(1).
+\]
+回到 \eqref{l:test}，用 $H_i$ 代替 $U_i$ 带来的积分绝对误差趋于零，时间导数误差的总变差也趋于零。事实上，误差界为依赖检验的常数乘以 $\int(1+|H_i|)|R_i|\,d\mu_{i,t}\,dt$ 加上常数乘以 $\sigma_i$ 的质量。特别地，
+\begin{equation}\label{l:vapprox}
+           v_i(t)=v_i(0)-\int_0^t h_i^2\,ds+o(1)
+\end{equation}
+在每个上述区间上一致成立。下文所需的有界变差估计来自 \eqref{l:test} 和这些界。
+
+还需要在比全局误差更小的尺度上有效的局部估计。对 $s<t$ 和任意固定的 $a$，
+\begin{align}
+ |\lambda_{i,t}(ua)-\lambda_{i,s}(ua)|
+   &\le C_a\int_s^t\!\int |du|\,K_i\,d\mu_{i,r}\,dr
+          + C_a\int_{[s,t]\times X}|u|\,d\kappa_i ,\label{l:local}\\
+ K_i&=|H_i|+|R_i|,\qquad
+ \kappa_i=(\pr_{t,x})_\#(K_i^2\,d\mathrm{vol}_{L_i(t)}\,dt)+\sigma_i .\notag
+\end{align}
+投影表示对各片计数后向时空推前。这里使用局部真实发生的误差。
+
+对普通流，取时间方向在前的定向。每个光滑段扫过的流质量至多为 $\int|U_i|\,d\mu_{i,t}\,dt$。替换时两普通流之差的质量至多为位置与角度测度之差的总变差，因为在重叠处共同的无向切平面和共同的分次唯一确定相同的定向。因此对 $0\le s<t\le b<T_*$ 一致地有
+\begin{equation}\label{l:fapprox}
+         \bF(T_i(t)-T_i(s))\le C_b\sqrt{t-s}+o(1).
+\end{equation}
+只需把各段扫过的流相加，把替换处的跳跃作为平坦范数中的小质量项。
+
+\subsection{提取子列并对方程取极限}
+取可数稠密的光滑乘积检验族，对有界变差函数使用 Helly 选择定理。对角取子列，包括不连续点处的取值，使得对每个 $t$ 都有 $\lambda_{i,t}\rightharpoonup\lambda_t$。先对所选检验成立，再用一致逼近和质量界推广。这些测度在每个内部时刻有左、右极限 $\lambda_t^\pm$，空间边缘测度 $\mu_t$ 也一样。由 \eqref{l:vapprox} 知质量 $v(t)$ 非增。由 \eqref{l:fapprox}、整闭流紧性及在稠密时间集上的对角选择，$T_i(t)$ 局部一致地依平坦范数收敛到整闭流的连续道路 $T(t)$。
+
+同时对 $[0,T_*)\times X\times I$ 上的紧支撑检验取弱极限
+\begin{equation}\label{l:spend}
+       \Ds_i=|H_i|^2\,d\lambda_{i,t}\,dt
+                       \ \rightharpoonup\ \Ds .
+\end{equation}
+由 \eqref{l:smallerrors} 与 Cauchy--Schwarz 不等式，\eqref{l:local} 中 $\kappa_i$ 的极限是 $(\pr_{t,x})_\#\Ds$。由 \eqref{l:vapprox}，在 $(0,T_*)$ 中，$\Ds$ 的时间投影 $D$ 在分布意义下等于 $-dv$。当 $D(\{t\})=0$，由 \eqref{l:local}，$\lambda_t$ 的取值和两种迹一致。又若 $s_i\to t$ 且 $v_i(s_i)\to v(t-)$，则
+\begin{equation}\label{l:sides}
+                   \lambda_{i,s_i}\rightharpoonup\lambda_t^-.
+\end{equation}
+右侧类似。证明左侧时，与固定的连续时刻 $d<t$ 比较。对乘积检验的变化量至多为 $C\sqrt{|s_i-d|}+C\int_d^{s_i}h_i^2+o(1)$。最后的积分趋于 $v(d)-v(t-)$。再令 $d\uparrow t$。右侧取 $d>t$。
+
+由 Fatou 引理，存在满测度连续时刻集 $A\subset(0,T_*)$，其上 $\liminf_i h_i(t)<\infty$。对 $t\in A$，在 $h_i(t)$ 有界的子列上使用定理~\ref{l:static}，得到以 $\lambda_t$ 为边缘测度、普通流为 $T(t)$ 的容许闭流 $\wideT(t)$。由定理~\ref{l:slope} 它唯一，并确定 $\G_t,H(t)$，置 $h(t)^2=\int|H(t)|^2\,d\mu_t$。在任一 $h_i(t)$ 有界的子列上，$\G_{i,t}$ 和 $H_i\G_{i,t}$ 均弱收敛到相同的极限。
+
+下面说明可测性和例外下标的处理。在 $A$ 上，取严格大于 $\liminf_i h_i(t)$ 的最小正整数为界，每次选择超过上一下标且 $h_i(t)$ 不超过这个界的最小下标。这是从可数个下标作可测选择。在可数稠密检验族上取弱极限，得到 $\G_t$ 和向量测度 $H\G_t$ 的可测性。取时空测度的 Radon--Nikodym 导数并解体，便得到 $H$ 的联合可测版本。也可用可数稠密的二次对偶检验的上确界表示 $h^2$。由下半连续性和 Fatou 引理，
+\begin{equation}\label{l:dom}
+       \Ds\ \ge\ |H|^2\,d\lambda_t\,dt,\qquad
+       \Ds^{\,d}:=\Ds-|H|^2\,d\lambda_t\,dt\ge0 .
+\end{equation}
+为此在每个这样的时刻对非负连续时空检验用 \eqref{l:lsc}。当总量 $h_i(t)$ 未必有界时，先在所积时间区间上给权重加一个正常数。若加权下极限有界，就有子列在该时刻总能量有界。积分后新增项至多为该常数乘以一致的时空能量界。最后令该常数趋于零。
+
+对时间支集紧的任一连续检验，
+\begin{equation}\label{l:lin}
+      \G_{i,t}\,dt\rightharpoonup\G_t\,dt,\qquad
+      H_i\G_{i,t}\,dt\rightharpoonup H\G_t\,dt .
+\end{equation}
+事实上，每对被检验的时间切片之差乘以 $\mathbf1_{\{h_i\le K\}}$，由有界子列的结论，所得函数几乎处处趋于零，且由常数乘以 $1+K+h(t)$ 控制。略去的时间集长度至多为 $C/K^2$。由时空界和 Cauchy--Schwarz 不等式，略去部分的贡献为 $O(1/K)$，极限场也满足这个估计。先令 $i\to\infty$，再令 $K\to\infty$。
+
+于是对固定光滑 $u,a$，在 $(0,T_*)$ 的分布意义下，
+\begin{equation}\label{l:law}
+  d_t\lambda_t(ua)=
+       \left[\int\big(a\,du(H)+a'\,du(JH)\big)d\lambda_t\right]dt
+                       -\int_{X\times I}u(a+a'')\,d\Ds .
+\end{equation}
+末项是时间测度。这里对 \eqref{l:test} 用 \eqref{l:spend}、\eqref{l:lin} 和积分误差趋于零。特别地，对非负空间检验取 $a=1$，得到带有非负额外损失 $\Ds^{\,d}$ 的 Brakke 不等式。光滑的时间依赖检验由乘法法则和光滑逼近得到。将检验延伸到初始端点，就得到从零开始的积分方程，以 $\lim_i\lambda_{i,0}$ 为零时刻的前值，并计入 $\Ds$ 在零处可能的原子。
+
+最后，对任何 $0\le s<t<T_*$ 有
+\begin{equation}\label{l:trace}
+       \bF(T(t)-T(s))\le\sqrt V\int_s^t h(r)\,dr .
+\end{equation}
+事实上，$[s,t]$ 上各段扫过的流之和具有有界的质量和边界质量，替换引起的边界误差质量为 $o(1)$。由 \eqref{l:lin} 及 $R_i$ 的小量界，在光滑 $(m+1)$ 次形式 $\eta$ 上弱极限为 $\int_s^t\int\eta(H\wedge\tau)\,d\G_r\,dr$。短时间区间上扫过质量的一致平方根界允许去掉端点截断。由整流紧性，极限为整流，边界为 $T(t)-T(s)$。估计其质量即得 \eqref{l:trace}。即使相反薄片发生相消，这一步也给出了整数重数的填充。

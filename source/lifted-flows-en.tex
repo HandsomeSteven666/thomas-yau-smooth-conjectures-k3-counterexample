@@ -1,0 +1,27 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\newcommand{\hdr}{Graded sheets and limits of Lagrangian flows}
+\newcommand{\ftr}{Research manuscript\quad 26 December 2026\quad ·\quad Not peer reviewed}
+\input{lift/preamble}
+\hypersetup{pdftitle={Compactness with angle labels and mass jumps of Lagrangian flows}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-13pt plus -2pt minus -1pt}{6pt}{\large\sffamily\bfseries\color{deepblue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-10pt plus -2pt minus -1pt}{4pt}{\normalsize\sffamily\bfseries\color{accent}}}
+\makeatother
+\setlength{\parindent}{1.3em}
+\linespread{1.03}
+\begin{document}
+\input{lift/intro-en}
+\input{lift/static-en}
+\input{lift/compact-en}
+\input{lift/time-en}
+\input{lift/traces-en}
+\input{lift/angles-en}
+\input{lift/limits-en}
+\input{lift/references}
+\end{document}

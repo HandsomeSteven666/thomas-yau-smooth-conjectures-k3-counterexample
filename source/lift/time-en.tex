@@ -1,0 +1,86 @@
+\section{Time compactness with the curvature measure retained}\label{l:time}
+\subsection{The estimates on approximants}
+On a smooth piece write $U_i=H_i+R_i$ for the normal velocity. In the exact case take $R_i=0$. Orthogonal parametrization can be used on each piece. With the trace convention for $H$, parallelness of $\Omega$ and the Lagrangian condition give
+\[
+  \nabla_L\theta=-JH,\qquad \partial_t\theta=\divr_L(-JU),\qquad
+  \partial_t\dvol=-\pair{H,U}\dvol.
+\]
+For the middle identity differentiate the argument on a moving orthonormal frame; the imaginary part is $\sum_j\pair{\nabla_{e_j}U,Je_j}$. For the first identity use symmetry as in Theorem~\ref{l:slope}. Thus the grading solves the heat equation for an exact flow, preserving its initial bounds. For any smooth spatial function $u$ and smooth real function $a$, integration by parts gives, omitting $i$,
+\begin{equation}\label{l:test}
+    \frac{d}{dt}\lambda_t(u a)=
+       \int\left[a\,du(U)+a'\,du(JU)
+                -u(a+a'')\pair{H,U}\right]d\lambda_t .
+\end{equation}
+Products are evaluated at $(x,\theta)$, and velocities on the source. Curvatures of coincident sheets agree almost everywhere by Theorem~\ref{l:slope}. The correction $R$ need not be a function of $x$.
+
+Let $\sigma_i$ place at each replacement time the spatial projection of the variation measure of the jump of $\lambda_i$. Put $v_i(t)=\vol(L_i(t))$, $h_i(t)^2=\int |H_i|^2\,d\mu_{i,t}$. Use $u=a=1$, absorb half the squared curvature by Cauchy--Schwarz and use \eqref{l:smallerrors}. On each fixed compact time interval starting at zero this gives
+\[
+    \sup_t v_i(t)\le V+o(1),\qquad
+    \int h_i^2\,dt\le 2V+o(1).
+\]
+Returning to \eqref{l:test}, the integrated absolute error from replacing $U_i$ by $H_i$ tends to zero, also for the total variation of the time derivative error. Indeed the bound is a test-dependent constant times $\int (1+|H_i|)|R_i|\,d\mu_{i,t}\,dt$ plus the mass of $\sigma_i$ times a constant. In particular
+\begin{equation}\label{l:vapprox}
+           v_i(t)=v_i(0)-\int_0^t h_i^2\,ds+o(1)
+\end{equation}
+uniformly on each such interval. The bounded variation estimates used below follow from \eqref{l:test} and these bounds.
+
+A local estimate will also be needed, including on scales smaller than the size of the global errors. For $s<t$ and any fixed $a$,
+\begin{align}
+ |\lambda_{i,t}(ua)-\lambda_{i,s}(ua)|
+   &\le C_a\int_s^t\!\int |du|\,K_i\,d\mu_{i,r}\,dr
+           +C_a\int_{[s,t]\times X}|u|\,d\kappa_i ,\label{l:local}\\
+ K_i&=|H_i|+|R_i|,\qquad
+ \kappa_i=(\pr_{t,x})_\#(K_i^2\,d\mathrm{vol}_{L_i(t)}\,dt)+\sigma_i .\notag
+\end{align}
+The projection means to count all sheets and push to spacetime. This estimate uses the actual localized errors.
+
+For the ordinary currents, on a smooth piece integrate the swept current with orientation time first. Its mass is bounded by $\int |U_i|\,d\mu_{i,t}\,dt$. At a replacement the mass of the difference of ordinary currents is at most the total variation of the position-angle difference. Indeed on the overlap the common unoriented tangent and the common label determine the same orientation. Consequently for $0\le s<t\le b<T_*$,
+\begin{equation}\label{l:fapprox}
+          \bF(T_i(t)-T_i(s))\le C_b\sqrt{t-s}+o(1)
+\end{equation}
+uniformly, using the sum of swept currents and treating jumps as the small mass term in the flat norm.
+
+\subsection{Extraction and passage to the equations}
+Use a countable dense family of smooth product tests and Helly selection for functions of bounded variation. Take a diagonal subsequence, including the values at discontinuities, to obtain weak convergence $\lambda_{i,t}\rightharpoonup\lambda_t$ for every $t$. This follows first on the chosen tests and then by uniform approximation and the mass bound. The measures have left and right limits $\lambda_t^\pm$ at each interior time; the same argument applies to their spatial marginal $\mu_t$. The mass $v(t)$ is nonincreasing by \eqref{l:vapprox}. By \eqref{l:fapprox}, compactness of integral cycles, and a diagonal choice on a dense set of times, $T_i(t)$ converge locally uniformly in flat norm to a continuous path $T(t)$ of integral cycles.
+
+Pass also to the weak limit on compactly supported tests in $[0,T_*)\times X\times I$,
+\begin{equation}\label{l:spend}
+          \Ds_i=|H_i|^2\,d\lambda_{i,t}\,dt
+                     \ \rightharpoonup\ \Ds .
+\end{equation}
+The projected limit of $\kappa_i$ in \eqref{l:local} is $(\pr_{t,x})_\#\Ds$, by \eqref{l:smallerrors} and Cauchy--Schwarz. On $(0,T_*)$ the time projection $D$ of $\Ds$ equals $-dv$ in distributions by \eqref{l:vapprox}. At any time with $D(\{t\})=0$ the value $\lambda_t$ agrees with both traces by \eqref{l:local}. Moreover if $s_i\to t$ with $v_i(s_i)\to v(t-)$ then
+\begin{equation}\label{l:sides}
+                 \lambda_{i,s_i}\rightharpoonup\lambda_t^-,
+\end{equation}
+and analogously on the right. To check the left case, compare with a fixed continuity time $d<t$. The variation on a product test is bounded by $C\sqrt{|s_i-d|}+C\int_d^{s_i}h_i^2+o(1)$. The last integral tends to $v(d)-v(t-)$. Let $d\uparrow t$. The right case uses $d>t$.
+
+There is a full-measure set $A\subset(0,T_*)$ of continuity times at which $\liminf_i h_i(t)<\infty$, by Fatou's lemma. For $t\in A$ apply Theorem~\ref{l:static} on a subsequence with bounded $h_i(t)$. The result is an admissible cycle $\wideT(t)$ with marginal $\lambda_t$ and ordinary current $T(t)$. It is unique by Theorem~\ref{l:slope}, and defines $\G_t$ and $H(t)$ with $h(t)^2=\int|H(t)|^2\,d\mu_t$. On \emph{any} subsequence with $h_i(t)$ bounded, both $\G_{i,t}$ and $H_i\G_{i,t}$ converge weakly to those same limits.
+
+Here are details accounting for measurability and possible exceptional indices. On $A$, one can select the successive first indices with $h_i(t)$ bounded by the least positive integer strictly larger than $\liminf_i h_i(t)$, each index larger than the previous one. This is a measurable selection from countably many indices. Weak limits on a countable dense set of tests show the measurability of $\G_t$ and the vector measures $H\G_t$. Taking their spacetime Radon--Nikodym derivative gives a jointly measurable version of $H$, by disintegration. Alternatively $h^2$ is the supremum of the corresponding quadratic duality tests from a countable dense collection. Lower semicontinuity and Fatou yield
+\begin{equation}\label{l:dom}
+       \Ds\ \ge\ |H|^2\,d\lambda_t\,dt,\qquad
+       \Ds^{\,d}:=\Ds-|H|^2\,d\lambda_t\,dt\ge0 .
+\end{equation}
+For this use \eqref{l:lsc} at each such time for a nonnegative continuous spacetime test. To justify a weighted liminf when the total $h_i(t)$ need not be bounded, first add a positive constant to the weight on the time interval of integration. A bounded weighted liminf now gives a subsequence of bounded total energy at that time. In the integral the added term costs at most the constant times the uniform spacetime energy. Let the constant tend to zero.
+
+For every continuous test with compact time support we have
+\begin{equation}\label{l:lin}
+    \G_{i,t}\,dt\rightharpoonup\G_t\,dt,\qquad
+     H_i\G_{i,t}\,dt\rightharpoonup H\G_t\,dt .
+\end{equation}
+Indeed multiply the difference of each pair of tested time slices by $\mathbf1_{\{h_i\le K\}}$. This tends to zero almost everywhere by the bounded subsequence assertion and is dominated by a constant times $1+K+h(t)$. The omitted times have length at most $C/K^2$. Their contribution is $O(1/K)$ by the spacetime bounds and Cauchy--Schwarz, also for the limiting field. First let $i\to\infty$, then $K\to\infty$.
+
+Thus in distributions on $(0,T_*)$, for fixed smooth $u,a$,
+\begin{equation}\label{l:law}
+  d_t\lambda_t(ua)=
+       \left[\int\big(a\,du(H)+a'\,du(JH)\big)d\lambda_t\right]dt
+                       -\int_{X\times I} u(a+a'')\,d\Ds .
+\end{equation}
+The last term denotes a measure of time. This passes \eqref{l:test} by \eqref{l:spend}, \eqref{l:lin} and the vanishing integrated error. For example for nonnegative spatial tests and $a=1$ we obtain the Brakke inequality with a nonnegative extra loss given by $\Ds^{\,d}$. Smooth time-dependent tests follow by the product rule and smooth approximation. The same equation integrated from time zero uses as its pre-initial value $\lim_i\lambda_{i,0}$ and includes any atom of $\Ds$ at zero, by testing up to the initial endpoint.
+
+Finally for any $0\le s<t<T_*$,
+\begin{equation}\label{l:trace}
+      \bF(T(t)-T(s))\le\sqrt V\int_s^t h(r)\,dr .
+\end{equation}
+In fact the sums of swept currents on $[s,t]$ have bounded mass and boundary mass, the replacement boundary errors having mass $o(1)$. Their weak limit on a smooth $(m+1)$-form $\eta$ is
+$\int_s^t\int\eta(H\wedge\tau)\,d\G_r\,dr$ by \eqref{l:lin} and the smallness of $R_i$. Endpoint cutoffs can be removed using the uniform square-root estimate on swept mass on short intervals. By integral compactness the limit is integral with boundary $T(t)-T(s)$. Bounding its mass proves \eqref{l:trace}. This step provides an integral filling even when opposite sheets cancel.

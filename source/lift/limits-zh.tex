@@ -1,0 +1,66 @@
+\section{初始数据与无穷时间的结论}\label{l:limits}
+
+\begin{cor}[给定的初始浸入]\label{l:zero}
+若初始的位置与角度测度收敛到一个紧致光滑分次拉格朗日浸入 $L_0$ 的相应测度，则零时刻存在整数分次片的右迹，且以 $L_0$ 为前值满足同一删除规则。原序列中时刻趋于零且体积趋于后值的切片收敛到该右迹。两个初始迹都给出 $T(0)$。若 $L_0$ 没有正质量的反定向重叠，则初始时刻没有跳降。若 $|I|<\pi$，定理~\ref{l:main} 中的一致收敛也包括初始时刻。
+\end{cor}
+\begin{proof}
+将 \eqref{l:law} 用到零时刻，知零时刻之后的空间测度由 $L_0$ 的空间测度控制，因而可求长。对 \eqref{l:exclude} 的右侧比较，以光滑初始测度为参考作微分。它的 $Cr^m$ 上界由有限个浸入图表得到。从零时刻用该初始测度作核比较，在相继的环带上用这个界估计初始高斯积分，得对于靠近零的所有正时刻也有同一上界。因此第~\ref{l:traces} 节的证明给出整数的右侧分次和体积趋于后值时的收敛。角度方程的前值为给定的边缘测度，因而得到 \eqref{l:pairs} 和无跳降的结论。两个初始迹均满足 \eqref{l:period}，其中前值可由零时刻的平坦收敛和初始边缘测度收敛得到。同样的单射性论证确定两者的普通流。如果有跳跃，对体积只趋于前值的切片序列，不主张其初始平面收敛。
+\end{proof}
+
+\input{lift/classical-zh}
+
+\begin{thm}[无穷时间]\label{l:long}
+若 $T_*=\infty$，则 $t\to\infty$ 时两侧的迹关于全部三个变量弱收敛到同一个有限和，由实分次 $p_j\in I$ 互不相同的特殊拉格朗日整闭流 $S_j$ 组成。允许空和。有
+\[
+      v_\infty=\lim_{t\to\infty}v(t)=\sum_j\M(S_j),\quad
+      T(t)\to\sum_j S_j\ \text{依整平坦范数},\qquad
+      \int_0^\infty h(t)\,dt<\infty .
+\]
+若 $v_\infty=0$，则从某个有限时刻起体积恒为零。记 $e(t)=v(t-)-v_\infty$，对充分大的时间，
+\begin{align}
+      \int_t^\infty h(s)\,ds+\bF\Big(T(t)-\sum_j S_j\Big)
+                     &\le C e(t)^{1/(2m)},\label{l:rate}\\
+      e(t)&=\begin{cases}
+        O(t^{-m/(m-1)})&m\ge2,\\
+        O(\exp(-ct))&m=1
+       \end{cases}\qquad(c>0).\notag
+\end{align}
+对任一固定的光滑位置与角度乘积检验，其误差也满足第一式的上界，常数可依赖于检验。
+\end{thm}
+\begin{proof}
+令 $\alpha=1-1/(2m)$。存在只依赖于环境数据和 $V$ 的有限集 $\V\subset[0,\infty)$，使得几乎处处
+\begin{equation}\label{l:grad}
+       d(v)^\alpha\le C\int |H|\,d\mu_t\le C\sqrt v\,h,\qquad
+       h^2\le -v'_{\rm ac},\qquad d(u)=\dist(u,\V).
+\end{equation}
+第一项估计是 \FL\ 定理 1 的可求长版本。具体地，对 $t\in A$，提升闭流给出所有带整数重数的可求长角度限制，且由 \eqref{l:chain} 得对每个光滑角度乘子的边界界。这些条件恰为 \FL\ 第 2、3 节切割引理及体积论证的假设。最后的曲率不等式由 \eqref{l:dom} 和 $D=-dv$ 得到，使用的是绝对连续部分的密度。
+
+当 $d(v)=0$ 时，$v'_{\rm ac}$ 和 $h$ 均几乎处处为零。其余点有 $h\le C\sqrt V(-v'_{\rm ac})d(v)^{-\alpha}$。故对 $0<s<t$，
+\begin{equation}\label{l:length}
+       \int_s^t h\,dr\le C\sqrt V
+               \int_{v(t+)}^{v(s-)} d(u)^{-\alpha}\,du .
+\end{equation}
+为说明换元，取 $\min\{N,d^{-\alpha}\}$ 的原函数与 $v$ 复合。复合函数非增，故其普通导数取负后的积分至多等于包括奇异部分在内的总下降量。在可微点处用链式法则，再令 $N\to\infty$。因 $\alpha<1$，右端积分有限。这也给出了与时间区间无关的长度界。
+
+由 \eqref{l:dom}，可取 $A$ 中的 $s_k\to\infty$ 使 $h(s_k)\to0$，故 $v_\infty\in\V$。由定理~\ref{l:static} 和推论~\ref{l:min} 中的零能量论证，这些时刻的一个子列有结论中的有限和极限。对两种迹，\eqref{l:law} 给出位置与角度边缘测度的唯一极限，因为在任一检验上，尾部变差至多为
+\[
+             C_{u,a}\left(\sqrt V\int_t^\infty h\,ds+e(t)\right).
+\]
+由 \eqref{l:trace} 得普通流极限唯一。最终有 $d(v)=v-v_\infty$，由 \eqref{l:length} 得 \eqref{l:rate} 的第一式。只要 $e>0$，就有 $-e'_{\rm ac}\ge c e^{2\alpha}$。在 $e$ 有正下界的区间，当 $m=1$ 时对非减函数 $-\log e$、当 $m>1$ 时对 $e^{1-2\alpha}$ 使用普通导数的界。实际增长至少为导数的积分，故所述速率成立，也允许有限时间消失。若 $v_\infty=0$，在 \eqref{l:grad} 中保留 $\sqrt v$，得充分晚且 $v>0$ 时 $-v'_{\rm ac}\ge c v^{1-1/m}$。$v^{1/m}$ 的下降迫使有限时间后为零。
+
+最后证明全部变量的联合收敛。对任意 $t_k\to\infty$，任取两种迹之一，用原序列中距 $t_k$ 不超过 $1/k$ 的时刻 $s_k$、充分大的下标 $i_k$ 所对应的切片逼近该迹，在联合弱拓扑的一个度量下误差至多为 $1/k$。由第~\ref{l:traces} 节可以这样做。还可要求
+\[
+       \kappa_{i_k}([s_k-1,s_k]\times X)
+                      \le v(a_k)-v(b_k)+1/k .
+\]
+为此先选连续时刻 $a_k\in(t_k-3,t_k-2)$ 和 $b_k\in(t_k+1,t_k+2)$，再在这个固定紧区间上使用 \eqref{l:vapprox}。右端趋于零。任一联合子列极限都有已确定的有限和的位置与角度边缘测度。在每个典型点处，它有带该平面型边缘测度与整数分次的切测度。重复第~\ref{l:traces} 节最后的放大论证，这次在每个固定尺度上把下标选得足够靠后，使上式右端除以尺度的 $m$ 次幂后趋于零。投影结论确定定向，故得到联合收敛。边缘测度由几乎处处的空间切平面确定带分次的各闭流，因而合并同分次后有唯一性。
+\end{proof}
+
+\begin{cor}[逼近演化的障碍]\label{l:obstruction}
+设原序列的初始整闭流代表固定的整同调类 $\beta$。若 $\beta$ 没有分次在 $I$ 中、质量之和至多为 $V$ 的特殊拉格朗日整闭流分解，则不可能有满足定理~\ref{l:main} 中这些界和误差条件、定义区间穷尽 $[0,\infty)$ 的序列。更定量地，若推论~\ref{l:min} 的竞争类非空且最小值为 $c>0$，则任何这样的极限区间满足 $T_*\le V/c$。
+\end{cor}
+\begin{proof}
+由整平坦收敛，初始极限流代表 $\beta$。\eqref{l:trace} 的填充使同调类在所有时刻保持不变。使用定理~\ref{l:long} 得第一项断言。为证上界，注意几乎所有极限切片都属于推论~\ref{l:min} 中的竞争类。因此 $h^2\ge c$ 几乎处处，由 \eqref{l:dom} 得 $cT_*\le V$。若竞争类为空，则连正长度的极限区间也不能有。
+\end{proof}
+
+这些结论不需要稳定条件，给出了存在或逼近定理必须满足的约束。仅凭同调假设，尚不能断言某一具体无障碍对象的曲率最小值可以为正。

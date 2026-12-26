@@ -1,0 +1,6 @@
+Pair loss and rational intermediate weights, exact cases 16384
+Embedded Gaussian square and error, exact cases 2401
+Matching labels, all environments and internal targets 51
+Metadata table arxiv-queries 9
+Metadata table arxiv 139
+Metadata table github 173

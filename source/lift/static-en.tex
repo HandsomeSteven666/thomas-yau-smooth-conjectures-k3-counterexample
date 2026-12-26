@@ -1,0 +1,64 @@
+\section{Integral cycles with a real angle coordinate}\label{l:staticsec}
+Give $X\times\R$ the product metric, with coordinate $\theta$ on the second factor. Define the horizontal form $\alpha_\theta=\re(e^{-\ii\theta}\Omega)$. Its comass is one on horizontal planes. Equality on a unit simple horizontal $m$-vector in the positive direction means precisely that the vector is Lagrangian and has phase $e^{\ii\theta}$. Indeed the complex determinant inequality for a real orthonormal frame gives modulus at most one, with equality exactly for a unitary frame.
+
+Let $\wideT$ be an integral $m$-cycle in $X\times\R$ supported in $X\times I$. Write its oriented unit vector as
+\[
+           \xi=\xi_h+\partial_\theta\wedge\xi_v,\qquad
+           h=|\xi_h| .
+\]
+All lengths of multivectors are Hilbert lengths. Require
+\begin{equation}\label{l:admiss}
+   \alpha_\theta(\xi_h)=h,\qquad
+   \E(\wideT)=\int \frac{|\xi_v|^2}{h}\,d\|\wideT\|<\infty.
+\end{equation}
+At $h=0$ the integrand is $+\infty$ for a unit vector. Thus $h>0$ almost everywhere for this mass. Set
+\[
+       d\lambda=h\,d\|\wideT\|,\qquad \tau=\xi_h/h,\qquad
+       \mu=(\pr_X)_\#\lambda,\qquad v=\lambda(1).
+\]
+The horizontal projection maps the tangent isomorphically onto an $m$-plane $P$. Its inverse is the graph of a linear functional on $P$, written $w^\flat$ for $w\in P$. Thus
+\begin{equation}\label{l:graph}
+       \xi_v/h=w\intp\tau,\qquad
+       \E=\int |w|^2\,d\lambda,\qquad
+       \M(\wideT)=\int\sqrt{1+|w|^2}\,d\lambda\le v+\sqrt{v\E}.
+\end{equation}
+Here contraction by a tangent vector uses the metric and the first slot, so $e_j\intp(e_1\wedge\cdots\wedge e_m)$ has sign $(-1)^{j-1}$. The area formula, with Jacobian $h$, gives integer multiplicities for $\mu$ and for the labels over its rectifiable carrier. There are only finitely many labels of positive multiplicity at almost every position. The projected planes agree with the approximate tangent of that carrier almost everywhere. This follows by applying the area formula on countably many rectifiable charts and using equality of approximate tangents on overlaps. Therefore $\lambda$ and $\tau$ give integer graded sheets $\G$. Their ordinary current is $(\pr_X)_\#\wideT$.
+
+A graded smooth immersion gives such a cycle by pushing the source forward under $(i,\theta)$. There is no cancellation over a fixed position and label. At coincidences of positive graph measure the tangent is the same almost everywhere and the positive horizontal orientation is prescribed. The usual identity $H=J\nabla_L\theta$ gives energy $\int|H|^2$ with sheets counted.
+
+\begin{thm}[Recovery of the vertical slope]\label{l:slope}
+For every cycle satisfying \eqref{l:admiss} the spatial integral varifold has first variation $-H\mu$ with $H\in L^2(\mu)$ and
+\begin{equation}\label{l:slopes}
+         w(x,\theta)=-JH(x)\quad\lambda\text{-almost everywhere}.
+\end{equation}
+In particular $\E=\int_X |H|^2\,d\mu$, even at positive-measure overlaps. For each smooth real function $a$ and smooth spatial vector field $Y$,
+\begin{equation}\label{l:div}
+  \int a\,\divr_P Y\,d\lambda
+     =-\int\left(a'\pair{w,Y}+a\pair{Jw,Y}\right)d\lambda .
+\end{equation}
+For the weighted current $T^a(\eta)=\int a(\theta)\eta(\tau)\,d\lambda$ one has
+\begin{equation}\label{l:chain}
+   \partial T^a(\zeta)=-\int a'(\theta)\,\zeta(w\intp\tau)\,d\lambda .
+\end{equation}
+\end{thm}
+\begin{proof}
+Test closedness of $\wideT$ on $a(\theta)\iota_Y\alpha_\theta$. We can insert a cutoff identically one near $I$ in this and every such test. The spatial part of $d\iota_Y\alpha_\theta$ on $\tau$ is $\divr_P Y$. To check this, use the Lie derivative at fixed $\theta$, parallelness and the identities
+\[
+  (\iota_Y\alpha_\theta)(e_j\intp\tau)=\pair{Y,e_j},\qquad
+  (\iota_Y\partial_\theta\alpha_\theta)(e_j\intp\tau)=\pair{Y,Je_j}.
+\]
+They follow by expanding $Y$ in the unitary frame $e_j,Je_j$, since $\partial_\theta\alpha_\theta=\im(e^{-\ii\theta}\Omega)$. Together with \eqref{l:graph} this gives \eqref{l:div}. Testing $a(\theta)\zeta$ instead gives \eqref{l:chain}. For $a=1$ we obtain first variation with $H(x)$ the conditional average of $Jw$ over the labels. It is square integrable by Jensen's inequality. It remains to rule out deviations from this average.
+
+By Menne \cite[Theorem 1]{M}, the spatial measure is carried by countably many $C^2$ submanifolds and, almost everywhere on each, the generalized mean curvature agrees with the classical mean curvature there. For use on $X$ take an isometric embedding in Euclidean space. The extra term in Euclidean mean curvature is $\tr_P A_X$, where $A_X$ is the second fundamental form of $X$. The Euclidean $C^2$ pieces may be projected to $X$ locally at points of common tangent by nearest-point projection. Here are the details for this reduction. At almost every point on the common set its tangent lies in $TX$, and the local projection restricted to the piece is an immersion. In local parameters the piece and its projection agree on that set. Their first and second derivatives agree at almost every density point of this set, by applying the vanishing of derivatives on a zero set first to the difference and then to its first derivatives. Thus the Euclidean curvature of the projected piece agrees there with the original one. Subtraction of $\tr_P A_X$ gives the assertion inside $X$. A countable collection of patches suffices.
+
+On one such $C^2$ piece $S$, work at density points of its intersection with the spatial carrier, of full relative measure there. The tensor $\omega|_S$ vanishes on that intersection up to a null set. Its first derivatives therefore vanish at almost every such point. In a local orthonormal frame, the components $\pair{A_S(e_i,e_j),Je_k}$ are then fully symmetric there, by differentiating $\omega(e_j,e_k)$ and using the Lagrangian plane condition at the point. Near that point choose a $C^1$ local argument $\psi$ of $\Omega(e_1,\ldots,e_m)$ on $S$, possible since this value has modulus one at the point. Parallelness and the symmetry just proved give
+\[
+            d\psi(e_i)=\sum_j\pair{A_S(e_i,e_j),Je_j}
+                       =\pair{H_S,Je_i}.
+\]
+This calculation does not require the entire patch of $S$ to be Lagrangian.
+
+Over the intersection, every label is $\psi+k\pi$ for some integer $k$. The carrier of $\wideT$ is thus covered up to a null set by countably many $C^1$ graphs of these functions on the pieces. A spatial null set has null preimage for the lifted mass by the area formula and $h>0$. At almost every point in each overlap the tangent of the lifted carrier agrees with the graph tangent. Hence $w=\nabla_S\psi=-JH_S=-JH$ there, proving \eqref{l:slopes}.
+\end{proof}
+
+This also shows that the position-angle marginal alone determines the entire cycle in this class. Its spatial projection determines $P$ and $H$ almost everywhere. The label determines the orientation and \eqref{l:slopes} determines the remaining component in \eqref{l:graph}. The formula \eqref{l:chain} implies the phase boundary estimate of \FL\ Section 2 with the sharp integrand $|a'||H|$.

@@ -1,0 +1,66 @@
+\section{Initial data and the infinite-time conclusion}\label{l:limits}
+
+\begin{cor}[A given initial immersion]\label{l:zero}
+If the initial position-angle measures converge to those of an immersed compact smooth graded Lagrangian $L_0$, the right trace at zero exists as integer graded sheets and satisfies the same deletion rule with $L_0$ as the before-value. Original slices tending to time zero with volume tending to the after-value converge to this right trace. Both initial traces give $T(0)$. If $L_0$ has no oppositely oriented overlap of positive mass then there is no initial drop. For $|I|<\pi$ the uniform convergence in Theorem~\ref{l:main} holds up to the initial time as well.
+\end{cor}
+\begin{proof}
+The spatial measure after zero is dominated by that of $L_0$ by \eqref{l:law} up to zero. It is therefore rectifiable. For the right comparison in \eqref{l:exclude} use differentiation relative to the smooth initial measure. Its $Cr^m$ upper bound follows from finitely many immersion charts. The same upper bound holds for all positive times close to zero by the kernel comparison from zero with this initial measure, using the bound on successive annuli to estimate the initial Gaussian. Thus the proof in Section~\ref{l:traces} yields integer right labels and convergence when the volume tends to the after-value. The before-value for the angle equation is the stated marginal. It gives \eqref{l:pairs} and the no-drop claims. Both initial traces satisfy \eqref{l:period}, the before-value by flat convergence at zero and the initial marginal convergence. The same injectivity argument identifies their ordinary currents. In the case of a jump we assert no convergence of initial planes for sequences of slices with volume tending only to the before-value.
+\end{proof}
+
+\input{lift/classical-en}
+
+\begin{thm}[Infinite time]\label{l:long}
+If $T_*=\infty$, both one-sided traces converge as $t\to\infty$, weakly in all three variables, to the same finite sum of special Lagrangian integral cycles $S_j$ with distinct real labels $p_j\in I$. The empty sum is allowed. We have
+\[
+      v_\infty=\lim_{t\to\infty}v(t)=\sum_j\M(S_j),\quad
+      T(t)\to \sum_j S_j\ \text{in integral flat norm},\qquad
+      \int_0^\infty h(t)\,dt<\infty .
+\]
+If $v_\infty=0$ the volume is zero from some finite time onwards. With $e(t)=v(t-)-v_\infty$, for large times
+\begin{align}
+      \int_t^\infty h(s)\,ds+\bF\Big(T(t)-\sum_j S_j\Big)
+                     &\le C e(t)^{1/(2m)},\label{l:rate}\\
+      e(t)&=\begin{cases}
+        O(t^{-m/(m-1)})&m\ge2,\\
+        O(\exp(-ct))&m=1
+       \end{cases}\qquad(c>0).\notag
+\end{align}
+The first bound also holds for the error on any fixed smooth position-angle product test, with its own constant.
+\end{thm}
+\begin{proof}
+Put $\alpha=1-1/(2m)$. There is a finite set $\V\subset[0,\infty)$ depending on the ambient data and $V$ such that almost everywhere
+\begin{equation}\label{l:grad}
+       d(v)^\alpha\le C\int |H|\,d\mu_t\le C\sqrt v\,h,\qquad
+       h^2\le -v'_{\rm ac},\qquad d(u)=\dist(u,\V).
+\end{equation}
+The first estimate is \FL\ Theorem~1 in its rectifiable version. Specifically, for $t\in A$, the lifted cycle gives all integer rectifiable angle restrictions and the boundary bound for every smooth angle multiplier by \eqref{l:chain}. These are exactly the hypotheses of the cutting lemma and the volume argument in \FL\ Sections~2 and~3. The last inequality for curvature follows from \eqref{l:dom} and $D=-dv$. It uses the density of the absolutely continuous part.
+
+On the finitely many level sets where $d(v)=0$ both $v'_{\rm ac}$ and $h$ vanish almost everywhere. Elsewhere $h\le C\sqrt V(-v'_{\rm ac})d(v)^{-\alpha}$. Hence for $0<s<t$,
+\begin{equation}\label{l:length}
+      \int_s^t h\,dr\le C\sqrt V
+             \int_{v(t+)}^{v(s-)} d(u)^{-\alpha}\,du .
+\end{equation}
+To justify the change of variable take the primitive of $\min\{N,d^{-\alpha}\}$ and compose with $v$. This is nonincreasing, so its integrated negative ordinary derivative is at most its total drop, including the singular part. Use the chain rule at differentiability points and let $N\to\infty$. The integral is finite since $\alpha<1$. This also gives a length bound independent of the time interval.
+
+Choose $s_k\to\infty$ in $A$ with $h(s_k)\to0$, possible by \eqref{l:dom}. Then $v_\infty\in\V$. By Theorem~\ref{l:static} and the zero-energy argument of Corollary~\ref{l:min}, the limit of a subsequence at those times is a finite sum as claimed. For both traces the position-angle marginal has a unique limit by \eqref{l:law} since the tail variation on a test is bounded by
+\[
+            C_{u,a}\left(\sqrt V\int_t^\infty h\,ds+e(t)\right).
+\]
+The current limit is unique by \eqref{l:trace}. Eventually $d(v)=v-v_\infty$, and \eqref{l:length} gives the first bound of \eqref{l:rate}. While $e>0$, $-e'_{\rm ac}\ge c e^{2\alpha}$. Apply the ordinary derivative bound to the nondecreasing function $-\log e$ if $m=1$, or $e^{1-2\alpha}$ if $m>1$, on intervals where $e$ is bounded below by a positive number. The actual increase is at least the integral of its derivative. This proves the stated rates, allowing also for extinction. If $v_\infty=0$, retain $\sqrt v$ in \eqref{l:grad} to get $-v'_{\rm ac}\ge c v^{1-1/m}$ while $v>0$ sufficiently late. The decrease of $v^{1/m}$ forces zero in finite further time.
+
+Here is the last step for full joint convergence. For arbitrary $t_k\to\infty$ and either choice of traces, approximate each by an original slice at a time $s_k$ within $1/k$ of $t_k$, with index $i_k$ sufficiently large and weak error on a metric for joint measures at most $1/k$. This follows from Section~\ref{l:traces}. We can also impose
+\[
+     \kappa_{i_k}([s_k-1,s_k]\times X)
+                        \le v(a_k)-v(b_k)+1/k
+\]
+by first choosing continuity times $a_k\in(t_k-3,t_k-2)$ and $b_k\in(t_k+1,t_k+2)$ and using \eqref{l:vapprox} on that fixed compact interval. The right side tends to zero. Any subsequential joint limit has the already determined position-angle marginal of the sum of cycles. At each typical point it has a tangent with that planar marginal and integer labels. Repeat the final dilation argument of Section~\ref{l:traces}, now choosing indices so late at each fixed scale that the last display divided by the $m$-th power of the scale tends to zero. The projection result identifies the orientations, giving joint convergence. The marginal determines the labeled cycles by the spatial tangent at almost every point, proving uniqueness after combining equal labels.
+\end{proof}
+
+\begin{cor}[Obstruction for approximate evolutions]\label{l:obstruction}
+Suppose the initial integral cycles of the sequence represent a fixed integral homology class $\beta$. If $\beta$ has no decomposition into special Lagrangian integral cycles with labels in $I$ and summed masses at most $V$, Theorem~\ref{l:main} cannot hold on intervals exhausting $[0,\infty)$ with these bounds and errors. More quantitatively if the competitor class in Corollary~\ref{l:min} is nonempty with minimum $c>0$, any such limiting interval has $T_*\le V/c$.
+\end{cor}
+\begin{proof}
+The initial limiting current represents $\beta$ by integral flat convergence. The filling in \eqref{l:trace} preserves the class for all times. Apply Theorem~\ref{l:long} for the first assertion. For the bound, almost every limiting slice competes in Corollary~\ref{l:min}. Thus $h^2\ge c$ almost everywhere and $c T_*\le V$ by \eqref{l:dom}. If the competitor class is empty there cannot even be a limiting interval of positive length.
+\end{proof}
+
+These conclusions do not require a stability condition. They give constraints on an existence or approximation theorem. No assertion that a positive curvature minimum can occur for a particular unobstructed object follows from the homological hypothesis alone.

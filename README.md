@@ -10,6 +10,10 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 ## 允许奇异代表的后续研究
 
+**带分次的紧性与质量跳跃**　[中文稿](lifted-flows-zh.pdf) · [English manuscript](lifted-flows-en.pdf) · [证明审查与检索记录](lift-review-zh.md) · [分节源码](source/lift/)
+
+定理 1 处理一列光滑流或满足明确条件的分段近似流。每个内部时刻的左、右迹都有整数分次。跳跃只允许成对删去实角度恰差 π 的片。定理 7 处理任意点放大到末时刻的能量集中。命题 9 在光滑嵌入流存在时排除额外损失，定理 10 给出无穷时间极限，推论 11 给出逼近的同调障碍。还没有对一般初值构造这样的逼近解或相应的范畴延续。
+
 **任意复维紧致情形**　[体积不等式与平均曲率流收敛](compact-flow-zh.pdf) · [English manuscript](compact-flow-en.pdf) · [逐项自审与文献](flow-review-zh.md) · [分节源码](source/flow/)
 
 定理 1 给出对一切紧致定向浸入成立的有限集体积不等式。定理 2 证明已经光滑存在到无穷时刻的拉格朗日平均曲率流沿全部时刻收敛，保留分级、定向切平面和重数。定理 14 处理满足明确假设的奇异演化，定理 15 构造有限时刻迹，定理 16 将放大到末时刻的能量集中控制在切锥相消的质量以内。尚缺一般带手术延续及其范畴和稳定性论证。

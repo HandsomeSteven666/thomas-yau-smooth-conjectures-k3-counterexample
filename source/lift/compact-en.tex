@@ -1,0 +1,42 @@
+\section{Static compactness and a variational consequence}\label{l:compactsec}
+\begin{thm}\label{l:static}
+For a sequence $\wideT_i$ satisfying \eqref{l:admiss}, with a common compact label interval and uniformly bounded $v_i$ and $\E_i$, there is a subsequence converging in integral flat norm to a cycle of the same class of admissible cycles, with
+\[
+     \G_i\rightharpoonup\G,\qquad
+     H_i\G_i\rightharpoonup H\G,\qquad
+     \E(\wideT)\le\liminf_i\E_i .
+\]
+The second convergence is for vector-valued measures on all three variables, using continuous vector tests. For any nonnegative continuous function $u(x,\theta)$ one has
+\begin{equation}\label{l:lsc}
+   \int u\,|H|^2\,d\lambda\le\liminf_i\int u\,|H_i|^2\,d\lambda_i .
+\end{equation}
+\end{thm}
+\begin{proof}
+Use \eqref{l:graph} and Federer--Fleming compactness \cite{FF,Fe} on a fixed compact tube. Extract also weak limits of $\G_i$ and of $\lambda_i$, temporarily denoted $\G_*$ and $\lambda_*$. On testing by multiples of $\alpha_\theta$ we find
+\[
+        \lambda_*=\alpha_\theta(\xi_h)\|\wideT\|
+               \ \le\ |\xi_h|\|\wideT\| .
+\]
+The horizontal vector measure $\xi_h\|\wideT\|$ is the barycenter of the unit horizontal vectors of $\G_*$ over $\lambda_*$. Its variation is at most $\lambda_*$. These inequalities force equality, so the horizontal calibration holds and $\lambda_* = h\|\wideT\|$. Equality of the length of the conditional mean with one implies concentration at the single oriented unit vector $\tau$ for $\lambda_*$-almost every point. Indeed the mean squared distance from the mean is then zero.
+
+For the vertical part put $b_i=\xi_{i,v}/h_i$. Its vector measure $b_i\lambda_i$ converges weakly to $\xi_v\|\wideT\|$ by testing the current with forms $d\theta\wedge\zeta$. The variation bounds allow continuous tests after smooth approximation. For any continuous $(m-1)$-covector field $z$ depending on position and angle, and continuous $u\ge0$,
+\begin{equation}\label{l:dual}
+  2\int u\, z(\xi_v)\,d\|\wideT\|-\int u|z|^2\,d\lambda_*
+        \ \le\ \liminf_i \int u|b_i|^2\,d\lambda_i .
+\end{equation}
+Use first $u=1$. By scaling the test, the limiting vector measure defines a bounded functional on $L^2(\lambda_*)$, hence is absolutely continuous with square integrable density. At a pure vertical unit tangent $\xi_h=0$ and $|\xi_v|=1$. Such tangents therefore have zero lifted mass. Now the density is exactly $b=\xi_v/h$, and taking the supremum in \eqref{l:dual} gives the weighted lower bound by density of continuous fields in $L^2(u\lambda_*)$. We have proved admissibility. Theorem~\ref{l:slope} identifies $|b|=|H|$ and $|b_i|=|H_i|$, giving \eqref{l:lsc} and the first convergence.
+
+For clarity on the linear curvature tests, whenever $v'$ is tangent to a plane with orientation $\tau$ and $b=v'\intp\tau$, its components are
+$\pair{v',e}=\pair{b,e\intp\tau}$ for all ambient vectors $e$. Thus a continuous test against $H_i\G_i$ is the integral of a continuous linear test of $b_i$ whose coefficient depends continuously on $(x,\theta,\tau_i)$. In the limit $\tau$ is a measurable function of $(x,\theta)$. Approximate the limiting coefficient in $L^2(\lambda_*)$ by continuous coefficients depending only on $(x,\theta)$. The squared errors for $\G_i$ converge to the limiting squared error by joint weak convergence. Cauchy--Schwarz and the uniform energy bound control the resulting errors paired with $b_i$. For each approximating coefficient we already have convergence of $b_i\lambda_i$. This proves the remaining assertion.
+\end{proof}
+
+\begin{cor}\label{l:min}
+In a fixed integral homology class in $X$, with $v\le V$ and labels in $I$, the infimum of $\E$ over the lifted cycles in \eqref{l:admiss} is attained if the class of competitors is nonempty. It is zero exactly when the homology class is a sum of classes of special Lagrangian integral cycles with labels in $I$ and summed masses at most $V$.
+\end{cor}
+\begin{proof}
+Take a minimizing sequence. Volume is continuous by the theorem. Flat convergence of the ordinary integral cycles gives eventual equality of their integral homology classes: a small flat difference is a boundary plus a small integral cycle, and the latter bounds by the small-cycle isoperimetric inequality on the compact manifold \cite{Fe,FF}.
+
+For zero energy one has $w=0$ and $\partial T^a=0$ for all smooth $a$. Each restriction to a Borel interval in angle is an integer rectifiable current by the multiplicity description above, and is closed by approximation in $L^1$ of the angle measure. There are only finitely many periods of integral cycles with mass at most $V$, since the pairings with a fixed integral cohomology basis modulo torsion are bounded integers. For any support point of the angle measure, restrict to shorter and shorter intervals centered there. An interval of length below $\pi/2$ with positive mass has nonzero period, the integral of $e^{\ii\theta}$ over its sheets. The modulus is bounded below by the least available positive modulus. Thus each support angle carries at least this much mass, so there are finitely many angles. Each single-angle current is calibrated with precisely that label. Conversely each such decomposition lifts by taking the currents at constant heights. These have zero energy, as required.
+\end{proof}
+
+On a connected ambient manifold the projection from $X\times\R$ to $X$ also preserves all the information in the homology class of the lifted cycle. The variational assertion minimizes the curvature energy in a geometric class. No claim is made that a minimizer represents a prescribed object of the Fukaya category.

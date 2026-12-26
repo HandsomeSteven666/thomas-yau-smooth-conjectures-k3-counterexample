@@ -1,0 +1,100 @@
+\section{Integer traces and the structure of jumps}\label{l:traces}
+\subsection{Spatial rectifiability at each fixed interior time}
+Use the notation of Section~\ref{l:time}. Write $\mu_t^-,\mu_t^+$ for the spatial marginals of $\lambda_t^-,\lambda_t^+$. Fix $t>0$ in the interior. From \eqref{l:law} with $a=1$,
+\begin{equation}\label{l:drop}
+          \mu_t^- -\mu_t^+ = (\pr_X)_\#\Ds_{\{t\}}\ge0,
+\end{equation}
+where $\Ds_{\{t\}}$ is the measure on position and angle at time $t$. We first work with $\mu_t^-$. Embed $X$ isometrically in Euclidean space and let $B$ bound $|\tr_P A_X|$. For a fixed pole $(x,b)$ write
+\[
+       \rho_{x,b}(y,s)=(4\pi(b-s))^{-m/2}
+              \exp\big(-|y-x|^2/(4(b-s))\big),\qquad s<b.
+\]
+For $s<b$, $e^{-B^2s/4}\mu_s(\rho_{x,b}(\cdot,s))$ has a nonincreasing representative. Indeed use \eqref{l:law} and integrate the spatial tangential divergence as in Huisken's formula \cite{Hui}. More explicitly with $\bar H=H+\tr_P A_X$, $F=H-\bar H$ and $W=\bar H+(y-x)^\perp/(2(b-s))$, the derivative measure before the exponential factor is
+\begin{equation}\label{l:huisken}
+  -\left[\int\rho_{x,b}(|W|^2+\pair{W,F})\,d\mu_s\right]ds
+                  -\int_{X\times I}\rho_{x,b}\,d\Ds^{\,d}.
+\end{equation}
+For this identity subtract the zero integral of
+$\divr_P Y+\pair{\bar H,Y}$ with $Y=\rho_{x,b}(y-x)/(2(b-s))$ from the differentiated kernel expression. Here $H\perp P$, $\bar H\cdot H=|H|^2$, and the first variation is available on $A$. The defect term is nonpositive. The monotonicity statement compares one-sided values too, with the after-value no larger than the before-value.
+
+The backwards Gaussian limit $\Theta(x,t)$ with pole $(x,t)$ exists and is finite. Using poles $(x,d+r^2)$ and comparing with a fixed earlier continuity time gives, locally uniformly for $d$ near $t$, all $x$, and all radii,
+\begin{equation}\label{l:upper}
+              \mu_d^\pm(B_r(x))\le C r^m .
+\end{equation}
+The balls are extrinsic. Large radii use the mass bound. The backwards limit is at least one on $\supp\mu_t^-$. In fact at $d\in A$ and at an ordinary density point $y$ of $\mu_d$ of density at least one, compare with any earlier continuity time $s$, using the pole $(y,d+\delta)$. Letting $\delta\downarrow0$ gives
+$1\le e^{B^2(d-s)/4}\mu_s(\rho_{y,d}(\cdot,s))$.
+Such points with $d\uparrow t$ approach every point of $\supp\mu_t^-$ by weak convergence. Pass to the limit there for fixed $s$ and then take $s\uparrow t$.
+
+Put $\kappa=(\pr_{t,x})_\#\Ds$. For $\mu_t^-$-almost every $x$, for every fixed $R<\infty$,
+\begin{equation}\label{l:exclude}
+      \lim_{r\downarrow0} r^{-m}\kappa\big(
+       \{0<|s-t|\le R^2r^2\}\times \ol B_{Rr}(x)\big)=0 .
+\end{equation}
+In particular the time atom is excluded. To prove this, project the restrictions to $0<|s-t|\le 1/j$ to space, for large integers $j$. Their masses decrease to zero. By differentiation of measures with respect to $\mu_t^-$ on balls, almost everywhere the limiting ratios are the densities of their absolutely continuous parts. These decrease to zero almost everywhere. Use \eqref{l:upper}, first fixing $j$ and then letting $j\to\infty$, enlarging open radii by a factor two if necessary.
+
+Dilate about such a point by $r^{-1}$, divide masses by $r^m$ and time differences by $r^2$. On each fixed compact set the position-angle measures at any $d\in A$ with $t-R^2r^2\le d<t$ and at $t-$ differ by $o(1)$ on smooth product tests in the new variables. Indeed integrate \eqref{l:law} excluding $t$, use \eqref{l:exclude} for the last term, and Cauchy--Schwarz with \eqref{l:dom} for the gradient terms. The $O(r^{-1})$ spatial gradient is compensated by the square root of the time length, and the local mass is $O(r^m)$. The same comparison holds between $t+$ and nearby later times in $A$.
+
+On the left the comparison also holds for normalized Gaussians at fixed rescaled radius, by \eqref{l:upper} applied on successive annuli. Thus
+\[
+       \lim_{r\downarrow0}\int(4\pi r^2)^{-m/2}
+            e^{-|y-x|^2/(4r^2)}\,d\mu_t^-(y)=\Theta(x,t).
+\]
+One can take $d\in A$ with $(t-d)/r^2\to1$. For any limit of spatial dilations, its normalized Gaussian averages at all radii therefore equal $\Theta(x,t)$. Pushing forward by $y\mapsto |y|^2$, its Laplace transform agrees with that of $\Theta(x,t)$ times plane measure pushed forward the same way. Equality follows by weighting both measures by $e^{-s}$ and using equality of polynomial moments after the change $s\mapsto e^{-s}$ to the compact interval $[0,1]$. Hence each limiting measure gives zero mass to the unit sphere and mass $\Theta(x,t)$ times the unit $m$-ball volume to the unit ball. The local compactness from \eqref{l:upper} proves that the ordinary $m$-density exists and equals $\Theta(x,t)$ almost everywhere for $\mu_t^-$. This is positive and finite. Preiss's theorem \cite{P} gives rectifiability of $\mu_t^-$ and \eqref{l:drop} then gives rectifiability of $\mu_t^+$.
+
+\subsection{Integer weights for each label}
+For either sign, at $\mu_t^\pm$-almost every $x$ the spatial tangent is an $m$-plane $P$, and the position-angle measure has tangent
+\begin{equation}\label{l:tangent}
+             (\HH^m\llcorner P)\otimes \ell_x^\pm
+\end{equation}
+in the above dilations. Here $\ell_x^\pm$ is the conditional angle distribution multiplied by the spatial density. This follows by differentiation on a countable dense set of angle tests and the tangent measure theorem on rectifiable sets. We can impose \eqref{l:exclude} also for the plus sign by \eqref{l:drop}.
+
+For any sequence of scales $r\downarrow0$ choose $d\in A$ on the corresponding side, with $r^2/2<|t-d|<r^2$, such that the squared curvature integral in the rescaled unit ball tends to zero. This is possible by averaging, since the squared curvature integral of a slice scales by $r^{2-m}$ and \eqref{l:exclude} holds. The rescaled $\lambda_d$ have the limit \eqref{l:tangent} there by the preceding comparison. Apply the compactness proof of Theorem~\ref{l:static} locally to their admissible lifts. Explicitly, use charts given by projection to $T_xX$ in the embedding, dilated by $r^{-1}$. The rescaled metrics converge smoothly on compact sets to the Euclidean metric, and the rescaled parallel forms to $\Omega_x$. Lift each chart with the angle variable unchanged. The horizontal masses are locally bounded and the integral of the squared slopes tends to zero, so the lifted masses are locally bounded by \eqref{l:graph}. The vertical vector measures tend locally to zero by Cauchy--Schwarz. Local integral current compactness and the horizontal calibration argument, with tests compactly supported in the open ball, give an integral horizontal limit with marginal \eqref{l:tangent}. Passing the calibration test uses smooth convergence of the forms and the local mass bound. Consequently $P$ is Lagrangian, the labels are compatible with its two orientations and each has integer weight by the area formula. There are finitely many possible labels there since $I$ is compact. We have obtained unique integer graded sheets $\G_t^\pm$ over the two marginals.
+
+For the ordinary current, weak convergence at times in $A$ and flat continuity give
+\begin{equation}\label{l:period}
+       \|T(t)\|\le\mu_t^\pm,\qquad
+       T(t)(u\Omega)=\int u e^{\ii\theta}\,d\lambda_t^\pm .
+\end{equation}
+The spatial carrier is rectifiable with tangent $P$. Wherever the ordinary integral current has positive density its tangent agrees with $P$ almost everywhere by the first assertion. Evaluation by $\Omega$ is injective on the real line $\bigwedge^m P$. Thus the second assertion identifies $T(t)$ with the ordinary current of either trace, even where cancellation occurs.
+
+\subsection{A positive measure equation on the real angle line}
+At the atom of time $t$, equation \eqref{l:law} gives
+\begin{equation}\label{l:atom}
+        \lambda_t^- - \lambda_t^+
+                  =(1+\td^2)\Ds_{\{t\}} .
+\end{equation}
+This is an equation of distributions in the angle variable on the full real line, with both sides supported in $X\times I$. Use $\HH^m$ on a rectifiable carrier of $\mu_t^-$ of positive density as spatial reference. This is a finite measure since the density is integral. By \eqref{l:drop}, both sides can be disintegrated over it, including $\Ds_{\{t\}}$. The equation holds pointwise almost everywhere after disintegration, by a countable dense set of smooth angle tests in the $C^2(I)$ norm. At such a point the common tangent permits precisely the lattice of labels $p_j=p+j\pi$, $j\in\Z$. With zero weights inserted, write $n_j^\pm$ for the nonnegative integer multiplicities and $Q$ for the nonnegative finite conditional measure of curvature expenditure, normalized with this reference. Then
+\[
+      (1+\td^2)Q=\sum_j d_j\,\delta_{p_j},\qquad
+       d_j=n_j^- - n_j^+ .
+\]
+Convolution with $\mathbf 1_{[0,\infty)}(s)\sin s$ gives the unique solution vanishing sufficiently far to the left. Indeed the convolution solves the equation and the homogeneous distributional solutions are smooth linear combinations of sine and cosine. Thus
+\begin{equation}\label{l:pairs}
+   Q|_{(p_j,p_{j+1})}=b_j\sin(\theta-p_j)\,d\theta,\qquad
+   b_j=\sum_{k\le j}(-1)^{j-k}d_k,\qquad
+   d_j=b_{j-1}+b_j .
+\end{equation}
+There are no atoms of $Q$ in angle, including at the lattice. The $b_j$ are integers, nonnegative by positivity, and zero except for finitely many $j$ by compact support. Since $n_j^+\ge0$, one can delete exactly $b_j$ pairs at $p_j,p_{j+1}$ for all $j$ without using any sheet twice. The counts are unique. This proves the deletion rule, including the shape of the energy measure at each jump. In particular $\lambda_t^+\le\lambda_t^-$ as measures, a stronger assertion than \eqref{l:drop}.
+
+If $|I|<\pi$, no such pairs exist. Thus $v$ is continuous throughout the interior, and \eqref{l:period} implies $\|T(t)\|=\mu_t^\pm$ since only one label is possible almost everywhere. For $s_i\to t$ monotonicity up to the uniform errors in \eqref{l:vapprox} gives $v_i(s_i)\to v(t)$ by comparison from both sides. Any subsequential joint limit has the prescribed marginal by \eqref{l:sides} and barycenter $T(t)$ by flat continuity. Its conditional unit vectors must coincide since the barycenter has full mass. This proves joint convergence. Continuity of the limiting joint measures follows by approximating any varying times by the original sequence, and uniform weak convergence on compact interior intervals follows by compactness of the time interval. This proves the almost calibrated case independently of any projection estimate.
+
+\subsection{Convergence of oriented planes in the presence of cancellation}
+For arbitrary $I$, one needs more than the barycenter in \eqref{l:period}. We give details of the use of \FL\ Proposition~11. Its local conclusion concerns a sequence of flows on $[-1,0]$ in charts approaching Euclidean space by dilation, with terminal position-angle marginals tending to the planar expression \eqref{l:tangent} with compatible integer weights. If the local spacetime curvature integrals tend to zero, the terminal joint limit over the plane carries precisely the orientations of that plane selected by the labels. The estimate is local on a fixed cylinder $D_{16}\times D_{16}$, where $D_c$ denotes an $m$-ball of radius $c$ and the first factor is the tangent plane. It gives this conclusion near the center. The hypotheses on the individual time slices there are first variation with locally square integrable mean curvature, integer graded sheets and the estimate from \eqref{l:chain}, required at almost every time and at the terminal time. All these hold on our smooth sheets, also at a selected replacement slice.
+
+We record precisely the extension of the transport hypothesis of that proposition used here. It suffices to assume \eqref{l:local}, also with time reversed, with $\kappa_i$ tending to zero in total mass on the local cylinder. Under a dilation by $1/r$ the norms $K_i$ scale by $r$, time lengths by $r^{-2}$ and $\kappa_i$ by $r^{-m}$ including its replacement part. To verify the extension, in the projected maximal-function estimate of \FL\ use the projection of $\kappa_i$ in place of the spacetime squared curvature. For a good base point $y$ and any scale $0<l\le1$, on $D_{5l}(y)\times D_8$ the projected bound gives at most $\eps_i l^m$ for this expenditure over $[-1,0]$, with $\eps_i\to0$. The terminal mass there is at most $K l^m$, with the same exceptional set estimate as in \FL. For a squared cutoff $\psi^2$ on this tube with $|d\psi|\le C/l$, put $M_0=\sup_{-l^2\le s\le0}\mu_{i,s}(\psi^2)$. By \eqref{l:local} and Cauchy--Schwarz,
+\[
+           M_0\le K l^m+C\sqrt{M_0}\sqrt{\eps_i l^m}
+                      +C\eps_i l^m .
+\]
+Here $\int K_i^2$ on the tube is bounded by the same expenditure. Thus the mass bound on the smaller tube and the variation bound $C_{K,a}(\sqrt{\eps_i}+\eps_i)l^m$ for product tests with $|u|+l|du|\le C$ follow exactly as in \FL. These are the only uses of integrated transport. The selection of a slice at each dyadic scale uses just $|H_i|\le K_i$ and an almost-everywhere slice condition. The comparison of the projected integers at adjacent scales and at the final slice in \FL\ Lemma~12 and Proposition~11 now applies verbatim. In particular the jump error is controlled on the whole tube at all scales by the maximal inequality. No smallness of the total error relative to an arbitrarily fine scale at every projection point is assumed.
+
+Fix $s_i\to t$ as in \eqref{l:sides}, first for the left trace, and let $\nu$ be any joint subsequential limit. Its marginal equals $\lambda_t^-$. For fixed $r$ small and $R$ fixed,
+\begin{equation}\label{l:appbudget}
+ \limsup_i\kappa_i\big([s_i-r^2,s_i]\times \ol B_{Rr}(x)\big)
+     \le \kappa\big([t-2r^2,t)\times \ol B_{Rr}(x)\big).
+\end{equation}
+Indeed split the interval at a fixed continuity time $d\in(t-r^2/2,t)$. Up through $d$ use weak convergence on a compact closed cylinder starting at $t-2r^2$. After $d$ the limsup is bounded by $v(d)-v(t-)$ by \eqref{l:vapprox} and the small errors. Let $d\uparrow t$. For a right trace use $[s_i,s_i+r^2]$, split at $d>t$ and obtain the corresponding bound on $(t,t+2r^2]$. This exclusion of the atom in either case is essential.
+
+At a typical point $x$ of the chosen trace, the spatial dilations of $\nu$ have a tangent equal to plane measure times the conditional measure on labels and unit vectors multiplied by spatial density, by differentiation as for \eqref{l:tangent}. For fixed scales $r_k\downarrow0$ choose indices successively far out so that the terminal dilations at $s_i$ approximate those of $\nu$ on the first $k$ tests of a countable dense set, with errors at most $1/k$, including mass cutoffs. Also require the rescaled expenditure on the cylinder to tend to zero. This is possible by \eqref{l:appbudget} and \eqref{l:exclude}, choosing $R$ sufficiently large. The charts above arise from the fixed embedding by projection to the tangent space of $X$, so the metric and embedding hypotheses of \FL\ hold. Apply the local conclusion with terminal slice $s_i$, reversing the direction of time in the right case. Every label selects precisely its prescribed orientation in this tangent. Thus $\nu=\G_t^\pm$, as appropriate. Compactness proves convergence of the full selected sequence.
+
+Finally for $d_j\uparrow t$ the masses of either trace at $d_j$ tend to $v(t-)$, and similarly from the right. Each trace at $d_j$ can be approximated in mass and joint weak topology by an original slice with time within $1/j$ of $d_j$ and index arbitrarily large. Indeed choose continuity times approaching $d_j$ on the indicated side and diagonalize the mass convergence at those times. The just-proved varying-time conclusion gives joint convergence along this diagonal. Applying it a second time at $t$ proves the asserted one-sided continuity. This completes the finite-time assertions of Theorem~\ref{l:main}.

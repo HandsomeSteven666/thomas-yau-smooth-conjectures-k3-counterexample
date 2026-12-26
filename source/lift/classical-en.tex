@@ -1,0 +1,22 @@
+\begin{prop}[Agreement with a smooth embedded flow]\label{l:smooth}
+In Corollary~\ref{l:zero}, suppose $L_0$ is embedded and there is a smooth embedded mean curvature flow $S_t$ from $L_0$ on $[0,b]$, $b<T_*$. Then the original sequence converges uniformly in the joint weak topology on $[0,b]$ to $S_t$ with its continuously transported grading. The curvature defect is zero on this interval. There is no restriction on the length of $I$.
+\end{prop}
+\begin{proof}
+Use a smooth nonnegative function $f(t,x)$ equal to half the squared distance to $S_t$ in a smaller uniform tube, continued to a positive constant outside a larger tube by smooth truncation. It satisfies
+\begin{equation}\label{l:distance}
+     \partial_t f-\tr_P \nabla^2 f\le C f
+\end{equation}
+for every $m$-plane $P$ at $x$. To verify this near the zero set write $x=\exp_z n$, $n\perp T_z S_t$, and identify tangent spaces by radial parallel transport. At fixed $x$,
+$\partial_t f=-\pair{n,H_S(z)}$ by first variation of distance. For a unit vector $u$ with components $u^\top,u^\perp$ at $z$,
+\[
+      \nabla^2 f(u,u)=|u^\perp|^2
+                    -\pair{n,A_S(u^\top,u^\top)}+O(|n|^2).
+\]
+Indeed the Hessian on $S_t$ is the normal projection. Its covariant derivative there is totally symmetric since $df=0$. Differentiating the projection tangentially gives the term with two tangential slots and one normal slot, and zero with a tangent and two normal slots. The pure normal third derivative is zero by restriction to normal geodesics. This gives the expansion uniformly by compactness. For an orthonormal basis $u_j$ of $P$ put $\gamma=\sum|u_j^\perp|^2$. The difference between the identity of $T_zS_t$ and $\sum u_j^\top\otimes u_j^\top$ is positive semidefinite with trace $\gamma$. Hence the left side of \eqref{l:distance} is at most $-\gamma+C|n|\gamma+C|n|^2$. Outside the smaller tube use a positive lower bound on $f$.
+
+The area law with first variation gives $d_t\mu_t(f)\le C\mu_t(f)\,dt$, since $\int df(H)\,d\mu_t=-\int\tr_P\nabla^2 f\,d\mu_t$ and all loss terms have nonpositive sign. Both traces are therefore supported on $S_t$ by the initial value and Gronwall's inequality, also for the bounded variation representatives. At $b$ the estimate first gives the left trace, and \eqref{l:drop} gives the right trace. The constancy theorem on the disjoint components of $S_t$ implies that $T(t)$ is their integral linear combination. Each coefficient is continuous by testing on a smoothly varying form integrating to one on the indicated component and zero on the others. Hence every coefficient remains one with the transported orientations. Thus $\mu_t^\pm$ dominate the volume measure of $S_t$.
+
+At almost every time $H=H_S$ almost everywhere on the occupied sheets by the locality theorem used in Theorem~\ref{l:slope}. By the mass law and the smooth volume equation, the total mass excess over $S_t$ has nonpositive distributional derivative and cannot increase at the endpoints either. It is initially zero, so it vanishes identically, with zero defect, including the atoms. In particular there is no loss of multiplicity by cancellation.
+
+It remains to check real lifts. On a good slice the admissible lift is carried on the finitely many disjoint graphs of the transported smooth labels shifted by $2k\pi$ that meet $X\times I$. Each graph can be considered in its entirety. By separation its restriction of the lifted cycle is closed, hence has constant integer multiplicity on each connected component by the constancy theorem. Since the spatial multiplicity is one, precisely one shift is used per component. The marginal is continuous in time, and the possible finite lists of shifts give disjoint continuously varying choices at every time. By density of the good slices the same holds everywhere, and the shifts are locally constant and consequently fixed by the initial data. Finally Theorem~\ref{l:main} and Corollary~\ref{l:zero} give convergence for varying times since both endpoint volumes coincide, proving uniform convergence by compactness. Every subsequence has a further subsequence with this same result.
+\end{proof}
