@@ -1,0 +1,44 @@
+\section{Proper analytic supports}\label{g:support}
+We first give a direct argument independent of the transfer to complex fibres.
+
+\begin{lem}\label{g:balance}
+Let $0<q<m$. The real affine torus $B=\R^m/D\Z^m$, with integral tangent lattice $\Z^m$ in its covering space, carries no nonempty positive balanced rational-slope polyhedral $q$-cycle.
+\end{lem}
+\begin{proof}
+Distinguish the lattice $N=\Z^m$ of integral directions from the abstract lattice $L=\Z^m$ of periods, embedded by $D:L\to N_\R$. Take a finite subdivision into small embedded cells. Balancing means that at each facet the weighted sum of the outgoing primitive integral transverse directions vanishes modulo the tangent space to the facet. We may use positive integer weights $a_\sigma$. Indeed even if the given weights are real the finite system of balancing equations is rational, so positive solutions can be approximated by positive rational solutions and denominators cleared.
+
+Orient each top cell $\sigma$ and write $v_\sigma\in\bigwedge^q N$ for the oriented generator of the top exterior power of its saturated tangent lattice. The chain
+\[
+                 \sum_\sigma a_\sigma v_\sigma\otimes [\sigma]
+\]
+is closed. To see this, orient a facet and wedge its primitive oriented vector with each transverse lift. This gives the adjoining $v_\sigma$ with the incidence sign up to a common sign, because a primitive transverse generator completes a lattice basis on the facet. Balancing gives the boundary equation. Thus, triangulating if needed, the chain defines an integral class
+\[
+               W\in\bigwedge^q N\otimes H_q(B;\Z)
+                 =\bigwedge^q N\otimes\bigwedge^q L.
+\]
+Integrate constant forms on the torus using the standard Euclidean metric in $N_\R$. The resulting real tensor is
+\begin{equation}\label{g:tensor}
+       (1\otimes\textstyle\bigwedge^q D)W
+          =\sum_\sigma a_\sigma\frac{\vol_q(\sigma)}{|v_\sigma|}
+                                   v_\sigma\otimes v_\sigma .
+\end{equation}
+In particular $W\ne0$ by taking the trace of the positive sum on the right.
+
+Use standard bases $e_i$ of $N$ and $f_j$ of $L$, with $f_j^*$ dual to $f_j$. On the other hand
+\begin{equation}\label{g:shuffle}
+        \sum_{i,j}D_{ij}\bigl((e_i\wedge\,\cdot\,)\otimes
+                              \iota_{f_j^*}\bigr)W=0 .
+\end{equation}
+Indeed this operation removes one vector at a time from the second wedge, with alternating signs, and wedges its image under $D$ into the first. By \eqref{g:tensor} every removed vector maps into the plane already spanned by the first wedge. Since $W$ is integral, rational independence of the individual entries of $D$ forces every summand operator in \eqref{g:shuffle} to kill $W$ separately. For a coefficient indexed by two $q$-subsets choose $i$ outside the first and $j$ in the second. In the corresponding operator's output, that coefficient appears up to sign without any other contribution in its position. Thus every coefficient is zero, a contradiction.
+\end{proof}
+
+\begin{prop}\label{g:tors}
+Every coherent torsion sheaf on $Y$ has finite support and finite length.
+\end{prop}
+\begin{proof}
+Suppose an irreducible closed analytic subspace had dimension $0<q<m$, and pass to its reduction. Lift it to the covering analytic torus. Its coordinate valuation image is locally a polyhedral set of pure dimension $q$ with rational slopes by \cite[Theorem 5.6]{Gu}. For precision, restrict to a compact polyannulus whose valuation box contains the region considered in its interior. The lifted closed analytic subspace there is good, compact and strictly analytic, and the coordinate valuation map is a smooth tropicalization. The tropical multiplicities are positive on the top cells, and balancing holds off the image of the boundary by \cite[\S 4, Theorem 9.7]{GJR}. The relative boundary of the restricted subspace can occur only over the box boundary, since a closed immersion has no relative boundary and the ambient torus is boundaryless. Thus this application gives balancing throughout the smaller open box. The weights agree on the interiors of overlapping boxes by their local definition on the valuation fibres, and are invariant under the deck translations with their corresponding shifts of valuation. They descend to a nonempty positive balanced cycle in $B$. A finite cell description follows from compactness, local finiteness and subdivision in the affine charts. Equivalently use the small periodic polytope cover of \Iref, intersecting with the local tropical cells and subdividing common faces. This contradicts Lemma~\ref{g:balance}.
+
+A proper analytic subset of the connected smooth torus cannot have a component of full dimension. Its remaining zero-dimensional support is finite by quasi-compactness and affinoid noetherianity. A coherent sheaf supported there has finite length, with residue fields $K$ by algebraic closedness.
+\end{proof}
+
+The rationality used in Lemma~\ref{g:balance} concerns directions. The vertices themselves need not have rational coordinates, nor have we assumed independence of higher minors of $D$.

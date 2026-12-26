@@ -1,0 +1,42 @@
+\section{Nonvanishing over the original valued field}\label{g:cohom}
+Fix the lift $\chi$ from Proposition~\ref{g:nonempty}. A toric chart of the dual family containing $z$ provides a formal point with values in $R$. Indeed the monoid coordinates have images in $R$ satisfying their relations, compatible with $t_j=T^{\lambda_j}$. They give a continuous map from the completed chart ring. After inverting $T$ it has ordinary torus coordinates $u\in(K^*)^m$, since the $t_j$ are nonzero there. Denote by $\fP_\chi$ the pullback of the coherent formal model of Lemma~\ref{g:kernel} to this section. Write
+\[
+                   \fQ=\fF\otimes\fP_\chi .
+\]
+The tensor product is in coherent formal modules. Its generic fibre is $F\otimes P_u$ by the covering multiplier computation.
+
+\begin{lem}\label{g:quot}
+For every $N$ the algebraic group $H^m(\fY\bmod T^N,\fQ\bmod T^N)$ has an $R_N$-linear quotient $R_N$.
+\end{lem}
+\begin{proof}
+Enlarge $A_N$ of Lemma~\ref{g:comp} to a finite-dimensional local subalgebra $A_N'\subset R_N$ containing the finitely many coordinate images for the lift $\chi\bmod T^N$. All analytic germs at the chosen point evaluate in this algebra, because the coordinate differences from their residues are nilpotent in the finite algebra. The morphism to $S$ reduces to the one from $A_N$ by construction. By Lemma~\ref{g:basechange},
+\[
+  \cG_z\otimes_\chi A_N'\simeq H^m(\cY_{A_N'},\cQ_{A_N'})
+\]
+where the tensor on the left uses the truncated map. The analytic thickening on the right and the sheaf on it are analytifications of the algebraic data in Lemmas~\ref{g:comp} and~\ref{g:kernel}, using the indicated toric chart for the section. The point in this chart gives an algebraic Artinian point by its monomial coordinates. Thus proper GAGA \cite[Exposé XII, Corollary 4.3]{GAGA} computes the right hand side by algebraic coherent cohomology.
+
+Tensor this identification over $A_N'$ with $R_N$. For this last step one need not assume flatness of $R_N$ over $A_N'$. Indeed the scheme over $A_N'$ has dimension $m$, so $H^m$ is right exact on quasi-coherent sheaves by cohomological dimension. It commutes with direct sums by a finite separated affine cover. Present $R_N$ as an $A_N'$-module by free modules, possibly of infinite rank. Applying this right exact functor as in Lemma~\ref{g:basechange}, now using the affine base change morphism, identifies the result with $H^m(\fY\bmod T^N,\fQ\bmod T^N)$. Proposition~\ref{g:nonempty} supplies its quotient $R_N$.
+\end{proof}
+
+\begin{lem}[Uniform annihilation]\label{g:banach}
+Let $C_R^\bullet$ be a bounded complex of $R$-modules. Suppose that after inverting $T$ one gets a complex $C_K^\bullet$ of Banach $K$-spaces with bounded differentials and finite-dimensional cohomology. Assume that the images of $C_R^j$ are open bounded lattices in $C_K^j$, and the kernels of the maps to these Banach spaces are killed by a fixed power of $T$. If $H^m(C_K^\bullet)=0$, there is an integer $a$ independent of $N$ with
+\[
+                       T^a H^m(C_R^\bullet/T^N)=0.
+\]
+\end{lem}
+\begin{proof}
+In each degree the differential has closed image and admits primitives bounded by a constant times the norm of the element in its image. Indeed the cycles are Banach. Add finitely many representatives of a basis of the cohomology to the source of the differential. The resulting continuous surjection onto the cycles is open by the non-archimedean Banach open mapping theorem. Under this surjection the inverse image of the boundaries is the original summand with all added coordinates zero, a closed subspace. The boundaries are therefore closed. Applying open mapping to the map onto the boundaries gives the asserted bound; rescaling by integral powers of $T$ suffices. No continuous linear splitting is needed.
+
+Represent a cocycle modulo $T^N$ by $x\in C_R^m$ with $\dd x\in T^N C_R^{m+1}$, writing the same letters for images in the Banach complex. Then $\|x\|\le C$ and $\|\dd x\|\le C |T|^N$. Choose $y\in C_K^m$ with $\dd y=\dd x$ and $\|y\|\le C' |T|^N$. Vanishing in degree $m$ gives $v$ with $x-y=\dd v$ and $\|v\|\le C''$, uniformly in $N$ and $x$. Since the lattices are open, there is a fixed $a_0$ for which $T^{a_0}v$ lifts to $C_R^{m-1}$ and $T^{a_0}y$ to $T^N C_R^m$. Hence $T^{a_0}x$ is a boundary modulo $T^N$ up to an element of the kernel in degree $m$. Multiplying by a fixed further power of $T$ kills this kernel and proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{g:hom}]
+Use the finite affine formal chart cover of $\fY$ with its face intersections to form the Čech complex $C_R^\bullet$ for $\fQ$. Its reduction modulo $T^N$ is the affine Čech complex of the indicated algebraic thickening. Inverting $T$ gives the affinoid Čech complex for $F\otimes P_u$. Both compute sheaf cohomology, by affine acyclicity and by Tate acyclicity respectively. The rigid cohomology is finite-dimensional by Kiehl's proper mapping theorem \cite{Kie}. The formal modules on the finitely many intersections are finitely presented over admissible algebras. Their $R$-torsion is killed by a fixed power of $T$. Indeed on any such chart take a presentation by a finite matrix $P$ over the torsion-free chart ring $A$. An integral vector representing torsion belongs to the image of $P$ over the affinoid algebra $A[1/T]$. This image is closed by the closedness of finite submodules in the affinoid Banach topology. Open mapping gives a preimage of uniformly bounded norm, since the original integral vectors are bounded. Multiplication by a fixed power of $T$ brings this preimage into the integral lattice, and the resulting equality holds over $A$ by torsion freeness. Their images in the Banach modules are open and bounded: choose finite generators, use that the chart ring is a lattice by the monomial description, and give the generic finite module its affinoid quotient Banach topology. The face restrictions and module maps are bounded. This verifies the hypotheses of Lemma~\ref{g:banach}.
+
+If $H^m(Y,F\otimes P_u)$ vanished, that lemma would contradict Lemma~\ref{g:quot} for $N>a$. The canonical bundle of the torus is trivial by the invariant logarithmic forms. Serre duality for coherent sheaves on a smooth proper rigid space \cite{Bey,vdP,Soor} now gives
+\[
+             0\ne H^m(Y,F\otimes P_u)^\vee
+                     \simeq\Hom_Y(F,P_{u^{-1}}).
+\]
+This proves the required existence over $K$ itself.
+\end{proof}

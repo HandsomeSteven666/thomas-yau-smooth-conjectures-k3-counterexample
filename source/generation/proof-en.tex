@@ -1,0 +1,14 @@
+\section{Filtrations and generation}\label{g:proof}
+\begin{proof}[Completion of the proof of Theorem~\ref{g:main}]
+Part 1 follows from Proposition~\ref{g:tors}, and part 2 has just been proved. Let $E$ be reflexive of positive rank. Apply part 2 to $E^\vee$ and dualize to get a nonzero map $P\to E$ from a character line. It is injective because it is nonzero generically and $P$ is torsion free. Write $Q$ for its cokernel.
+
+Off finitely many points $Q$ is locally free. Indeed the nonfree locus of $E$ and the rank-drop locus where $P\to E$ is not a subbundle on its free locus are contained in a proper analytic set, for instance by using the Fitting ideals of $E$ and $Q$. At every exceptional point the regular local ring has dimension $m$. The depth of $E$ is at least two and that of $P$ is $m$. By the depth lemma
+\[
+                        \operatorname{depth} Q\ge\min(2,m-1)=2
+\]
+when $Q$ is nonzero there. Thus there is no finite-length torsion, and $Q$ is reflexive by the depth criterion over normal local rings. Equivalently this can be checked on smooth affinoids, since the only exceptional primes are the finitely many closed points. Induct on rank, including the zero sheaf in rank zero. The quotient is locally free by induction, so the extension is locally split and $E$ is locally free. Pulling back the filtration of $Q$ and starting with $P$ gives part 3.
+
+For any coherent $F$, its torsion is of finite length, and its torsion-free quotient embeds in its double dual with finite-length cokernel. Part 3 applies to this double dual. A finite-length sheaf has a finite filtration by skyscrapers. The resulting short exact sequences and then the usual cohomological truncations of a bounded complex give part 4.
+\end{proof}
+
+In particular the generation assertion at this stage does not use a splitting of idempotents. The proof also identifies every line bundle as a character line. Two such lines $P_u,P_v$ are isomorphic exactly when $u/v\in T^{D^\trp\Z^m}$. Indeed any nonzero map on the cover is given by a nonzero analytic function with the corresponding constant automorphy factors. Its global Laurent expansion, obtained compatibly on nested polyannuli, shows term by term that any nonzero coefficient of exponent $a$ forces $v/u=T^{D^\trp a}$. There can be only one such $a$ by invertibility of $D$. This also proves that every nonzero map between character lines is an isomorphism.

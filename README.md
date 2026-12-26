@@ -10,6 +10,10 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 ## 允许奇异代表的后续研究
 
+**一般 Novikov 环面上的相干生成**　[中文稿](analytic-generation-zh.pdf) · [English manuscript](analytic-generation-en.pdf) · [证明自审及检索记录](generation-review-zh.md) · [分节源码](source/generation/)
+
+定理 1 表明，在单项式周期且矩阵所有项有理线性无关的假设下，维数至少三的解析环面上的特征标线丛和点生成有界相干范畴。定理 11 给出有限 Heisenberg 扭曲下的生成元。证明未使用 Fukaya 范畴的稳定性或生成性。由此得到后者还需比较函子和生成元的几何识别。
+
 **解析环面的相干指数与族 Floer 整除性**　[中文稿](analytic-index-zh.pdf) · [English manuscript](analytic-index-en.pdf) · [逐项复核及文献](index-review-zh.md) · [分节源码](source/index/)
 
 定理 1 对一类 Novikov 域解析环面计算指定扭曲相干层的秩的最大公因数。定理 12 表明，对满足所引族 Floer 无圆盘条件的嵌入对象，下面整同调稿中出现的额外浸入类不能实现。需要另行论证带换支和边界上链的族，以及范畴生成和代表问题。

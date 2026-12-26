@@ -1,0 +1,30 @@
+\section{The finite twist and its simple factors}\label{g:twist}
+Fix $d\ge2$ and the action in \Iref, Theorem 1. Explicitly, $G=(\Z/d)^m\oplus(\Z/d)^m$ acts on $Y$ by translations $s_n:w\mapsto T^{Dn/d}w$ and rotations $u_a:w\mapsto\zeta^a w$, where $\zeta=e^{2\pi\ii/d}$. In $H$ the lifts $S_n,U_a$ are homomorphisms on their respective factors with
+\[
+                    S_nU_a=c^{n^\trp a} U_aS_n,\qquad c^d=1 ,
+\]
+and $c$ central. Take either fixed central character $c\mapsto\zeta^{\pm1}$ and let $V$ be the irreducible representation with that character. It is unique up to isomorphism and has dimension $d^m$. To see this, simultaneously diagonalize the $U_a$, choose any nonzero eigenvector and take all its translates by $S_n$. They have mutually different characters, exhausting the possible characters, and span an invariant copy of the standard representation. This proves the assertion by irreducibility.
+
+Each character line $P$ admits an ordinary $G$-linearization. Lift both types of translations on the covering torus, keeping the line coordinate fixed. These commute with the original deck factors since those are constant. The lifted generators commute with one another and have scalar $d$-th powers, which can be rescaled to one over $K$. Choose such a linearization, and write
+\[
+                         E(P)=P\otimes V .
+\]
+A change of linearization by a character leaves the isomorphism class unchanged by uniqueness of $V$. Any two linearizations differ by a character since automorphisms of $P$ are scalars. For a point $y\in Y(K)$ let $D(y)$ be the direct sum of the residue sheaves on the $G$-orbit of $y$ with the specified equivariant central character. It is unique up to isomorphism, since the action of $G$ on these points is free and the stabilizer in $H$ is exactly the centre.
+
+\begin{thm}\label{g:twisted}
+In the indicated central character the equivariant coherent category has the following properties.
+\begin{enumerate}
+\item Every finite-support sheaf has a finite equivariant filtration with factors $D(y)$.
+\item Every reflexive sheaf has a finite equivariant filtration with factors $E(P)$.
+\item The $D(y)$ and $E(P)$ generate the bounded coherent category by finite triangles, sums and shifts. The same holds for twisted sheaves on the quotient with the multiplier of \Iref, Corollary 11.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For the first assertion take powers of the ideal of the reduced finite support. Each resulting layer is a sum of representations over the orbits, determined on one point by the central character.
+
+Let $F$ be a nonzero equivariant reflexive sheaf. By Theorem~\ref{g:main} choose a character line $P$ mapping nontrivially to it, and use the ordinary linearization of $P$. The $H$-module $\Hom(P,F)$ contains a copy of $V$. Evaluation gives an equivariant map $E(P)\to F$. It is a subbundle injection. In fact, for any bundle $B$ filtered by character lines, evaluation of any subspace of $\Hom(P,B)$ is a subbundle injection after tensoring with $P$, with quotient still filtered by character lines. Induct along the filtration. Project the subspace to the Hom into the last quotient line. If the projection is zero use induction on the kernel bundle. Otherwise a member projects to an isomorphism of lines by the Laurent calculation above. It splits off that line; the kernel of the projection on the subspace lies in the Hom into the preceding bundle. This proves the induction. The equivariant quotient of $F$ by $E(P)$ is thus locally free, and induction on rank proves part 2.
+
+Torsion, double dual and the maps to the double dual are equivariant. Thus the last assertion for $H$ follows as in the proof of Theorem~\ref{g:main}. On the quotient use the finite covering $[d]:Y\to Y$, $w\mapsto w^d$. Pullback on covering tori, followed by the monomial change of \Iref, Corollary 11, gives the indicated equivariant description. Conversely, pull back an equivariant sheaf to the $w$ covering torus. The rotations act honestly there, and multiplying the $S_n$ lifts by the inverse monomial change makes them commute with these rotations; the modified lifts then descend through $z=w^d$ with exactly the stated multiplier. These inverse descent constructions are exact and work on cohomology sheaves. The orbit objects become twisted skyscrapers downstairs. The bundles $E(P)$ keep rank $d^m$.
+\end{proof}
+
+Thus even the twisted generation argument needs no extraction of unspecified direct summands. It explains the rank bound of \Iref\ by a filtration in the reflexive case. Identifying these particular bundles as images of branes, and the existence of analytic families for other classes of branes, are separate from the above coherent-sheaf assertions.

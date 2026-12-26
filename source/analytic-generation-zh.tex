@@ -1,0 +1,31 @@
+% !TeX program = xelatex
+\documentclass[11pt,UTF8,fontset=none,scheme=plain]{ctexart}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\newcommand{\hdr}{解析环面上的生成元}
+\newcommand{\ftr}{研究稿\quad 2026 年 12 月 26 日\quad ·\quad 未经同行评审}
+\input{generation/preamble}
+\hypersetup{pdftitle={一般 Novikov 环面上由特征标线丛和点生成相干复形}}
+\ctexset{section={format=\large\sffamily\bfseries\color{deepblue},beforeskip=13pt,afterskip=6pt},
+subsection={format=\normalsize\sffamily\bfseries\color{accent},beforeskip=9pt,afterskip=4pt}}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proof}[1][\proofname]{\par\noindent{\bfseries #1}\quad\pushQED{\qed}\ignorespaces}
+\renewcommand{\endproof}{\popQED\par}
+\linespread{1.12}
+\begin{document}
+\input{generation/intro-zh}
+\input{generation/support-zh}
+\input{generation/descent-zh}
+\input{generation/kernel-zh}
+\input{generation/lift-zh}
+\input{generation/cohom-zh}
+\input{generation/proof-zh}
+\input{generation/twisted-zh}
+\input{generation/references}
+\end{document}

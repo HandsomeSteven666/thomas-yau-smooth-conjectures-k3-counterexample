@@ -1,0 +1,9 @@
+2 all mixed basis supports and product fan factors OK, wedge signs OK
+3 all mixed basis supports and product fan factors OK, wedge signs OK
+4 all mixed basis supports and product fan factors OK, wedge signs OK
+5 all mixed basis supports and product fan factors OK, wedge signs OK
+6 all mixed basis supports and product fan factors OK
+7 all mixed basis supports and product fan factors OK
+8 all mixed basis supports and product fan factors OK
+arXiv attempts, parsed responses, distinct identifiers 14 14 207
+GitHub queries, distinct visible URLs 66 277

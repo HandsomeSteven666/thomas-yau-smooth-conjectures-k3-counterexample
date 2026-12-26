@@ -1,0 +1,42 @@
+\section{Lifting a valued point of a proper image}\label{g:lift}
+All homomorphisms of analytic local rings into $R$ in what follows are local $\C$-algebra maps. Substitution of convergent power series at elements of $\fm$ makes sense: finitely many such elements have positive minimum valuation among the nonzero ones, so the terms of increasing total degree tend to zero. The substitution is forced for any given local homomorphism by truncation in the maximal ideal.
+
+\begin{lem}\label{g:valuative}
+Let $(S,o)$ be a reduced irreducible analytic germ with an injective local map $\psi:\cO_{S,o}\to R$. Let $Z\to S$ be a proper surjective holomorphic map of representatives. There is a point $z$ over $o$ and a local homomorphism $\cO_{Z,z}\to R$ extending $\psi$.
+\end{lem}
+\begin{proof}
+It suffices to use the reduction and a component dominating $S$, by the proper mapping theorem and irreducibility. We use Hironaka's flattening theorem for a proper holomorphic map \cite{Hir}: locally over the given compact fibre one can make a modification by a sequence of blow-ups of the base, isomorphic off a proper analytic subset, so that the strict transform is flat over the modified base. Take the centres over the exceptional subset, shrinking the base about $o$ as needed. The strict transform is still proper and surjective, by properness and surjectivity away from the exceptional subset.
+
+The homomorphism lifts through each blow-up. The images of local generators of the centre ideal cannot all vanish. Indeed the centre maps into a proper analytic subgerm of $S$, and some nonzero function on $S$ vanishing there has a power in the centre ideal on pullback. Use injectivity on $S$. Choose a generator $g$ of minimal valuation of its image among the local generators. The ratios of the other generator images to $\psi(g)$, with $\psi$ here denoting the current lift, belong to $R$. Their residues pick the chart point, and analytic germs in the ratios are evaluated there using the preceding observation. The graph equations hold, and the saturation by $g$ defining the blow-up chart also holds since its image is nonzero in the domain $R$. This constructs the lift and the point at each step. We use no claim that the new analytic local homomorphisms are injective.
+
+If necessary pass at this point to a reduced local irreducible component of the modified base through which the lift factors. Such a component exists since the target is a domain. The base change of the flattened map remains flat and surjective. Denote this new local base by $(S',o')$ and choose a point of its source over $o'$. If the local fibre dimension is $a$, choose $a$ local functions through the point cutting the fibre germ to dimension zero. This is possible by a system of parameters of its local ring. The germ cut out by these functions is finite over $S'$ by the analytic finiteness criterion for isolated fibres \cite{Fis}. Its dimension is at least $\dim S'$ by the dimension formula for flat maps and the principal ideal theorem. Its image is thus the whole irreducible base germ. Since the base is reduced, this gives an injective finite local extension of analytic local rings.
+
+For such an extension $A\hookrightarrow B$, even if $A\to R$ has a kernel, an extension $B\to R$ exists. Take a prime of $B$ over the kernel, and embed the resulting finite extension of fraction fields in the algebraically closed field $K$ over the given embedding. The image of $B$ is integral over $R$ and contained in $K$, hence lies in the valuation ring $R$. Reduction to $\C$ lies over the given closed point of $A$, so gives the closed point of the local ring $B$. Composing with the map back to $Z$ proves the lemma.
+\end{proof}
+
+Let $\pi:\cY_S\times_S\widehat{\cY}_S\to\widehat{\cY}_S$ be the second projection, $p$ the first, and write
+\[
+             \cQ=p^*\cF\otimes\cP,\qquad
+             \cG=R^m\pi_*\cQ .
+\]
+We use the ordinary tensor product. The sheaf $\cG$ is coherent by Grauert's proper direct image theorem.
+
+\begin{lem}\label{g:basechange}
+For a local homomorphism $\cO_{\widehat{\cY}_S,z}\to A$ to a finite-dimensional local Artinian $\C$-algebra, with residue field $\C$, let $\cQ_A$ denote the pullback to the analytic space obtained by this base change. Then
+\[
+        \cG_z\otimes_{\cO_{\widehat{\cY}_S,z}} A
+                    \ \simeq\ H^m(\cY_A,\cQ_A).
+\]
+\end{lem}
+\begin{proof}
+This is the finite test case of top cohomology base change \cite[Lemma 2.13]{Kad}. We recall the argument since $\cQ$ need not be flat over the parameter space. For a proper analytic map with fibres of dimension at most $m$, higher direct images of a coherent sheaf vanish in degrees above $m$. This follows from the theorem on formal functions at a base point and the coherent cohomological dimension bound on each infinitesimal fibre, or from \cite[Lemma 2.13(i)--(ii)]{Kad}. Therefore top direct image is right exact on coherent sheaves. A finite presentation of $A$ as a module over the analytic local ring gives the formula by applying this right exact functor to the tensor product of $\cQ$ with the pulled back presentation. Indeed the base change is finite over the original space, so its direct image is just the tensor with the pulled back finite algebra, and taking cohomology there computes cohomology of the base change. The presentation can be taken on a small neighbourhood and the result read at $z$.
+\end{proof}
+
+\begin{prop}\label{g:nonempty}
+If $r>0$, there is a point $z$ in $\widehat{\cY}_o$ and an extension $\chi:\cO_{\widehat{\cY}_S,z}\to R$ of $\psi$ for which $\cG_z\otimes_\chi R$ has a quotient isomorphic to $R$.
+\end{prop}
+\begin{proof}
+On each complex torus fibre satisfying \eqref{g:generic}, the sheaf $\cF_s$ has positive rank if $r>0$, as assumed hereafter. Its dual is a positive-rank reflexive sheaf on that smooth torus. By the complex argument in \Iref, Lemma 2, a line in $\Pic^0$ maps nontrivially into its dual. Dualizing the pairing, $\cF_s$ maps nontrivially to a line in $\Pic^0$. Serre duality and the trivial canonical bundle give nonzero $H^m$ after tensoring with the inverse of that line. By Lemmas~\ref{g:kernel} and~\ref{g:basechange} some point of the dual fibre therefore lies in $\supp\cG$.
+
+This closed analytic support maps properly to $S$. Its image contains a dense set by Lemma~\ref{g:comp}, so the image is all of $S$. Apply Lemma~\ref{g:valuative} to the reduced support. The resulting map $\chi$ kills the zeroth Fitting ideal of $\cG_z$. Hence $\cG_z\otimes_\chi K$ has positive dimension over $K$. Project to a nonzero linear functional there. Its image on the finite $R$-module $\cG_z\otimes_\chi R$ is a nonzero finitely generated fractional ideal of the valuation ring, which is principal and isomorphic to $R$.
+\end{proof}

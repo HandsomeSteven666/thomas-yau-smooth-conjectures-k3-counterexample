@@ -1,0 +1,39 @@
+\noindent{\color{accent}\sffamily\small 非阿基米德几何\enspace / \enspace 同调镜像对称}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\LARGE 一般 Novikov 环面上\\[3pt]由特征标线丛和点生成相干复形}\par
+\titleline
+\noindent\textbf{摘要}\quad
+考虑复系数 Novikov 域上具有单项式周期的解析环面，设维数至少为三，且赋值矩阵的所有项在有理数域上线性无关。我们证明每个自反相干层都能由常数乘子定义的线丛过滤。所有真闭解析支撑都是有限的。因此特征标线丛和点生成有界相干范畴。我们还给出有限 Heisenberg 扭曲下的生成元。核心是从任一正秩层到某条特征标线丛存在非零映射。我们用环面及其对偶的同时环簇模型、解析平坦化和截断上同调的一致估计，将最高次上同调的非消失性从复数纤维传递回来。
+
+\section{问题和结论}\label{g:results}
+取 $K$ 为复系数、实指数的万有 Novikov 域，每个实数上界以下仅有限个非零项。记 $R=K^\circ$，$\fm=K^{\circ\circ}$，$|T|=e^{-1}$，$\val=-\log|\cdot|$。这是完备非平凡赋值域，且代数闭 \cite[引理 14.1]{FOOO}。对正整数 $N$ 使用环 $R_N=R/(T^N)$。考虑
+\[
+  Y=(\torus^{\,m})^{\an}_K/T^{D\Z^m},\qquad
+  \rdual=(\torus^{\,m})^{\an}_K/T^{D^\trp\Z^m},
+\]
+其中 $D\in\GL_m(\R)$ 的 $m^2$ 个元素有理线性无关。两者均为光滑连通固有解析环面。除了下文的多胞体模型外，也可以在 Berkovich 几何中用有限多个紧多重环域覆盖商来验证固有性，局部覆盖图说明没有相对边界。相干层使用等价的刚性解析或良好严格解析表述。
+
+对 $u\in(K^*)^m$，令 $P_u$ 表示 $Y$ 上由下列下降定义的线丛
+\[
+               (w,z)\longmapsto (T^{Dn}w,u^n z)
+                   \qquad(n\in\Z^m).
+\]
+将 $u$ 乘以 $\rdual$ 的周期只相当于作一次单项式标架变换，给出同构线丛。称这些线丛为特征标线丛。
+
+\begin{thm}\label{g:main}
+当 $m\ge3$ 时有下列结论。
+\begin{enumerate}
+\item $Y$ 的每个真闭解析子集都是有限的。
+\item 若 $F$ 是 $Y$ 上的正秩相干层，则
+\begin{equation}\label{g:hom}
+               \Hom_Y(F,P_u)\ne0\quad\text{对某个 }u\in(K^*)^m .
+\end{equation}
+\item 每个自反相干层均局部自由，且有有限子丛过滤，相继商都是特征标线丛。
+\item 每个具有相干上同调的有界复形均属于由特征标线丛和各点摩天楼层生成的三角子范畴。每个对象都只需有限次构造。
+\end{enumerate}
+\end{thm}
+
+复数域上的相应结论来自 Verbitsky 等对一般复环面的工作，使用 Bando 和 Siu 的定理。我们在复数纤维上用 \cite[命题 2.4--2.5]{Mei} 的论证。定理 \ref{g:twisted} 给出适用于族 Floer 问题的 $K$ 上扭曲版本。本文证明的是相干复形的生成性。若要推出某个 Fukaya 范畴的生成性，还需在所讨论的整个范畴上有比较函子，证明其满性并几何识别生成元。
+
+\subsection{对前稿的依赖}
+以下使用 \cite{I} 的环簇坐标图、变形论证与绕数判据，简称 \Iref。相比其中秩的论证，新增的关键困难是，复数纤维上接收非零态射的线丛可以随纤维变化。我们构造紧参数空间及其上的延拓层族，把直像层支撑上的一个点提升到原来的赋值环。固定这个点后便能在 $K$ 上使用 Banach 估计，无须假设 Novikov 展开在 $\C$ 上收敛。我们给出各阶截断相容性的细节，这是前稿计算指数时无须处理的。
