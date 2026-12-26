@@ -1,0 +1,69 @@
+\section{The trace at a finite singular time}\label{f:finiteend}
+
+The projection argument also applies at a finite time. The limiting measure there has to be constructed in a different way. In particular there is no sequence of times with small \emph{global} curvature available at such an endpoint.
+
+\begin{thm}[Finite trace]\label{f:finiteflow}
+Let $0<T<\infty$. For a smooth Lagrangian mean curvature flow as in Theorem~\ref{f:flow} on $[0,T)$ the measures $\G_t$ have a unique weak limit $\G_T$ as $t\uparrow T$. It consists of integer Lagrangian sheets with their angles and oriented tangent planes, in the sense of Section~\ref{f:extensions}. Its ordinary current is an integral cycle, with $T_t\to T_T$ in flat norm and
+\[
+       \bF(T_t-T_T)
+       \le \sqrt{V(T-t)}\,\sqrt{v(t)-v(T)},\qquad v(T)=\G_T(1).
+\]
+Its spatial mass measure $\mu_T$ has density equal to the backwards Gaussian density at $\mu_T$-almost every point. The same conclusions hold when angles are taken modulo $2\pi$.
+
+More generally, let the position-angle measures be weakly continuous on $[0,T]$ and satisfy the assumptions of Theorem~\ref{f:weak} on that interval for times in $D$ and for transport, with no joint continuity assumption. Require the exact area equation
+\begin{equation}\label{f:area}
+       \frac{d}{dt}\mu_t(u)=\int(du(H)-u|H|^2)\,d\mu_t
+\end{equation}
+for every smooth spatial test, almost everywhere in time. At times outside $D$ only the position-angle measures need be given. There is a unique extension of the joint measures from $D$ to $(0,T]$ which is weakly continuous and consists of integer sheets. Thus at every interior time the extension is the same from both sides. The ordinary currents are flat continuous there and up to $T$. For the quantitative flat bound in this version assume \eqref{f:trace} between times in $D$.
+\end{thm}
+
+In the smooth case the position-angle measures do extend to the endpoint, by \eqref{f:transportest}, $\int_0^T h^2\le V$ and Cauchy--Schwarz, first for smooth product tests and then by uniform approximation. The integrated estimates extend as well. Thus it suffices to prove the second assertion. At the endpoint we impose no equation for a terminal mean curvature. In particular this theorem does not say that the terminal slice is stationary.
+
+\subsection{Spatial density from backwards kernels}
+Use again the isometric embedding and let $B$ be the bound for the additional Euclidean normal velocity. Fix any $t_0\in(0,T]$. The Gaussian integrals based at $(x,t_0)$,
+\[
+   \Phi_{x,t_0}(s)=\int (4\pi(t_0-s))^{-m/2}
+               e^{-|y-x|^2/(4(t_0-s))}\,d\mu_s(y),
+       \qquad s<t_0,
+\]
+satisfy that $e^{-B^2 s/4}\Phi_{x,t_0}(s)$ is nonincreasing. Indeed the calculation in Corollary~\ref{f:support} needs only \eqref{f:area} and the first variation identity on the slices in $D$. In the embedding $\bar H=H+\tr_{T_y L} A_X$ with $\tr_{T_y L} A_X$ normal to $X$, so $\bar H\cdot H=|H|^2$. Time-dependent smooth tests on any interval below the kernel pole are justified by the product rule and smooth approximation by finite sums of space and time products in $C^1$. The same inequality holds with a pole beyond the time interval, up to the end of the interval itself.
+
+In particular $\Theta(x,t_0)=\lim_{s\uparrow t_0}\Phi_{x,t_0}(s)$ exists and is finite. Comparison with a fixed earlier time for poles at $(x,t+r^2)$ gives, uniformly for $t$ near $t_0$ and all $x$,
+\begin{equation}\label{f:upper}
+              \mu_t(B_r(x))\le C(t_0,V,X)\,r^m.
+\end{equation}
+Here $B_r$ denotes an extrinsic ball. For large radii use the total mass. For $x\in\supp\mu_{t_0}$ one has $\Theta(x,t_0)\ge1$. To see this first take $d\in D$, $d>0$, and an ordinary density point $y$ of $\mu_d$ with density at least one. Compare the kernel with pole $(y,d+\delta)$ at times $s<d$ and $d$ and take $\delta\downarrow0$. Rectifiability and the density at $y$ give
+$1\le e^{B^2(d-s)/4}\Phi_{y,d}(s)$.
+Such points for $d\uparrow t_0$ approach every point of $\supp\mu_{t_0}$ by weak continuity. Pass to the limit at fixed $s$, then take $s\uparrow t_0$.
+
+For $\mu_{t_0}$-almost every $x$, for every fixed $R<\infty$, we have
+\begin{equation}\label{f:energyatpoint}
+  \lim_{\rho\downarrow0}\rho^{-m}
+   \int_{\{|s-t_0|\le R^2\rho^2\}\cap[0,T]}
+              \int_{B_{R\rho}(x)}|H|^2\,d\mu_s\,ds=0 .
+\end{equation}
+For a proof, project the energy on $|s-t_0|\le 1/j$ to the spatial variable, obtaining measures $\gamma_j$ of total mass tending to zero. By differentiation with respect to $\mu_{t_0}$, the ratios of $\gamma_j$ to $\mu_{t_0}$ on shrinking balls converge almost everywhere to the corresponding absolutely continuous densities. These densities decrease to zero almost everywhere by monotonicity and the mass bound. Use \eqref{f:upper}, first fixing $j$ and then letting $j\to\infty$. This gives \eqref{f:energyatpoint} simultaneously for all fixed $R$ by considering integer $R$.
+
+Consequently the rescalings by $1/\rho$ about such an $x$, with weight divided by $\rho^m$, of the position-angle measures at $t_0$ and at any time within $R^2\rho^2$ of it differ by $o(1)$ on each compactly supported smooth product test. This follows exactly by integrating \eqref{f:transportest}. The gradient of the spatial test costs $O(\rho^{-1})$, compensated in Cauchy--Schwarz by the square root of the time interval, and \eqref{f:upper} bounds the local mass. For a fixed Gaussian factor in the rescaled space the same conclusion holds by cutoff, since \eqref{f:upper} bounds the tails uniformly by summing over annuli. In particular
+\begin{equation}\label{f:gauss}
+  \lim_{\rho\downarrow0}\int(4\pi\rho^2)^{-m/2}
+                   e^{-|y-x|^2/(4\rho^2)}\,d\mu_{t_0}(y)
+       =\Theta(x,t_0).
+\end{equation}
+
+We include the passage to ordinary density. For any weak local limit of spatial rescalings along $\rho_i\downarrow0$, its integrals against the normalized Gaussian kernels of \emph{every} fixed radius $a>0$ equal $\Theta(x,t_0)$ by \eqref{f:gauss} at scale $a\rho_i$ and the tail bound. Its pushforward by $y\mapsto |y|^2$ thus has the same Laplace transform as that of $\Theta(x,t_0)$ times $m$-dimensional measure on a linear $m$-plane. These pushforwards are equal. Indeed weight both by $e^{-s}$ on $[0,\infty)$ and push by $s\mapsto e^{-s}$ to $[0,1]$. The resulting finite measures have equal polynomial moments. The unit sphere therefore has zero mass for every limit, and the mass in the unit ball is $\Theta(x,t_0)|D_1|$. Local compactness from \eqref{f:upper} gives the ordinary $m$-density of $\mu_{t_0}$, equal to $\Theta(x,t_0)$, almost everywhere. It is positive and finite. Preiss's rectifiability theorem \cite{Pre} implies that $\mu_{t_0}$ is $m$-rectifiable.
+
+\subsection{Integer labels at the trace}
+Disintegrate the position-angle measure at $t_0$ over $\mu_{t_0}$. At almost every $x$ the spatial tangent is a plane $P$, and the tangent of the position-angle measure is
+\[
+        (\HH^m\llcorner P)\otimes \ell_x ,
+\]
+where $\ell_x$ is the conditional distribution of angles multiplied by the spatial density. This follows as for \eqref{f:tan}. At such a point satisfying \eqref{f:energyatpoint}, choose scales $\rho_i\downarrow0$ and good times in $[t_0-\rho_i^2,t_0-\rho_i^2/2]$ at which the rescaled squared curvature integral on the chart $C_{14,14}$ tends to zero. This is possible by averaging \eqref{f:energyatpoint} with $R$ large enough. The rescaled position-angle measures at these times have exactly the same tangent limit by the transport comparison. Allard compactness, as in Lemma~\ref{f:compare}, gives an integral planar limit. Hence $P$ is Lagrangian by closedness of the Lagrangian plane condition. The angles of $\ell_x$ must be compatible with one of the two orientations of $P$. In a compact angle range there are only finitely many possibilities.
+
+For any such angle $p$ of positive weight, orient $P$ for $p$ and take $f,\chi$ as in Proposition~\ref{f:end}. At the chosen good times the densities \eqref{f:proj} converge weakly on $D_2$ to the constant $\ell_x(\{p\})$ by the planar limit with its orientations determined by the angles. Their variations and $L^1$ distances to $\Z$ tend to zero by the proof of \eqref{f:almostint} at fixed scale. Indeed the collar and transition masses tend to zero and the local squared curvature tends to zero. Poincaré gives $L^1$ convergence, so $\ell_x(\{p\})$ is an integer.
+
+\begin{proof}[Conclusion of Theorem~\ref{f:finiteflow}]
+Take any sequence of times in $D$ tending to $t_0$ and a weak limit of its joint measures. It has the prescribed position-angle marginal. Repeat the tangent argument in Section~\ref{f:limit} with scales $\rho_k\downarrow0$. Require in the diagonal choice that the selected times be within $\rho_k^2$ of $t_0$. The energy assumption of Proposition~\ref{f:end} in this chart follows from \eqref{f:energyatpoint}, since only a fixed multiple of $\rho_k$ in space and of $\rho_k^2$ in time is used. The flat spatial tangent and integer weights just proved verify \eqref{f:rootmass}. The proposition now forces every oriented tangent vector to be the one prescribed by its label. This identifies the joint limit uniquely, from either available side, and at times already in $D$ agrees with the given integer sheets. Weak continuity of this extension follows by approximating any sequence of times by times in $D$ in the weak topology on measures of bounded mass. Integral current compactness gives closed integral cycles and flat continuity as in Theorem~\ref{f:weak}. For the flat estimate pass to the limit in \eqref{f:trace} and use Cauchy--Schwarz and the area equation.
+\end{proof}
+
+In particular, for incoming and outgoing smooth intervals with a common position-angle trace at a surgery, no separate matching hypothesis on tangent planes is needed. For an incoming flow in a fixed interval of angles of length less than $\pi$ one can give a simpler sufficient matching condition. Suppose both sides have angles in that interval, their ordinary current limits agree, and their total mass limits agree. At the incoming limit there is only one possible label at almost every position since opposite angles are excluded. Thus its ordinary current has mass equal to the full limiting volume. Every subsequential joint limit on the outgoing side then has this same current and volume. Equality in the mass bound fixes the orientation and hence the label almost everywhere, giving full matching. This test presupposes the existence of the outgoing side.

@@ -10,6 +10,10 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 ## 允许奇异代表的后续研究
 
+**任意复维紧致情形**　[体积不等式与平均曲率流收敛](compact-flow-zh.pdf) · [English manuscript](compact-flow-en.pdf) · [逐项自审与文献](flow-review-zh.md) · [分节源码](source/flow/)
+
+定理 1 给出对一切紧致定向浸入成立的有限集体积不等式。定理 2 证明已经光滑存在到无穷时刻的拉格朗日平均曲率流沿全部时刻收敛，保留分级、定向切平面和重数。定理 14 处理满足明确假设的奇异演化，定理 15 构造有限时刻迹，定理 16 将放大到末时刻的能量集中控制在切锥相消的质量以内。尚缺一般带手术延续及其范畴和稳定性论证。
+
 **2026 年 12 月 26 日独立研究**　[平坦 Liouville 流形的周期障碍](liouville-obstruction-zh.pdf) · [English proof](liouville-obstruction-en.pdf) · [逐项自审、原始假设及检索记录](liouville-review-zh.md)
 
 在将无穷远凸性解释为有限型 Liouville 辛凸时，两个例子分别排除 Joyce 猜想 3.2(a) 的中心荷和 3.2(c)、(c)′ 的几何代表。质量下界对任意紧支撑闭流成立。主例的 Calabi–Yau 度量不完备。第 6 节的完备对照例没有平行体积形式。这组结果不裁决紧致或度量完备的 Calabi–Yau 情形。
@@ -51,7 +55,8 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 ## 复核材料
 
-- [最新稿的演算和数据检查](checks/comparison-check.py) · [输出](checks/comparison-verification.txt) · [预印本版本清单](checks/comparison-sources.tsv) · [检索及审查记录](comparison-review-zh.md)
+- [紧致流的指数和角度核验](checks/flow-check.py) · [输出](checks/flow-verification.txt) · [预印本检索](checks/flow-arxiv.tsv) · [GitHub 检索](checks/flow-github.tsv)
+- [K3 比较稿的演算和数据检查](checks/comparison-check.py) · [输出](checks/comparison-verification.txt) · [预印本版本清单](checks/comparison-sources.tsv) · [检索及审查记录](comparison-review-zh.md)
 - [检测与生成的代数核对](checks/detection-check.py)和[输出](checks/detection-verification.txt)检查有序串、Koszul 复形、五图函数、作用窗口和移动交点公式。
 - [尖点代数核对](checks/intrinsic-check.py)和[输出](checks/intrinsic-verification.txt)检查五张图、混合复形、形式提升和幂零参数。另见[本轮文献核查](intrinsic-review-zh.md)。
 - [演算脚本](checks/check.py)和[输出](checks/verification.txt)检查加权坐标、交叉格、四元数恒等式和实周期积分。
@@ -66,7 +71,7 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 mkdir -p build
 (
     cd source
-    for paper in counterexample-zh counterexample-en joyce-cusp-zh joyce-covers-zh joyce-intrinsic-zh joyce-detection-zh k3-comparison-zh
+    for paper in counterexample-zh counterexample-en joyce-cusp-zh joyce-covers-zh joyce-intrinsic-zh joyce-detection-zh k3-comparison-zh liouville-obstruction-zh liouville-obstruction-en compact-flow-zh compact-flow-en
     do
         for pass in 1 2 3
         do

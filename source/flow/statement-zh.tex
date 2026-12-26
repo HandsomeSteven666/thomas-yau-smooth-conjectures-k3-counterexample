@@ -1,0 +1,63 @@
+\noindent{\color{accent}\sffamily\small 几何分析\quad / \quad 校准几何}\par
+\vspace{6pt}
+\noindent{\sffamily\bfseries\LARGE 拉格朗日体积不等式与平均曲率流收敛}\par
+\titleline
+\noindent\textbf{摘要}\quad
+在固定的闭 Calabi--Yau 流形中，考虑体积有给定上界的紧致定向浸入拉格朗日子流形。本文证明，体积到某个有限集的距离可由平均曲率绝对值积分的超一次幂控制。复维为 $m$ 时所得指数为 $2m/(2m-1)$。证明先按相位切片，再填补边界，最后利用有界质量整闭流的周期。对已经全时存在的此类拉格朗日平均曲率流，$L^2$ 速度沿时间可积。流收敛到有限个特殊拉格朗日整闭流之和，收敛保留相位和定向切平面信息。为处理瞬时曲率很大且相反定向可能重叠的情形，我们在相邻尺度上比较整数投影次数。在有限奇异时刻，我们构造了带相位标记的整数重数片的唯一极限，并估计了从逆向切锥到该极限之间可能集中的曲率能量。所得结果处理长期流的收敛，尚未构造存在性问题要求的手术或 Fukaya 对象。
+
+\section{整体估计与极限闭流}\label{f:intro}
+固定闭 Calabi--Yau 流形 $(X,g,J,\omega,\Omega)$，复维 $m\ge1$。设 $\Omega$ 平行且归一化，使任意定向拉格朗日单位单 $m$ 向量 $\tau$ 满足
+\[
+           \Omega(\tau)=e^{\ii\theta}.
+\]
+平均曲率向量 $H$ 取第二基本形式的迹。浸入均指紧致、定向、无边界光滑流形的光滑浸入，允许不连通。体积与所有范数对各片分别计数。记体积为 $v$，$E=\|H\|_{L^1}$，$h=\|H\|_{L^2}$。
+
+\begin{thm}[体积不等式]\label{f:main}
+对每个 $V>0$，存在含 $0$ 的有限集 $\V\subset[0,\infty)$ 和常数 $C$，仅依赖于给定几何的 $X$ 和 $V$，使得任何体积 $v\le V$ 的拉格朗日浸入满足
+\begin{equation}\label{f:ineq}
+        \dist(v,\V)\ \le\ C E^{\,2m/(2m-1)} .
+\end{equation}
+可取 $\V$ 为质量至多 $V+1$ 的整 $m$ 维闭流的周期模长的有限和所成的集合，并给和的项数加一个统一上界。无需相位界或拓扑限制。
+\end{thm}
+
+记 $X$ 上的整平坦范数为 $\bF$，浸入 $i_t$ 诱导的积分流为 $T_t$。有分级时 $\theta$ 是相位的实提升，无分级时取值于 $\R/2\pi\Z$。为明确收敛拓扑，用位置、相位和定向单位切 $m$ 向量上的连续函数作测试，定义测度
+\begin{equation}\label{f:state}
+ \G_t(F)=\int F\big(i_t(u),\theta_t(u),\tau_t(u)\big)\,\dvol_t(u).
+\end{equation}
+在分级流上连续输运实提升。若整闭流 $S$ 由 $\re(e^{-\ii p}\Omega)$ 校准，记给它标上角度 $p$ 后的相应测度为 $\G(S,p)$。
+
+\begin{thm}[长度与收敛]\label{f:flow}
+设 $i_t$，$0\le t<T$，为如上的光滑拉格朗日平均曲率流，$v(0)\le V$。速度满足
+\begin{equation}\label{f:length}
+        \int_0^T h(t)\,dt\le C(X,V).
+\end{equation}
+当 $T=\infty$ 时，记 $v_\infty=\lim v(t)$，$e(t)=v(t)-v_\infty$。则 $v_\infty\in\V$。存在互异角度 $p_1,\ldots,p_N$ 和分别由 $\re(e^{-\ii p_j}\Omega)$ 校准的非零整闭流 $S_j$，使得沿\textbf{所有}时刻 $t\to\infty$ 有
+\begin{align}
+     \G_t &\ \rightharpoonup\ \sum_{j=1}^N\G(S_j,p_j),&
+     v_\infty &=\sum_j\M(S_j), \label{f:joint}\\
+     T_t &\ \longrightarrow\ \sum_{j=1}^N S_j
+                    \quad\text{按平坦范数收敛}. \label{f:ordinary}
+\end{align}
+非空全时光滑流的极限和非空。有分级时可按实角严格递减排列。将同角度各项合并后，角度表和闭流唯一。式 \eqref{f:joint} 保留了重合而定向相反的片。
+
+对充分大的 $t$ 有
+\begin{align}
+   \int_t^\infty h(s)\,ds+\bF\Big(T_t-\sum_j S_j\Big)
+                &\le C e(t)^{1/(2m)},\label{f:tail}\\
+   e(t)&=\begin{cases}
+       O(t^{-m/(m-1)})&m\ge2,\\
+       O(\exp(-ct))&m=1
+    \end{cases} \qquad(c>0).\label{f:rate}
+\end{align}
+对位置及相位的光滑测试，误差也有 \eqref{f:tail} 右端形式的上界，常数依赖测试函数。对含切平面的测试函数不主张收敛速率。
+\end{thm}
+
+\subsection{与猜想的关系}
+Joyce \cite[猜想 3.34]{J} 要求具有有限个例外时刻的长期演化、几何对象上的附加数据、与稳定性的相容，以及分级整流的极限。定理 \ref{f:flow} 在已构造通向无穷时间的最后一段光滑流时，证明了其中的几何收敛结论。它适用于任意维数，允许末段浸入。第 \ref{f:extensions} 节给出奇异演化的版本，并核对一类具体奇端。证明没有使用稳定条件、Fukaya 范畴中的同构、失稳三角的选择、第二基本形式的上界或光滑极限代表。
+
+相位估计和按相位切片的紧性与 Neves \cite[命题 5.1]{N} 有关。该文在曲率积分小的条件下得到局部子列的特殊拉格朗日分解。这里使用全局有限周期集和相位分布尾部的定量估计。局部等周步骤可对照 Li \cite[命题 5.11]{Li}。本文针对已有流的收敛，不涉及任意初始闭流的弱演化构造。我们使用第 \ref{f:phase} 节对相位函数的边界估计，未使用关于弱 Maslov 零 varifold 的一般存在性或分解断言。
+
+已有的长期演化构造包括 Lotay--Oliveira \cite{LO} 关于圆对称的结果。可另参阅 Székelyhidi \cite{Sz} 对曲面颈部奇点的研究。第 \ref{f:finiteend} 节对每个给定的有限时刻构造迹，使用精确面积方程与相位输运。Liu--Workman \cite[定理 B]{LW} 关于一般 Brakke 流的密度结果使用时空典范测度下几乎处处的量词。第 \ref{f:cone} 节从 Neves \cite[定理 A]{N} 的负时间结构出发，将末时刻的能量集中与定向相消联系起来。
+
+\subsection{证明结构}
+在两个小水平集之间按相位取一段短弧，得到边界很小的整流。填补边界引起的周期变化由边界质量的超一次幂控制。有界质量闭流的周期只有有限种，所以可以迫使每段填补后的周期落在一条射线上或等于零。把这个观察用于单侧尾部即得 \eqref{f:ineq}。积分相应的标量微分不等式，得到有限长度和位置相位测度的收敛。在任取的很晚时刻，瞬时平均曲率未必小。第 \ref{f:projection}、\ref{f:limit} 节在这种情形下恢复全部定向切平面信息。

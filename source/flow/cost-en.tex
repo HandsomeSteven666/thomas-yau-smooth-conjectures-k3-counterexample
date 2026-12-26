@@ -1,0 +1,27 @@
+\subsection{A family of necessary inequalities for continuation}
+For a bounded real grading write $\nu_t$ for the angle marginal of $\G_t$. For $s\in\R$ put
+\[
+ U_t^+(s)=\int_{\theta>s}\sin(\theta-s)\,d\nu_t(\theta),
+ \qquad
+ U_t^-(s)=\int_{\theta<s}\sin(s-\theta)\,d\nu_t(\theta).
+\]
+There is no reduction of the angles modulo $2\pi$ in this definition.
+
+\begin{prop}\label{f:cost}
+For $a<b$ in a smooth interval the nonnegative measure
+\[
+   Q_{a,b}=\int_a^b (\theta_t)_\#\big(|H|^2\,d\mu_t\big)\,dt
+\]
+on the real angle line has a continuous density. For either choice of sign its density is $U_a^\pm-U_b^\pm$. In particular both functions decrease weakly in time at every $s$. These assertions hold across exceptional times whenever the integrated equation \eqref{f:heat} for spatially constant tests holds and the angle measures are weakly continuous in a fixed compact range.
+\end{prop}
+\begin{proof}
+In distributions, $(1+\partial_s^2)Q_{a,b}=\nu_a-\nu_b$ by \eqref{f:heat}. Both $\mathbf 1_{s>0}\sin s$ and $\mathbf 1_{s<0}\sin(-s)$ are fundamental solutions of $1+\partial_s^2$. Convolving this identity with each one proves the two formulas since $Q_{a,b}$ has compact support. Both convolutions on the right are continuous, so their common value is nonnegative everywhere. The proof works verbatim for the integrated equation.
+\end{proof}
+
+In particular an infinite-time limit as in \eqref{f:joint} must satisfy, for every real cut $s$,
+\begin{equation}\label{f:nec}
+    \sum_{p_j>s}\M(S_j)\sin(p_j-s)\le U_0^+(s),
+    \qquad
+    \sum_{p_j<s}\M(S_j)\sin(s-p_j)\le U_0^-(s).
+\end{equation}
+This follows by taking $b\to\infty$ in the proposition. The pointwise difference for each cut is determined by the two endpoint angle distributions, and its integral over the cuts is exactly $v(0)-v_\infty$. Indeed the nonnegative densities increase as $b$ increases and their integrals are $v(0)-v(b)$. The two inequalities are equivalent in view of conservation of the first complex moment. They retain information on different lifts of the same phase.

@@ -1,0 +1,61 @@
+\section{有限长度、整闭流与相位测度}\label{f:evol}
+本节取光滑流的法向参数化，速度为 $H$。特别地
+\[
+        \partial_t\dvol_t=-|H|^2\dvol_t,\qquad
+        v'(t)=-h(t)^2 .
+\]
+有分级时，热方程和最大值原理使角度始终在固定紧区间内。若角度为圆值，用周期函数作相同计算。令
+\[
+       \alpha=1-\frac{1}{2m},\qquad d(s)=\dist(s,\V) .
+\]
+由 Cauchy--Schwarz 和定理 \ref{f:main}，
+\begin{equation}\label{f:grad}
+       d(v)^\alpha\le C E \le C\sqrt v\,h.
+\end{equation}
+因为 $\alpha<1$ 且 $\V$ 有限，$d^{-\alpha}$ 在 $[0,V]$ 上可积。
+
+\begin{proof}[定理 \ref{f:flow} 中的长度与速率]
+在 $d(v)>0$ 处，由 \eqref{f:grad} 有 $h\le C\sqrt V\,(-v')d(v)^{-\alpha}$。在有限多个水平集 $v\in\V$ 上，$v'$ 和 $h$ 几乎处处为零。对单调绝对连续函数作积分换元得
+\[
+        \int_s^t h(\tau)\,d\tau
+         \ \le\ C\sqrt V\int_{v(t)}^{v(s)}d(u)^{-\alpha}\,du .
+\]
+等价地，换元时先截断奇异被积函数，再用单调收敛。由此得 \eqref{f:length}。
+
+对全时流，因 $\int_0^\infty h^2\le V$，存在 $h\to0$ 的时刻序列。因此 $v_\infty\in\V$。最终 $d(v)=e$，积分得 $\int_t^\infty h\le C e(t)^{1-\alpha}$。还有 $e'\le-c e^{2\alpha}$。若 $m=1$，得到指数估计。若 $m>1$，在 $e>0$ 时积分 $(e^{1-2\alpha})'\ge c(2\alpha-1)$，得到 \eqref{f:rate}。$e$ 一旦为零即保持为零。若 $v_\infty=0$ 而 $v$ 保持正，在 \eqref{f:grad} 中保留 $\sqrt v$，得 $v'\le-c v^{2\alpha-1}=-c v^{1-1/m}$，这迫使体积在有限时间内变为零。非空光滑浸入不可能有零体积。
+\end{proof}
+
+对 $s<t$，浸入在 $X$ 中扫过的时空轨迹给出整 $(m+1)$ 维流，边界为 $T_t-T_s$，质量至多 $\int_s^t E(\tau)\,d\tau$。因此
+\begin{equation}\label{f:trace}
+      \bF(T_t-T_s)\le\sqrt V\int_s^t h(\tau)\,d\tau.
+\end{equation}
+沿 $h\to0$ 的时刻序列用命题 \ref{f:small}，即知普通流的极限，再由 \eqref{f:trace} 得所有时刻的平坦收敛及 \eqref{f:tail} 中的另一项。
+
+\begin{lem}\label{f:transport}
+对光滑空间函数 $u$ 和光滑角度函数 $a$，
+\begin{align}
+ \frac{d}{dt}\int u a(\theta)\,d\mu_t
+   =\int\left(
+        a\,du(H)-a'\langle\nabla_{L_t}u,\nabla_{L_t}\theta\rangle
+                    -u(a+a'')|H|^2\right)\,d\mu_t . \label{f:heat}
+\end{align}
+本文凡带相位的积分均按片积分，即对 $\G_t$ 积分。特别地，
+\begin{equation}\label{f:transportest}
+ \left|\frac{d}{dt}\G_t(u a)\right|
+       \le C_a\int\big(|du|\,|H|+|u|\,|H|^2\big)\,d\mu_t .
+\end{equation}
+\end{lem}
+\begin{proof}
+在积分号下求导，用 \eqref{f:h}，再对 $u a'\Delta\theta$ 分部积分。圆值情形只需 $d\theta$ 有全局定义且 $a$ 的导数周期。对光滑联合函数 $F(x,\theta)$ 作同样计算，将 $a\,du$ 换成 $d_x F$，$a'\nabla u$ 换成 $\nabla_x\partial_\theta F$ 的切向投影，将 $u(a+a'')$ 换成 $F+\partial_\theta^2F$ 即可。
+\end{proof}
+
+由 \eqref{f:length} 和 $\int_t^\infty h^2=e(t)$，位置相位测度有唯一弱极限，且光滑测试有前述误差界。由命题 \ref{f:small} 极限为
+\begin{equation}\label{f:marginal}
+       \lambda=\sum_{j=1}^N \|S_j\|\otimes\delta_{p_j}.
+\end{equation}
+给定相位与校准整闭流的质量测度就唯一确定该闭流。事实上，可求长性几乎处处确定其无定向切平面，而相位确定这个切平面的定向。因此 \eqref{f:marginal} 中带相位标记的闭流不依赖所选序列。
+
+\input{flow/cost-zh}
+
+\subsection{为什么还需一步}
+若普通流极限的质量等于 $v_\infty$，测度分解和三角不等式的等号已给出联合收敛。这包括相位处于一个固定的长度严格小于 $\pi$ 的区间中的情形。一般而言，同一位置可能有不同标记的相反定向片。它们作为流相加可能损失质量。此外，\eqref{f:length} 对任意给定时刻的 $h(t)$ 并无单独控制。下节给出局部比较，只用时空能量小以及各个末切片本身的曲率平方积分有限。

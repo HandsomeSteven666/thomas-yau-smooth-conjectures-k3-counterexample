@@ -1,0 +1,47 @@
+\section{Phase cuts and small fillings}\label{f:phase}
+On a smooth oriented Lagrangian the identities we need are
+\begin{equation}\label{f:h}
+    H=J\nabla\theta,\qquad
+    \partial_t\theta=\Delta\theta
+\end{equation}
+where the second holds in a normal parametrization of mean curvature flow. They hold for local lifts. Indeed the tensor $\langle A(e_i,e_j),Je_k\rangle$ in a tangent orthonormal frame is fully symmetric by differentiating $\omega|_L=0$. Differentiating the phase of $\Omega(e_1,\ldots,e_m)$ in a tangent direction and using $\nabla\Omega=0$ gives $\nabla_i\theta=\langle H,Je_i\rangle$. For a normal velocity $H$, the time derivative of the phase is $\sum_i\langle\nabla_{e_i}H,Je_i\rangle=\Delta\theta$. The change of the real volume element has no effect on phase.
+
+\subsection{The exact property of slices we use}
+Let $\mu$ denote the spatial marginal of a measure $\G$ as in \eqref{f:state}. For a bounded Borel function $f$ of angle put
+\[
+ T^f(\eta)=\int f(\theta)\,\eta_x(\tau)\,d\G,\qquad T=T^1,
+       \qquad T_B=T^{\mathbf 1_B}.
+\]
+For oriented immersed Lagrangians, $T_B$ is integer rectifiable with $\M(T_B)\le\G\{\theta\in B\}$ and $T$ is closed. For $f$ smooth,
+\begin{equation}\label{f:chain}
+  |\partial T^f(\zeta)|\ \le\
+       \int |\zeta(x)|_*\,|f'(\theta)|\, |H(x)|\,d\G .
+\end{equation}
+Here $|\cdot|_*$ is comass. Indeed Stokes writes the left side as the absolute integral of $-f'(\theta)d\theta\wedge i^*\zeta$ on the source. One may read $|H|$ sheetwise. On a smooth immersion the mean curvatures agree almost everywhere on sheets that overlap in positive measure, since the graph functions have equal two-jets at almost every density point of their coincidence set. The same observation applies to their unoriented tangent planes.
+
+We will also use \eqref{f:chain} directly on rectifiable data with integer sheet multiplicities. This requires the estimate for \emph{every} smooth $f$. A single weak derivative identity for a chosen lift need not imply it.
+
+\begin{lem}\label{f:cut}
+Let $\G$ be as above, with $T$ closed, $T_B$ integer rectifiable for every Borel band, and satisfying \eqref{f:chain} with $E=\int |H|\,d\G<\infty$. There is a nonnegative function $P$ on the angle line or circle satisfying $\int P\le E$, and a common full-measure set of cuts such that, for any interval $B=(a,b)$ with endpoints in that set,
+\[
+      T_B\ \text{is integral},\qquad
+      \M(\partial T_B)\le P(a)+P(b).
+\]
+One can take the cuts to carry zero $\G$-mass. On the circle the notation refers to the directed interval of length less than $2\pi$.
+\end{lem}
+\begin{proof}
+Take $P$ to be the density of the absolutely continuous part of the pushforward of $|H|\,d\G$ by the angle. At almost every endpoint its mollifications by a fixed smooth nonnegative approximate identity tend to $P$. This follows by differentiation of measures, including zero density of the singular part almost everywhere. Omit the at most countably many atoms of the angle mass. Mollify $\mathbf1_B$ using this kernel. Its derivative is the difference of translates of the kernel at the two endpoints. Apply \eqref{f:chain} and pass to the limit on the left by dominated convergence. The boundary has the asserted mass bound, and is integer rectifiable by the boundary rectifiability theorem for integer rectifiable currents of locally finite boundary mass \cite{Fed,Sim}.
+\end{proof}
+
+\begin{lem}\label{f:fill}
+For $m\ge2$ put $q=m/(m-1)$. An integral $(m-1)$-cycle of mass $D$ sufficiently small bounds an integral $m$-current $R$ on $X$ with $\M(R)\le C D^q$. When $m=1$, an integral zero-current of mass less than one vanishes.
+\end{lem}
+\begin{proof}
+Embed $X$ isometrically in Euclidean space and fix a tubular retraction with bounded Lipschitz constant on a smaller tube. For $D>0$ apply the Federer--Fleming deformation theorem \cite{FF,Fed} to the cycle at mesh size $\ell=K D^{1/(m-1)}$. The deformed integral cubical cycle has mass at most $C_0D$. The intervening homotopy current has mass at most $C_0\ell D$ and support within distance $C_0\ell$ of the original support. Take $K^{m-1}>C_0$. A nonzero grid cycle would contain at least one whole face of mass $\ell^{m-1}$. Thus the grid cycle is zero. For $D$ small the homotopy stays in the tube, so projecting back proves the assertion. The cases $D=0$ and $m=1$ are immediate.
+\end{proof}
+
+For any integral $m$-cycle $S$ put $Z(S)=S(\Omega)$. The set
+\begin{equation}\label{f:finite}
+ \pZ=\{Z(S):\partial S=0,\ S\text{ integral},\ \M(S)\le V+1\}
+\end{equation}
+is finite. Choose smooth closed representatives of a basis of integral cohomology modulo torsion in degree $m$. Their pairings are integers bounded by fixed comass bounds times $V+1$, and determine the real homology class. This works even when the periods of all of $H_m(X;\Z)$ are dense. We use only finiteness, without a uniform lower bound as the ambient geometry varies.

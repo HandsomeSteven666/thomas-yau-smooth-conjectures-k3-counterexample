@@ -1,0 +1,27 @@
+\subsection{延续必须满足的一族不等式}
+对有界实分级，记 $\nu_t$ 为 $\G_t$ 的角度边缘测度。对 $s\in\R$ 定义
+\[
+ U_t^+(s)=\int_{\theta>s}\sin(\theta-s)\,d\nu_t(\theta),
+ \qquad
+ U_t^-(s)=\int_{\theta<s}\sin(s-\theta)\,d\nu_t(\theta).
+\]
+这里角度不按模 $2\pi$ 约化。
+
+\begin{prop}\label{f:cost}
+若 $a<b$ 在一个光滑区间内，则实角度直线上的非负测度
+\[
+   Q_{a,b}=\int_a^b (\theta_t)_\#\big(|H|^2\,d\mu_t\big)\,dt
+\]
+具有连续密度。任取一种符号，密度都等于 $U_a^\pm-U_b^\pm$。特别地，两函数在每个 $s$ 都随时间非增。若对空间常值测试有 \eqref{f:heat} 的积分形式，各时刻角度测度弱连续且角度在固定紧范围内，则这些断言跨越例外时刻仍成立。
+\end{prop}
+\begin{proof}
+由 \eqref{f:heat}，按分布有 $(1+\partial_s^2)Q_{a,b}=\nu_a-\nu_b$。函数 $\mathbf 1_{s>0}\sin s$ 与 $\mathbf 1_{s<0}\sin(-s)$ 均为 $1+\partial_s^2$ 的基本解。分别与上式卷积，因 $Q_{a,b}$ 有紧支撑，得到两种公式。右边两个卷积都连续，故共同的值处处非负。积分形式的方程给出完全相同的证明。
+\end{proof}
+
+特别地，若有 \eqref{f:joint} 的无穷时间极限，则在上述假设下对每个实数切点 $s$ 必有
+\begin{equation}\label{f:nec}
+    \sum_{p_j>s}\M(S_j)\sin(p_j-s)\le U_0^+(s),
+    \qquad
+    \sum_{p_j<s}\M(S_j)\sin(s-p_j)\le U_0^-(s).
+\end{equation}
+在命题中令 $b\to\infty$ 即得。每个切点上的差值由两个端点的角度分布决定，对切点的积分恰为 $v(0)-v_\infty$。事实上非负密度随 $b$ 增加非减，其积分为 $v(0)-v(b)$。由一阶复矩守恒，两条不等式等价。它们保留了相同相位不同实提升的信息。

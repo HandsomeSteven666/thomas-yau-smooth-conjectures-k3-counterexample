@@ -1,0 +1,175 @@
+\section{末时刻的投影次数}\label{f:projection}
+以下局部结论的证明独立于体积不等式。用 $i$ 标记坐标图中的一列演化。$\R^m$ 中的球记为 $D_s(y)$，$D_s=D_s(0)$。考虑
+\[
+       C_{16,16}=D_{16}\times D_{16},
+       \quad x=(y,z),\quad \pi(y,z)=y,\quad
+       P=\R^m\times\{0\},\quad \eta=dy_1\wedge\cdots\wedge dy_m .
+\]
+度量 $g_i$ 在紧子集上光滑趋于欧氏度量，归一化形式 $\Omega_i$ 光滑趋于常系数形式。设这些坐标图等距嵌入同一欧氏空间并写成图像，在 $C^2$ 中趋于线性嵌入。在应用中，对 $X$ 的固定光滑等距嵌入作放大即可得到。特别地，这些环境图像的第二基本形式趋于零。只用支撑在内部的测试。
+
+\begin{prop}[末时刻比较]\label{f:end}
+对 $-1\le s\le0$，设在这些坐标图上有带实分级或圆值标记的整重数拉格朗日各片的测度，标记均在同一紧集内。假设如下。
+\begin{enumerate}
+\item 几乎所有时刻以及 $s=0$ 时，下面的空间 varifold 都是整的，在坐标图内一阶变分为 $-H_i\,\mu_{i,s}$，$H_i$ 在该时刻局部平方可积，且 \eqref{f:chain} 在坐标图内成立。各相位片均按整重数计数。
+\item 对紧支撑空间测试与光滑角度函数的乘积，其积分绝对连续，几乎处处满足 \eqref{f:transportest}，常数对 $i$ 一致。并有
+\[
+        \int_{-1}^0\int_{C_{14,14}}|H_i|^2\,d\mu_{i,s}\,ds\longrightarrow0 .
+\]
+\item 在时刻零，位置相位测度局部弱收敛到
+\begin{equation}\label{f:rootmass}
+       (\HH^m\llcorner P)\otimes
+                         \sum_{p\in\mathcal P}N_p\,\delta_p,
+\end{equation}
+其中 $\mathcal P$ 有限，$N_p$ 为正整数，且每个 $p$ 与拉格朗日平面 $P$ 的某个定向相容。
+\end{enumerate}
+用 $\eta$ 给 $P$ 定向。对与该定向相容的 $p$ 取光滑 $0\le f\le1$，在 $p$ 附近为一，在 $\mathcal P$ 的其他标记附近为零。在 $z$ 变量上取光滑 $0\le\chi\le1$，在 $D_1$ 上为一，支撑在 $D_2$ 中。则
+\begin{equation}\label{f:noexcess}
+ \lim_i\int_{\pi^{-1}D_1}
+       f(\theta)\chi(z)\,[1-\eta(\tau)]\,d\G_{i,0}=0 .
+\end{equation}
+对与相反定向相容的标记，将 $\eta$ 换成 $-\eta$。
+\end{prop}
+
+在正则值上方，每片对带符号投影的贡献是整数。我们将在逐次缩小的尺度上追踪整数。紧性只用于选定的有曲率估计的切片，对每个固定末切片则在足够小的尺度上使用。
+
+\subsection{对大多数投影点的一致控制}
+固定命题中的 $p,f,\chi$。取光滑非负有界函数 $b(z,\theta)$，使它在 $\{0\}\times\mathcal P$ 附近消失，且在 $|z|\le6$ 中的下列集合上至少为一，
+\[
+     1\le |z|\le 2,\qquad
+     \theta\in\supp f'\ \text{或}\ 0<f(\theta)<1 .
+\]
+可将两个单变量组的光滑截断函数相加，故涉及 $b$ 的测试是乘积测试之和。由局部弱收敛，末时刻 $C_{10,10}$ 上总质量一致有界，$b$ 加权质量趋于零。取 $\eps_i\downarrow0$，使这项加权质量与命题中的时空曲率积分之和至多 $\eps_i^2$。
+
+固定充分大的 $K$。存在集合 $G_i\subset D_1$，使
+\begin{equation}\label{f:good}
+       |D_1\setminus G_i|\le C/K+C\eps_i ,
+\end{equation}
+并使对每个 $y\in G_i$ 及每个 $0<r\le1$，在 $U=D_{5r}(y)\times D_8$ 上有
+\begin{equation}\label{f:goodballs}
+ \mu_{i,0}(U)\le K r^m,\qquad
+ \int_U b\,d\G_{i,0}+
+       \int_{-1}^0\int_U |H_i|^2\,d\mu_{i,s}\,ds\le \eps_i r^m .
+\end{equation}
+事实上，先将这三个测度限制在 $C_{10,10}$，对最后一个沿时间积分，再按 $\pi$ 投影到 $\R^m$。对第一项及另两项之和分别应用有限测度的弱 $(1,1)$ 极大不等式，将 $D_{5r}$ 的体积因子吸收到常数中。下文还会去掉零测集。所有 $o_K(1)$ 估计在固定 $K$ 时趋于零，对 $y\in G_i$ 以及所示尺度一致。
+
+对 $-r^2\le s\le0$ 有
+\begin{equation}\label{f:back}
+  \mu_{i,s}(D_{4r}(y)\times D_7)\le C_K r^m.
+\end{equation}
+为证此式取 $0\le\psi\le1$ 支撑在 $U$ 中，在这个较小的管中等于一，且 $|d\psi|\le C/r$。记 $A=\sup_{-r^2\le s\le0}\mu_{i,s}(\psi^2)$。将 \eqref{f:transportest} 用于 $\psi^2$，在时空中用 Cauchy--Schwarz 得
+\[
+        A\le K r^m + C\sqrt A\,\sqrt{\eps_i r^m}+C\eps_i r^m .
+\]
+这就证明了 \eqref{f:back}，其中用到了 $d(\psi^2)$ 中的因子 $\psi$。
+
+因此对支撑在 $D_{4r}(y)\times D_7$ 且满足 $|\varphi|+r|d\varphi|\le C$ 的光滑空间测试 $\varphi$，以及任何固定的光滑角度函数 $a$，有
+\begin{equation}\label{f:timecost}
+ \big|\G_{i,s}(\varphi a)-\G_{i,s'}(\varphi a)\big|
+       \le C_{K,a}\big(\sqrt{\eps_i}+\eps_i\big) r^m ,
+      \qquad s,s'\in[-r^2,0].
+\end{equation}
+这是积分 \eqref{f:transportest} 并用 \eqref{f:back}、\eqref{f:goodballs} 的结果。特别地，另用一个截断函数可得，在 $D_{3r}(y)\times D_6$ 中以上任一时刻的 $b$ 加权质量都是 $o_K(1)r^m$。在单位尺度上，利用原来的总量界和嵌套的紧柱体，对更大的固定水平底球，例如以零为中心的 $D_3$，有同样估计。
+
+\subsection{每个尺度上的投影整数}
+适当省略 $i$。在满足第一项假设的时刻，用下式定义底空间上的 $n_s$，
+\begin{equation}\label{f:proj}
+      \int \xi(y')\,n_s(y')\,dy'
+       =\int \xi(\pi x)\,f(\theta)\chi(z)\,\eta(\tau)\,d\G_{i,s}.
+\end{equation}
+由可求长集的面积公式得到局部可积的带符号密度。若把权 $f\chi$ 换成 $\mathbf 1_{\{f\chi=1\}}$，由带雅可比符号的同一公式得几乎处处整数值的密度。对每个 $r=2^{-j}$，$j\ge0$，选择
+\begin{equation}\label{f:goodtime}
+ s_r\in[-r^2,-r^2/2],\qquad
+     \int_{D_{3r}(y)\times D_5}|H_i|^2\,d\mu_{i,s_r}
+                  \le C\eps_i r^{m-2},
+\end{equation}
+并使全部切片假设成立。由 \eqref{f:goodballs} 可这样选择。用 $C_{14,14}$ 上的总时空界，$s_1$ 可对所有 $y$ 共同选取。其余尺度上的选择不需要可测性。
+
+在 $D_r(y)$ 中有
+\begin{equation}\label{f:almostint}
+ \int\dist(n_{s_r},\Z)\le o_K(1)r^m,\qquad
+ |Dn_{s_r}|(D_r(y))\le o_K(1)r^{m-1}.
+\end{equation}
+第一项来自与上面整数权的比较，因为其余贡献的 $L^1$ 范数至多是 $b$ 控制的过渡区质量的常数倍。为证第二项，在底球中用余质量至多一的紧支撑 $(m-1)$ 形式 $\zeta$ 测试分布导数。把 \eqref{f:chain} 用于 $\chi\,\pi^*\zeta$。除来自 $d\chi$ 的过渡区项上界 $o_K(1)r^m$ 外，其余至多
+\[
+ C\int_{D_r(y)\times D_2}|H_i|\,d\mu_{i,s_r}
+       \le C_K r^{m/2}(\eps_i r^{m-2})^{1/2}.
+\]
+由 $\pi^*d\zeta=d\pi^*\zeta$ 和 \eqref{f:proj} 可知测试的正是该分布导数。故 \eqref{f:almostint} 成立。
+
+由球上有界变差函数的 $L^1$ Poincaré 不等式，$n_{s_r}$ 与其平均值的 $L^1$ 距离为 $o_K(1)r^m$。由第一项，平均值与某整数的距离为 $o_K(1)$。故对充分大的 $i$，最近整数 $k_r=k_r(i,y)$ 唯一，且
+\begin{equation}\label{f:integer}
+      \int_{D_r(y)}|n_{s_r}-k_r|\le o_K(1)r^m .
+\end{equation}
+
+\subsection{相邻尺度比较}
+固定支撑在 $D_{1/4}$、积分为一的非负光滑测试 $\xi$，令
+\[
+       A(r,s,y)=r^{-m}\int
+                 \xi((y'-y)/r)\,n_s(y')\,dy' .
+\]
+下述事实是关键，也允许与总瞬时曲率很大的末切片比较。
+
+\begin{lem}\label{f:compare}
+固定 $K$ 后，取任意序列 $y_i\in G_i$ 和 $0<r_i\le1$。设 $s_i,s'_i\in[-r_i^2,0]$ 满足切片假设，且在这两个时刻 $\sigma$ 均有
+\begin{equation}\label{f:comparehyp}
+    r_i^{2-m}\int_{D_{r_i}(y_i)\times D_4}
+                      |H_i|^2\,d\mu_{i,\sigma}=o(1).
+\end{equation}
+则 $A(r_i,s_i,y_i)-A(r_i,s'_i,y_i)\to0$。
+\end{lem}
+\begin{proof}
+取变量 $Y=(y'-y_i)/r_i$、$Z=z/r_i$，把长度放大 $1/r_i$ 倍，两份缩放后的质量测度记为 $\lambda_i,\lambda'_i$。在 $D_1\times D_{4/r_i}$ 内，两者总质量由 \eqref{f:back} 知不超过 $C_K$，平均曲率平方积分由 \eqref{f:comparehyp} 知趋于零。后一结论对外部欧氏平均曲率也成立。两种平均曲率之差是环境图像第二基本形式在切平面上的迹，进一步放大后其范数至多 $m r_i\,o(1)$。由 \eqref{f:timecost}，对支撑在此柱体内、角度因子固定光滑且空间 $C^1$ 范数一致有界的乘积测试，两时刻的位置相位测度取值之差为 $o_K(1)$。
+
+先用一个支撑固定而小的光滑截断函数在 $Z$ 方向局部化，允许它作任意平移，只要支撑与 $|Z|<2/r_i$ 相交。两份局部化的定向形式测试
+\[
+        \xi(Y)\chi(r_i Z) f(\theta)\,dY_1\wedge\cdots\wedge dY_m
+\]
+之差对\textbf{所有这些平移一致}趋于零。否则取使结论失败的一列中心，将它们平移至原点。外部欧氏嵌入也以相应图中点为中心。在支撑的固定小邻域上，环境图像趋于线性嵌入。两个整 varifold 的局部质量和一阶变分有界，故由 Allard 紧性 \cite{All,Sim}，取子列后有整 varifold 极限。同时取保留相位和定向平面的测度的弱极限。用光滑收敛的图像坐标识别各拉回。由 \eqref{f:timecost}，两份位置相位边缘测度相同，特别地质量测度相同。这个共同质量测度的可求长性迫使两极限几乎处处有相同的无定向切平面。由极限归一化体积形式和角度可确定该平面的定向。因此两极限测度完全相同。平移后的截断因子 $\chi(r_i Z)$ 再取子列后局部一致收敛。这与所选局部比较失败矛盾。
+
+随竖直范围扩大，平移个数可能无界。为证明可以求和，在 $Z$ 变量上用固定细网格上的光滑单位分解，由同一个函数的平移构成，支撑在半径 $1/8$ 的球中，并且扩大到半径 $1/4$ 后重叠数仍有界。只保留对 $\chi(r_i Z)$ 有贡献的下标。对每个这样的 $j$，令 $U_j$ 为 $D_{1/4}$ 与支撑球的乘积，$U_j^+$ 为 $D_{1/2}$ 与扩大球的乘积。后者位于 $D_1\times D_{4/r_i}$ 中。
+
+若 $m\ge2$，将 Michael--Simon Sobolev 不等式 \cite{MS,Sim} 用于在 $U_j$ 上为一且支撑于 $U_j^+$ 的空间截断函数，得
+\begin{equation}\label{f:ms}
+       \lambda_i(U_j)^{1-1/m}
+           \le C\left(\lambda_i(U_j^+)
+                    +\int_{U_j^+}|\bar H_i|\,d\lambda_i\right) ,
+\end{equation}
+其中 $\bar H_i$ 为欧氏平均曲率。在放大后的图像坐标中，测试的切向梯度一致有界。其在图像上的支撑紧含于图内，故可以在局部向外部欧氏环境延拓。$\lambda'_i$ 也满足同一估计。对任意 $\delta>0$，使 $\lambda_i(U_j),\lambda'_i(U_j)$ 至少一个不小于 $\delta$ 的下标至多有 $C_K/\delta$ 个。对它们求和时使用上面证明的一致比较。对其余下标，在 \eqref{f:ms} 两边乘以 $\lambda_i(U_j)^{1/m}\le\delta^{1/m}$ 再求和。由重叠数有界、质量界和 Cauchy--Schwarz，在两个时刻各自得到这部分总质量至多 $C_K\delta^{1/m}$。乘一个固定常数就控制了其余全部测试的绝对贡献。在 $i\to\infty$ 后令 $\delta\downarrow0$。
+
+若 $m=1$，对充分大的 $i$，每个质量为正的 $U_j$ 都已要求 $U_j^+$ 中有固定正下界的质量。事实上，在 $U_j$ 中选密度至少一的点，取以它为中心、半径为固定小量 $R$ 的外部欧氏球，使球与局部图像的交落在 $U_j^+$ 内。由一维一阶变分不等式，
+\[
+     2\le \lambda_i(B_R)/R+\int_{B_R}|\bar H_i|\,d\lambda_i .
+\]
+必要时取邻近的正则半径。此式来自径向单调性不等式的积分，误差由下式控制，
+\[
+\int_0^R s^{-2}\int_{B_s}|x-x_0|\,|\bar H_i|\,d\lambda_i\,ds\le\int_{B_R}|\bar H_i|\,d\lambda_i .
+\]
+最后一项一致趋于零。由重叠数有界知有正质量的下标数有界。这样所有维数上都可求和，引理得证。
+\end{proof}
+
+\begin{proof}[命题 \ref{f:end} 的证明]
+在共同时间 $s_1$，带符号密度在 $L^1(D_2)$ 中趋于常数 $N_p$。事实上，单位尺度估计给出与 \eqref{f:rootmass} 相同的位置相位局部弱极限。$s_1$ 时的曲率积分小，故引理 \ref{f:compare} 中的局部紧性论证确定其定向极限。用整体单位尺度上界，\eqref{f:almostint} 对 $D_2$ 的变差估计趋于零。由 Poincaré 不等式并用一个积分非零的光滑函数测试，得所称 $L^1$ 收敛。因此当 $i$ 足够大时，对所有 $y\in G_i$ 同时有 $k_1=N_p$。
+
+将引理 \ref{f:compare} 用于 $s_r,s_{r/2}$。因 $3r/2>r$，由 \eqref{f:goodtime} 在两个管上的估计可得 \eqref{f:comparehyp}。所以
+\[
+             |A(r,s_r,y)-A(r,s_{r/2},y)|=o_K(1)
+\]
+对 $y\in G_i$ 和所有二进尺度 $r\le1$ 一致成立。否则会得到违反该引理的一列。由 $\xi$ 的支撑及 \eqref{f:integer}，两个平均值与 $k_r,k_{r/2}$ 分别相差 $o_K(1)$。故对充分大的 $i$，两整数之差的绝对值小于一。因此
+\begin{equation}\label{f:constant}
+             k_r=N_p\quad\text{在每一个二进尺度上成立}.
+\end{equation}
+这里无需对无穷多尺度上的误差求和。
+
+对每个固定的 $i$ 去掉如下零测集，即 $y$ 不是 $n_0$ 的 Lebesgue 点，或末切片的投影测度 $\pi_\#(\mathbf1_{C_{4,4}} |H_i|^2\mu_{i,0})$ 在 $y$ 有无穷上 $m$ 维密度的点集。于是
+\[
+ A(r,0,y)\longrightarrow n_0(y),\qquad
+     r^{2-m}\int_{D_r(y)\times D_4}|H_i|^2\,d\mu_{i,0}\longrightarrow0
+                       \quad (r\downarrow0).
+\]
+第二式只是在有界密度上乘 $r^2$。两式均不要求对 $i$ 一致。给定任意一列剩下的 $y_i\in G_i$，取足够小的二进尺度 $r_i$，使这两项误差各自至多为 $1/i$。对 $0,s_{r_i}$ 应用引理 \ref{f:compare}，结合 \eqref{f:integer} 和 \eqref{f:constant}，由同样的序列论证得去掉上述零测集后
+\[
+                 n_0(y)=N_p+o_K(1)\quad\text{在 }G_i\text{ 上成立}.
+\]
+
+最后，正测度 $\sigma_i=\pi_\#(f\chi\,\G_{i,0})$ 由 \eqref{f:rootmass} 满足 $\sigma_i(D_1)\to N_p|D_1|$。因 $\eta$ 的余质量至多 $1+o(1)$，在 $D_1$ 上有 $|n_0|\,dy\le(1+o(1))\sigma_i$。$G_i$ 上的质量至少为 $N_p|G_i|-o_K(1)$。故 $\sigma_i(D_1\setminus G_i)\le C'/K+o_K(1)$，尽管最初对舍弃集只有 Lebesgue 测度估计。先令 $i\to\infty$ 再令 $K\to\infty$，得 $\int_{D_1} n_0\,dy$ 趋于 $N_p|D_1|$。从 $\sigma_i(D_1)$ 中减去即得 \eqref{f:noexcess}。将投影定向反转得到另一情形。
+\end{proof}

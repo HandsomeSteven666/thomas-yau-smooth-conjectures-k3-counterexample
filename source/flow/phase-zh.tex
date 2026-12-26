@@ -1,0 +1,47 @@
+\section{相位切片与小质量填补}\label{f:phase}
+在光滑定向拉格朗日子流形上用到的恒等式为
+\begin{equation}\label{f:h}
+    H=J\nabla\theta,\qquad
+    \partial_t\theta=\Delta\theta .
+\end{equation}
+第二式采用平均曲率流的法向参数化。两式均适用于局部提升。事实上，对 $\omega|_L=0$ 求导，知切向正交归一标架中的张量 $\langle A(e_i,e_j),Je_k\rangle$ 全对称。沿切向微分 $\Omega(e_1,\ldots,e_m)$ 的相位，由 $\nabla\Omega=0$ 得 $\nabla_i\theta=\langle H,Je_i\rangle$。法向速度为 $H$ 时，相位的时间导数为 $\sum_i\langle\nabla_{e_i}H,Je_i\rangle=\Delta\theta$。实体积元的变化不影响相位。
+
+\subsection{所需的切片性质}
+记 \eqref{f:state} 中测度 $\G$ 的空间边缘测度为 $\mu$。对角度的有界 Borel 函数 $f$ 置
+\[
+ T^f(\eta)=\int f(\theta)\,\eta_x(\tau)\,d\G,\qquad T=T^1,
+       \qquad T_B=T^{\mathbf 1_B}.
+\]
+对定向浸入拉格朗日，$T_B$ 为整数可求长流，$\M(T_B)\le\G\{\theta\in B\}$，且 $T$ 闭。对光滑 $f$，
+\begin{equation}\label{f:chain}
+  |\partial T^f(\zeta)|\ \le\
+       \int |\zeta(x)|_*\,|f'(\theta)|\, |H(x)|\,d\G .
+\end{equation}
+其中 $|\cdot|_*$ 表示余质量。由 Stokes 公式，左端为源上 $-f'(\theta)d\theta\wedge i^*\zeta$ 积分的绝对值。可逐片理解 $|H|$。在光滑浸入的两片以正测度重合处，平均曲率几乎处处一致，因为在重合集的几乎所有密度点，图像函数到二阶的导数一致。无定向切平面也有同样性质。
+
+下文还会对有整重数的可求长数据直接用 \eqref{f:chain}。这里要求对\textbf{所有}光滑 $f$ 都有估计。仅对某个选定的相位提升给出弱导数恒等式，未必能推出此条件。
+
+\begin{lem}\label{f:cut}
+设 $\G$ 如上，$T$ 闭，每个 Borel 相位带的 $T_B$ 均为整数可求长流，满足 \eqref{f:chain} 且 $E=\int |H|\,d\G<\infty$。则在角度实轴或圆周上存在非负函数 $P$，满足 $\int P\le E$，并有共同的满测度切值集，使端点取自其中的每个区间 $B=(a,b)$ 满足
+\[
+      T_B\ \text{为整流},\qquad
+      \M(\partial T_B)\le P(a)+P(b).
+\]
+可使每个切值所在的水平集的 $\G$ 质量均为零。在圆周上取长度小于 $2\pi$ 的有向区间。
+\end{lem}
+\begin{proof}
+把 $|H|\,d\G$ 按角度推前，取其绝对连续部分的密度为 $P$。在几乎每个端点，用固定的非负光滑逼近恒等核对推前测度作磨光，所得值趋于该处的 $P$。这是测度微分定理，奇异部分几乎处处密度为零。再去掉角度质量测度至多可数个原子。用此核磨光 $\mathbf1_B$，其导数为核移至两个端点之差。应用 \eqref{f:chain}，左端用控制收敛取极限，得到边界质量上界。整数可求长流的边界若有局部有限质量则也是整数可求长流 \cite{Fed,Sim}。
+\end{proof}
+
+\begin{lem}\label{f:fill}
+若 $m\ge2$，令 $q=m/(m-1)$。质量 $D$ 充分小的整 $(m-1)$ 维闭流在 $X$ 中是某整 $m$ 维流 $R$ 的边界，$\M(R)\le C D^q$。若 $m=1$，质量小于一的整零维流为零。
+\end{lem}
+\begin{proof}
+将 $X$ 等距嵌入欧氏空间，固定在较小管状邻域上有界 Lipschitz 常数的回缩。当 $D>0$ 时，取网格边长 $\ell=K D^{1/(m-1)}$，对闭流用 Federer--Fleming 变形定理 \cite{FF,Fed}。变形后的整数立方闭链质量至多 $C_0D$。连接两者的同伦流质量至多 $C_0\ell D$，支撑到原支撑的距离至多 $C_0\ell$。取 $K^{m-1}>C_0$。非零网格闭链至少含一个质量为 $\ell^{m-1}$ 的整面，因此网格闭链为零。$D$ 充分小时同伦流在管状邻域内，投回即得。$D=0$ 和 $m=1$ 显然。
+\end{proof}
+
+对整 $m$ 维闭流 $S$ 置 $Z(S)=S(\Omega)$。集合
+\begin{equation}\label{f:finite}
+ \pZ=\{Z(S):\partial S=0,\ S\text{ 为整流},\ \M(S)\le V+1\}
+\end{equation}
+有限。取 $m$ 次整上同调模挠后的基的光滑闭代表。它们的配对是整数，上界由固定的余质量界乘 $V+1$ 给出，且决定实同调类。即使整个 $H_m(X;\Z)$ 的周期稠密，这一论证仍成立。这里只需有限性，不要求环境几何变化时有一致正下界。

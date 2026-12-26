@@ -1,0 +1,65 @@
+\section{Blow-ups through the terminal slice}\label{f:cone}
+For a finite time $T$ and a smooth \emph{graded} flow on $[0,T)$, consider any $x\in X$, including points where \eqref{f:energyatpoint} has not been proved. Dilate by $\rho_i^{-1}\to\infty$ around $x$, with rescaled time $s=(t-T)/\rho_i^2$ and masses divided by $\rho_i^m$. Use the embedding as before, and identify the limiting ambient plane with $T_xX$. At $s=0$ dilate the trace given by Theorem~\ref{f:finiteflow}. All convergences in this section are local in space. Let $\lambda_{i,s}$ be the rescaled position-angle measures. The negative-time decomposition below is the conclusion of Neves \cite[Theorem A]{N} in the present setting. We give the details needed to treat the endpoint and to track the oriented planes.
+
+\begin{thm}\label{f:conethm}
+After taking a subsequence there are finitely many integral special Lagrangian cones $C_p$ with distinct real angles $p$, including multiplicities. Write
+\[
+  \lambda^-=\sum_p\|C_p\|\otimes\delta_p,\qquad
+  \mu^-=\sum_p\|C_p\|,\qquad C=\sum_p C_p .
+\]
+An empty sum is allowed. Then the following hold.
+\begin{enumerate}
+\item On compact subintervals of $s<0$ the joint measures converge to $\sum_p\G(C_p,p)$, even along arbitrary varying times in those subintervals. The angles and the density at the vertex of each angle's cone are independent of the sequence of dilations.
+\item Suppose $\lambda_{i,0}\rightharpoonup\lambda^0$ with spatial marginal $\mu^0$, passing to a further subsequence. There is a positive locally finite measure $Q$ on position and angle such that
+\begin{align}
+    \lambda^- -\lambda^0 &=(1+\partial_\theta^2)Q,\label{f:loss}\\
+    \|C\|\le\mu^0&\le\mu^-,\qquad
+    (\pr_X)_\# Q=\mu^--\mu^0\le\mu^--\|C\| . \label{f:lossmass}
+\end{align}
+The projection here is to the spatial variable in the dilated chart. $Q$ is the limit of the angle-labeled integrals of squared curvature in rescaled time $[-1,0)$, concentrated in time at $s=0$. The ordinary currents of the dilated terminal traces converge weakly to $C$.
+\item If $\|C\|=\mu^-$, the joint convergence holds on every compact subinterval of $s\le0$, including $s=0$. The spacetime integral of squared curvature tends to zero on all bounded cylinders up to time zero. This condition holds if there is no pair of limiting angles differing by an odd multiple of $\pi$, in particular for an almost calibrated flow with angles in a fixed real interval of length less than $\pi$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Write $\rho$ for the backwards kernel based at $(x,T)$ in the embedding. The heat equation and integration by parts on the smooth source give, with $W,F$ as in Corollary~\ref{f:support}, for every smooth function $a$ of angle,
+\begin{equation}\label{f:anggauss}
+ \frac{d}{dt}\int \rho\,a(\theta)\,d\mu_t
+    =-\int \rho\big[a(\theta)(|W|^2+\langle W,F\rangle)
+                       +a''(\theta)|H|^2\big]\,d\mu_t .
+\end{equation}
+Indeed the material derivative of $a(\theta)$ is $\Delta_L a-a''|H|^2$. The integrated Laplacian transfers to the kernel, giving the stated weighted version of the same divergence computation. Taking $a=1$ and $a(\theta)=\theta^2$ successively, the uniform kernel bound, bounded grading, and $|F|\le B$ give
+\[
+         \int_{T/2}^T\int \rho\,(|W|^2+|H|^2)\,d\mu_t\,dt<\infty.
+\]
+Thus every integral in the left side of \eqref{f:anggauss} has a limit as $t\uparrow T$, meaning the integral itself, before differentiation. After dilation the kernel is bounded below on each compact spatial set over compact negative time intervals. Hence in the rescaled variables
+\[
+        \int_{-b}^{-a}\int_{B_R}\big(|H_i|^2+
+                 |y^\perp|^2\big)\,d\mu_{i,s}\,ds\longrightarrow0
+         \qquad (0<a<b<\infty).
+\]
+Here $y$ is the dilated position vector, and we used $W_i=\bar H_i+y^\perp/(-2s)$ and $|\bar H_i-H_i|\le\rho_i B$. Local masses are uniformly bounded by \eqref{f:upper}.
+
+\smallskip\noindent
+\textbf{The negative-time limit.}
+Choose times in $[-2,-1]$ with the two integrals on spatial balls tending to zero on every fixed ball, by averaging and a diagonal choice of balls increasing sufficiently slowly. Extract a joint limit there. Its position-angle marginal is the common limit at every negative time, uniformly on compact negative time intervals by \eqref{f:transportest}. The unoriented varifold limit at the chosen times is stationary and integral by Allard compactness. It has $y^\perp=0$ almost everywhere. We verify the finite decomposition explicitly.
+
+For the chosen slices the coarea perimeters of phase levels tend to zero in $L^1$ of the level on every compact ball by Cauchy--Schwarz and $|\nabla\theta|=|H|$. Pass to a subsequence with pointwise convergence for almost every level simultaneously on a countable exhaustion. Choose a countable dense collection of such regular levels avoiding all atoms of the limiting angle measure on the exhaustion. Include levels outside the fixed angle range. For each interval between levels in this collection the restricted varifolds converge to the corresponding restriction of the joint limit after forgetting angles and orientations. Their local first variations tend to zero by the curvature and boundary estimates on the smooth source. Thus the restrictions are stationary integral varifolds, again by Allard compactness, with $y^\perp=0$ almost everywhere. They are cones. Indeed testing first variation by $u(y)y$ gives $\int (m u+y\cdot\nabla u)=0$, which integrates to homogeneity of the weight. Rectifiability then gives conical invariance of the varifold.
+
+
+Each nonzero restricted cone has mass at least $|D_1|$ in $B_1$. For instance apply stationary monotonicity at a density point of multiplicity at least one and let the ball radius tend to infinity, using homogeneity about zero. The number of disjoint level intervals with nonzero limiting mass is therefore bounded. This forces the limit to have finite angle support. Isolate each angle $p$ by an interval as above. Its orientation on the integral limit is uniquely determined, since the planes are Lagrangian and $\Omega_x(\tau)=e^{\ii p}$. Its current is closed because the cut boundaries tend locally to zero. It is the calibrated cone $C_p$. Formula \eqref{f:anggauss} and the Gaussian tail estimate from \eqref{f:upper} show that the measure on angles weighted by the cone densities at zero is independent of the dilations. In fact the normalized Gaussian integral of a conical measure is exactly its density at zero.
+
+To see joint convergence also at varying negative times, take any subsequential joint limit there. Its marginal is $\lambda^-$. At a typical spatial point of this rectifiable marginal repeat the tangent and diagonal proof in Section~\ref{f:limit}. The second dilations by factors $1/r_k$ use spatial balls of radius $O(r_k)$ and backward intervals of length $r_k^2$ in the first dilations. For each fixed $r_k$ the energy there can be made less than $r_k^m/k$ by going far enough in the subsequence, since the times stay in a compact subinterval below zero. The chart assumptions persist under this second dilation. Proposition~\ref{f:end} gives the claimed joint convergence, including when oppositely oriented cones overlap.
+
+\smallskip\noindent
+\textbf{Energy at the last time.}
+For compact spatial sets in rescaled coordinates, the energy on $[-b,0)$ is uniformly bounded for each fixed $b$. Apply \eqref{f:area} with a squared cutoff, absorb half the curvature term by Cauchy--Schwarz and use the local mass bounds. Take a subsequential weak limit of $|H_i|^2\,d\G_{i,s}\,ds$ on $[-1,0]$ retaining position and angle, with no atom added at the endpoint before passage to the limit. This gives $Q\otimes\delta_{s=0}$ by the negative-time estimate. For fixed compact spatial support one has
+\[
+     \lim_i\int_{-1}^0\int |H_i|\,d\mu_{i,s}\,ds=0
+\]
+on that support. Indeed the integral over $[-1,-\delta]$ tends to zero, and the rest is $O(\sqrt\delta)$ by Cauchy--Schwarz and the uniform energy bound. Passing to the limit in \eqref{f:heat} gives \eqref{f:loss} on product tests, with both sides supported in a common compact range of angles. Setting the angle test equal to one gives the projection formula and the upper mass bound. The current changes by $o(1)$ on every smooth compactly supported form by the spacetime trace estimate tested against its exterior derivative, using the same vanishing $L^1$ integral. This gives convergence of ordinary currents and the remaining mass inequality. The measure $Q$ is unique for fixed $\lambda^-,\lambda^0$, since a compactly supported distribution solving $u''+u=0$ on the real angle line is zero, applied after testing in space. Thus no further extraction is needed for $Q$ once these two limits are fixed.
+
+Finally if $\|C\|=\mu^-$, \eqref{f:lossmass} gives $Q=0$ for every possible terminal subsequential limit. Thus there is vanishing energy on every compact cylinder up to zero, also on $[-b,0]$ by the same bounds. The transport comparison gives the marginal $\lambda^-$ at arbitrary varying times through zero. All such current limits are $C$ by the tested trace estimate. Equality in the mass bound determines the orientation, and the labeled marginal is already fixed. This proves joint convergence. Opposite orientations on a common rectifiable tangent would necessarily have angles differing by an odd multiple of $\pi$, proving the sufficient condition.
+\end{proof}
+
+As a consequence, in the almost calibrated case the Gaussian density equals the ordinary spatial density of $\mu_T$ at \emph{every} $x$. Indeed each subsequence of dilations has a further subsequence with the conical terminal limit above, and the cone has zero mass on the unit sphere and normalized mass $\Theta(x,T)$ in the unit ball. In this case the images also converge in Hausdorff distance to $\supp\mu_T$. Every limit of image points has $\Theta(x,T)\ge1$ by the proof of Corollary~\ref{f:support}, hence belongs to $\supp\mu_T$. The reverse inclusion follows by weak convergence. These conclusions do not give uniqueness of the cones themselves at every point.

@@ -1,0 +1,63 @@
+\noindent{\color{accent}\sffamily\small GEOMETRIC ANALYSIS\enspace / \enspace CALIBRATED GEOMETRY}\par
+\vspace{6pt}
+\noindent{\sffamily\bfseries\LARGE A volume inequality and convergence of\\[2pt] Lagrangian mean curvature flows}\par
+\titleline
+\noindent\textbf{Abstract.}
+For compact oriented immersed Lagrangians of bounded volume in a fixed closed Calabi--Yau manifold, we bound the distance of the volume to a finite set by a power strictly greater than one of the total absolute mean curvature. In complex dimension $m$ the exponent is $2m/(2m-1)$. The argument cuts by phase, fills the boundaries and uses the periods of cycles of bounded mass. Any such Lagrangian mean curvature flow already defined for all positive time has finite integrated $L^2$ speed. We prove convergence to a finite sum of special Lagrangian integral cycles, with the phases and oriented planes retained. A comparison of integer projection degrees on successive scales treats a possible overlap of opposite orientations at times of large instantaneous curvature. At a finite singular time we construct a unique trace of integer labeled sheets and bound the curvature energy that can concentrate between a backward tangent cone and the terminal trace. The result concerns convergence. It does not construct the surgeries or the Fukaya objects required for an existence theorem.
+
+\section{Two global estimates and the limiting cycles}\label{f:intro}
+Fix a closed Calabi--Yau $m$-fold $(X,g,J,\omega,\Omega)$, $m\ge1$, with $\Omega$ parallel and normalized so that on any oriented Lagrangian unit simple $m$-vector $\tau$,
+\[
+           \Omega(\tau)=e^{\ii\theta}.
+\]
+Use the mean curvature vector $H$ given by the trace of the second fundamental form. By an immersion we mean a smooth immersion of a compact oriented manifold without boundary, possibly disconnected. Volume and all norms on it count the sheets separately. Write $v$ for its volume, $E=\|H\|_{L^1}$ and $h=\|H\|_{L^2}$.
+
+\begin{thm}[Volume inequality]\label{f:main}
+For each $V>0$ there are a finite set $\V\subset[0,\infty)$ containing $0$ and a constant $C$ depending only on $X$ with the specified geometry and on $V$ such that every Lagrangian immersion of volume $v\le V$ satisfies
+\begin{equation}\label{f:ineq}
+        \dist(v,\V)\ \le\ C E^{\,2m/(2m-1)} .
+\end{equation}
+The set can be taken to consist of finite sums of absolute periods of integral $m$-cycles of mass at most $V+1$, with a uniform bound on the number of terms. Neither an angle bound nor a restriction on topology is required.
+\end{thm}
+
+We use the integral flat norm $\bF$ on $X$. Let $T_t$ be the integration current of an immersion $i_t$. In the graded case $\theta$ is a real lift of the angle. Without a grading take angles in $\R/2\pi\Z$. To specify the topology of convergence, let $\G_t$ be the measure defined by
+\begin{equation}\label{f:state}
+ \G_t(F)=\int F\big(i_t(u),\theta_t(u),\tau_t(u)\big)\,\dvol_t(u)
+\end{equation}
+for continuous tests on positions, angles and oriented unit tangent $m$-vectors. In a graded flow the lift is transported continuously. For an integral cycle calibrated by $\re(e^{-\ii p}\Omega)$ write $\G(S,p)$ for its corresponding measure with angle $p$.
+
+\begin{thm}[Length and convergence]\label{f:flow}
+Let $i_t$, $0\le t<T$, be a smooth Lagrangian mean curvature flow as above, $v(0)\le V$. Its speed satisfies
+\begin{equation}\label{f:length}
+        \int_0^T h(t)\,dt\le C(X,V).
+\end{equation}
+If $T=\infty$, write $v_\infty=\lim v(t)$, $e(t)=v(t)-v_\infty$. Then $v_\infty\in\V$. There are distinct angles $p_1,\ldots,p_N$ and nonzero integral cycles $S_j$ calibrated by $\re(e^{-\ii p_j}\Omega)$ such that, as $t\to\infty$ through \emph{all} times,
+\begin{align}
+     \G_t &\ \rightharpoonup\ \sum_{j=1}^N\G(S_j,p_j),&
+     v_\infty &=\sum_j\M(S_j), \label{f:joint}\\
+     T_t &\ \longrightarrow\ \sum_{j=1}^N S_j
+                    \quad\text{in flat norm}. \label{f:ordinary}
+\end{align}
+The sum is nonempty for a nonempty immortal smooth flow. In the graded case the list can be ordered by strictly decreasing real angles. It and the cycles are unique after equal angles have been combined. Oppositely oriented coincident sheets are retained in \eqref{f:joint}.
+
+For sufficiently large $t$ one has
+\begin{align}
+   \int_t^\infty h(s)\,ds+\bF\Big(T_t-\sum_j S_j\Big)
+                &\le C e(t)^{1/(2m)},\label{f:tail}\\
+   e(t)&=\begin{cases}
+       O(t^{-m/(m-1)})&m\ge2,\\
+       O(\exp(-ct))&m=1
+    \end{cases} \qquad(c>0).\label{f:rate}
+\end{align}
+The same upper bound as in \eqref{f:tail}, with a test-dependent constant, holds for the error in a smooth test of position and phase. We give no rate for tests of the plane variable.
+\end{thm}
+
+\subsection{Relation to the conjectures}
+Joyce \cite[Conjecture 3.34]{J} asks for a long-time evolution with finitely many exceptional times, brane data, compatibility with stability, and a limit in graded currents. Theorem~\ref{f:flow} proves the geometric convergence assertion once a final smooth interval extending to infinity has been constructed. It applies in every dimension and to immersed final intervals. Section~\ref{f:extensions} gives a version for singular evolutions and checks one concrete class of ends. There is no appeal to a stability condition, an identification in a Fukaya category, a choice of destabilizing triangles, a bound on the second fundamental form, or a smooth limiting representative.
+
+The angle estimate and the compactness of phase slices are related to Neves \cite[Proposition 5.1]{N}, who obtains a local subsequential special Lagrangian decomposition under a small curvature hypothesis. We use a global finite set of periods and a quantitative estimate on the distribution tails of phase. The local isoperimetric step can be compared with Li \cite[Proposition 5.11]{Li}. The convergence claim for existing flows here is different from constructing a weak evolution for arbitrary initial cycles. In particular we use the boundary identity for functions of phase in Section~\ref{f:phase}, and do not use a general existence or splitting assertion for weak Maslov-zero varifolds.
+
+For constructions of long-time evolutions under circle symmetry see Lotay--Oliveira \cite{LO}. For neck pinches of surfaces see Székelyhidi \cite{Sz}. Section~\ref{f:finiteend} constructs the trace at each fixed finite time, using the exact area equation and phase transport. Compare the result of Liu--Workman \cite[Theorem B]{LW} on densities for general Brakke flows, whose almost-everywhere quantifier uses the canonical spacetime measure. Section~\ref{f:cone} starts with the negative-time structure of Neves \cite[Theorem A]{N} and relates concentration of energy at the terminal slice to cancellation of orientations.
+
+\subsection{Proof outline}
+A short band of phases cut out by two small level sets gives an almost closed integral current. Filling the boundary changes its period by a superlinear power of the boundary mass. Among bounded-mass cycles only finitely many periods occur. Thus the filled period of each such band can be forced onto a single ray or to zero. Applying this observation to one-sided tails yields \eqref{f:ineq}. Integration of the resulting scalar differential inequality gives finite length and convergence of the position-angle measures. For arbitrary large times the mean curvature need not be small at the chosen time. Sections~\ref{f:projection} and \ref{f:limit} recover the full oriented tangent information in that case.

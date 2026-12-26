@@ -1,0 +1,67 @@
+\section{体积的有限候选集}\label{f:estimate}
+先在角度圆周上工作。取有限个不同中心，包含 $\pZ$ 中全部非零数的辐角。必要时加入辅助点，使相邻中心的角距离小于 $\pi/3$。在各间隙预留闭的中间三分之一作为切值范围。对每个中心 $p$，按两侧切值范围允许的最宽闭区间记为 $J_p$。它不含其他中心，且在局部实提升下严格位于 $p-\pi/3$ 和 $p+\pi/3$ 之间。
+
+由引理 \ref{f:cut}，可在每个预留范围内取一个好切值 $u$，使 $P(u)\le C_0 E$，其中 $C_0$ 由有限列表决定。由此得到围绕各中心的相位带 $B_p=(u_-,u_+)$。切值所在的水平集质量为零。对有界实提升，将周期列表重复足够多次使整个角度范围严格位于分割内部，同一论证仍适用，此时常数可依赖给定有界区间。证明 \eqref{f:ineq} 只需圆周情形。
+
+\begin{lem}\label{f:ray}
+存在只依赖于 $X,V$ 及上述列表的 $d>0$，使得对任何有好端点的子区间 $A\subset B_p$，若 $D=\M(\partial T_A)\le d$，则存在质量至多 $V+1$ 的整闭流 $S=T_A+R$ 满足
+\[
+       Z(S)\in e^{\ii p}[0,\infty),\qquad
+       \M(R)\le C D^q\quad(m\ge2).
+\]
+若 $m=1$，取 $R=0$。这里允许采用 $B_p$ 本身的端点。
+\end{lem}
+\begin{proof}
+由引理 \ref{f:fill} 填补 $-\partial T_A$。周期
+\[
+       T_A(\Omega)=\int_{\theta\in A} e^{\ii\theta}\,d\G
+\]
+落在 $J_p$ 张成的闭凸扇形中。有限集 $\pZ$ 在射线 $e^{\ii p}[0,\infty)$ 之外的点全不在这个扇形中。若有这样的点，其到扇形的距离有正的最小值。取 $d$ 充分小，使填补质量不超过一且周期改变量小于全部这些距离，对有限个扇形同时成立。这里用到 $|R(\Omega)|\le\M(R)$，即实单位单向量上的余质量界，也可由复行列式不等式得到。由 \eqref{f:finite} 即证。
+\end{proof}
+
+\begin{prop}[相位带内的二阶矩]\label{f:moment}
+当 $E$ 充分小时，
+\begin{equation}\label{f:second}
+       \int_{\theta\in B_p}|\theta-p|^2\,d\G
+                    \le C E^{2m/(2m-1)} .
+\end{equation}
+\end{prop}
+\begin{proof}
+对 $0<t<u_+-p$，写 $A_t=(p+t,u_+)$，$b(t)=\G\{\theta\in A_t\}$。若 $m\ge2$，则几乎处处有
+\begin{equation}\label{f:taillevel}
+        t\,b(t)\ \le\ C\big(P(p+t)+E\big)^q .
+\end{equation}
+事实上，若 $D=\M(\partial T_{A_t})\le d$，由引理 \ref{f:ray} 和固定的角宽界得
+\[
+  c\,t\,b(t)\le\int_{\theta\in A_t}\sin(\theta-p)\,d\G
+             =-\im(e^{-\ii p}R(\Omega))\le C D^q .
+\]
+引理 \ref{f:cut} 给出 $D\le P(p+t)+C_0 E$。若 $D>d$，利用 $t\,b(t)\le\pi V$ 并增大常数也得到 \eqref{f:taillevel}。
+
+对 \eqref{f:taillevel} 开 $q$ 次根，从 $t/2$ 积到 $t$。由 $b$ 的单调性及 $\int P\le E$ 得
+\[
+        t^{1+1/q} b(t)^{1/q}\le C E,\qquad
+        b(t)\le\min\{V,C E^q t^{-q-1}\}.
+\]
+当 $E>0$ 时，把 $b$ 在相位带外延拓为零，将 $2t b(t)$ 的积分在 $r=E^{q/(q+1)}$ 处分开。由分层积分，
+\[
+  \int_{\theta\in B_p}(\theta-p)_+^2\,d\G
+       \le Vr^2+C E^q\int_r^\infty t^{-q}\,dt
+       \le C' E^{2q/(q+1)}.
+\]
+$E=0$ 时尾部质量为零。下侧尾部把正弦反号即可。因 $2q/(q+1)=2m/(2m-1)$，这就证明了 $m\ge2$ 时的 \eqref{f:second}。
+
+对 $m=1$，取 $E$ 足够小使 $C_0E<1/3$。只要 $t>6E$，就有好切值 $p+s$ 满足 $s\in(t/2,t)$，$P(p+s)<1/3$。由整数性 $\partial T_{A_s}=0$。引理 \ref{f:ray} 和 $A_s$ 上 $\sin(\theta-p)$ 严格为正迫使 $b(s)=0$，故 $b(t)=0$。下侧相同，得到指数为二的 \eqref{f:second}。
+\end{proof}
+
+\begin{proof}[定理 \ref{f:main} 的证明]
+对充分小的 $E$，将引理 \ref{f:ray} 用于每个完整相位带，得到 $S_p=T_{B_p}+R_p$。写 $\gamma=2m/(2m-1)$，则
+\begin{align}
+  \left|\G\{\theta\in B_p\}-|Z(S_p)|\right|
+  &\le \int_{\theta\in B_p}(1-\cos(\theta-p))\,d\G+\M(R_p)
+       \le C E^\gamma . \label{f:massband}
+\end{align}
+这里 $m\ge2$ 时 $q>\gamma$，$m=1$ 时无需填补。取 $\V$ 为 $\pZ$ 中数的模长按角度圆周上中心个数相加所得各和，允许含零。求和即得结论。若 $E$ 高于固定小阈值，利用 $v\le V$ 和 $0\in\V$ 增大常数即可。证明只用了整重数的各片和 \eqref{f:chain}，所以也适用于引理 \ref{f:cut} 中具有给定拉格朗日相位的可求长数据。
+\end{proof}
+
+有一条推论无需引入任何演化。若与 $[\omega]$ 作帽积后为零的全部中维整类的周期均为零，则对 $v\le V$ 有 $v\le C E^\gamma$。事实上，当 $E\to0$ 时，完整相位带填补所得闭流与所有 $\omega\wedge\zeta$ 的配对均趋于零，其中 $\zeta$ 是闭 $(m-2)$ 形式。这是因为未填补的部分拉格朗日。由实同调类的有限性，对充分小的 $E$，这些配对必须严格为零，只需检验有限组基。复维一时帽积条件自动满足。因此 \eqref{f:massband} 中相关周期全部为零。

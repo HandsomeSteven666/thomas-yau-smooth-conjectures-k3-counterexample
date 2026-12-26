@@ -1,0 +1,175 @@
+\section{Projection degrees at an end time}\label{f:projection}
+We give a local result with a proof independent of the volume inequality. The variable $i$ indexes a sequence of flows in coordinates. For $m$-balls in $\R^m$ write $D_s(y)$, with $D_s=D_s(0)$. Work in
+\[
+       C_{16,16}=D_{16}\times D_{16},
+       \quad x=(y,z),\quad \pi(y,z)=y,\quad
+       P=\R^m\times\{0\},\quad \eta=dy_1\wedge\cdots\wedge dy_m .
+\]
+The metrics $g_i$ tend smoothly to the Euclidean metric and the normalized forms $\Omega_i$ to a constant form on compact subsets. We work in charts isometrically embedded into a fixed Euclidean space as graphs tending in $C^2$ to the linear inclusion. In the application this is obtained from a fixed smooth isometric embedding of $X$ by dilation. In particular the second fundamental forms of the ambient charts tend to zero. Only interior tests are used.
+
+\begin{prop}[End-time comparison]\label{f:end}
+For $-1\le s\le0$ suppose we have measures of graded or circle-labeled integral Lagrangian sheets in these charts, with all labels in a common compact set. Assume the following.
+\begin{enumerate}
+\item At almost every time and at $s=0$ the spatial varifold is integral, with first variation $-H_i\,\mu_{i,s}$ in the chart, $H_i$ locally square integrable at that time, and \eqref{f:chain} holds on the chart. All the phase sheets are counted with their integer multiplicities.
+\item For compactly supported spatial tests times smooth angle functions the integrals are absolutely continuous with \eqref{f:transportest} almost everywhere, uniformly in $i$. Assume
+\[
+        \int_{-1}^0\int_{C_{14,14}}|H_i|^2\,d\mu_{i,s}\,ds\longrightarrow0 .
+\]
+\item At time zero the position-angle measures converge locally weakly to
+\begin{equation}\label{f:rootmass}
+       (\HH^m\llcorner P)\otimes
+                         \sum_{p\in\mathcal P}N_p\,\delta_p,
+\end{equation}
+where $\mathcal P$ is finite, $N_p$ are positive integers, and every $p$ is compatible with an orientation of the Lagrangian plane $P$.
+\end{enumerate}
+Orient $P$ by $\eta$. For $p$ compatible with this orientation choose $0\le f\le1$ smooth, equal to one near $p$ and zero near all other labels in $\mathcal P$. Let $0\le\chi\le1$ be smooth, one on $D_1$ and supported in $D_2$ in the $z$ variable. Then
+\begin{equation}\label{f:noexcess}
+ \lim_i\int_{\pi^{-1}D_1}
+       f(\theta)\chi(z)\,[1-\eta(\tau)]\,d\G_{i,0}=0 .
+\end{equation}
+For a label of the opposite orientation replace $\eta$ by $-\eta$.
+\end{prop}
+
+The signed projection of a sheet over a regular value contributes an integer. We will keep track of this integer at successively smaller scales. A compactness argument will be used only at slices chosen with a curvature estimate, including a sufficiently small scale for the fixed end slice.
+
+\subsection{Control over most projection points}
+Fix $p,f,\chi$ as in the proposition. Let $b(z,\theta)$ be a smooth nonnegative bounded function vanishing near $\{0\}\times\mathcal P$ and at least one on the following sets in $|z|\le6$:
+\[
+     1\le |z|\le 2,\qquad
+     \theta\in\supp f'\ \text{or}\ 0<f(\theta)<1 .
+\]
+We can take the sum of two smooth cutoffs in the separate variables. In what follows a test with $b$ is a sum of product tests. The total mass on $C_{10,10}$ at the end time is uniformly bounded by the local weak convergence. The $b$-weighted mass there tends to zero. Choose $\eps_i\downarrow0$ such that this latter mass and the spacetime curvature integral in the proposition together are at most $\eps_i^2$.
+
+Fix $K$ large. There are sets $G_i\subset D_1$ with
+\begin{equation}\label{f:good}
+       |D_1\setminus G_i|\le C/K+C\eps_i
+\end{equation}
+such that, for every $y\in G_i$ and every $0<r\le1$, on $U=D_{5r}(y)\times D_8$ one has
+\begin{equation}\label{f:goodballs}
+ \mu_{i,0}(U)\le K r^m,\qquad
+ \int_U b\,d\G_{i,0}+
+       \int_{-1}^0\int_U |H_i|^2\,d\mu_{i,s}\,ds\le \eps_i r^m .
+\end{equation}
+Indeed, restrict the three measures to $C_{10,10}$, integrate the last over time and project to $\R^m$ by $\pi$. Apply the weak $(1,1)$ maximal inequality for finite measures to the first and the sum of the other two, absorbing the volume factor of $D_{5r}$ in the constants. We discard additional null sets below. All $o_K(1)$ estimates will tend to zero for fixed $K$, uniformly in $y\in G_i$ and the indicated scales.
+
+For $-r^2\le s\le0$ we have
+\begin{equation}\label{f:back}
+  \mu_{i,s}(D_{4r}(y)\times D_7)\le C_K r^m.
+\end{equation}
+To see this take $0\le\psi\le1$ supported in $U$, one on this smaller tube and $|d\psi|\le C/r$. Put $A=\sup_{-r^2\le s\le0}\mu_{i,s}(\psi^2)$. Applying \eqref{f:transportest} to $\psi^2$ and using Cauchy--Schwarz in spacetime gives
+\[
+        A\le K r^m + C\sqrt A\,\sqrt{\eps_i r^m}+C\eps_i r^m .
+\]
+This proves \eqref{f:back}. It uses the factor $\psi$ in $d(\psi^2)$.
+
+Consequently for a bounded smooth spatial test $\varphi$ supported in $D_{4r}(y)\times D_7$, with $|\varphi|+r|d\varphi|\le C$, and any fixed smooth angle function $a$, we have
+\begin{equation}\label{f:timecost}
+ \big|\G_{i,s}(\varphi a)-\G_{i,s'}(\varphi a)\big|
+       \le C_{K,a}\big(\sqrt{\eps_i}+\eps_i\big) r^m ,
+      \qquad s,s'\in[-r^2,0].
+\end{equation}
+This follows by integrating \eqref{f:transportest}, using \eqref{f:back} and \eqref{f:goodballs}. In particular on $D_{3r}(y)\times D_6$ the $b$-weighted mass at any of these times is $o_K(1)r^m$, by another cutoff. The same estimates with a fixed larger horizontal base, say $D_3$ about zero, hold at unit scale by using the original total bounds and nested compact cylinders.
+
+\subsection{A projected integer at each scale}
+Suppress $i$ where convenient. At a time satisfying the first hypothesis define $n_s$ on the base by
+\begin{equation}\label{f:proj}
+      \int \xi(y')\,n_s(y')\,dy'
+       =\int \xi(\pi x)\,f(\theta)\chi(z)\,\eta(\tau)\,d\G_{i,s}.
+\end{equation}
+The area formula on rectifiable sets gives a locally integrable signed density. With weight $\mathbf 1_{\{f\chi=1\}}$ in place of $f\chi$ it is integer valued almost everywhere, by the same formula including signs of the Jacobian. For each $r=2^{-j}$, $j\ge0$, choose
+\begin{equation}\label{f:goodtime}
+ s_r\in[-r^2,-r^2/2],\qquad
+     \int_{D_{3r}(y)\times D_5}|H_i|^2\,d\mu_{i,s_r}
+                  \le C\eps_i r^{m-2}
+\end{equation}
+with all the slice hypotheses in force. This is possible by \eqref{f:goodballs}. The time $s_1$ can be common to all $y$, using the global spacetime bound on $C_{14,14}$. No measurability of choices for other $r$ is needed.
+
+On $D_r(y)$ we claim
+\begin{equation}\label{f:almostint}
+ \int\dist(n_{s_r},\Z)\le o_K(1)r^m,\qquad
+ |Dn_{s_r}|(D_r(y))\le o_K(1)r^{m-1}.
+\end{equation}
+The first assertion follows by comparison with the integer weight above, since the remaining contributions are bounded in $L^1$ by a constant times the transition mass controlled by $b$. For the second, test the distributional derivative by an $(m-1)$-form $\zeta$ of comass at most one on the base, compactly supported in the ball. Apply \eqref{f:chain} to $\chi\,\pi^*\zeta$. Besides the term from $d\chi$ on the collar, bounded by $o_K(1)r^m$, we obtain at most
+\[
+ C\int_{D_r(y)\times D_2}|H_i|\,d\mu_{i,s_r}
+       \le C_K r^{m/2}(\eps_i r^{m-2})^{1/2}.
+\]
+The identification of the derivative with this test follows from $\pi^*d\zeta=d\pi^*\zeta$ and \eqref{f:proj}. Thus \eqref{f:almostint} holds.
+
+The $L^1$ Poincaré inequality for functions of bounded variation on a ball shows that $n_{s_r}$ is within $o_K(1)r^m$ in $L^1$ of its average. By the first inequality the average has distance $o_K(1)$ to an integer. For sufficiently large $i$ there is therefore a uniquely determined nearest integer $k_r=k_r(i,y)$ with
+\begin{equation}\label{f:integer}
+      \int_{D_r(y)}|n_{s_r}-k_r|\le o_K(1)r^m.
+\end{equation}
+
+\subsection{Comparison at neighboring scales}
+Fix a nonnegative smooth test $\xi$ supported in $D_{1/4}$ of integral one. Put
+\[
+       A(r,s,y)=r^{-m}\int
+                 \xi((y'-y)/r)\,n_s(y')\,dy' .
+\]
+The following fact is central. It also permits comparison with a terminal slice whose total instantaneous curvature may be large.
+
+\begin{lem}\label{f:compare}
+For fixed $K$ take any sequence $y_i\in G_i$, $0<r_i\le1$. Let $s_i,s'_i\in[-r_i^2,0]$ be times with the slice hypotheses and, at both times $\sigma$,
+\begin{equation}\label{f:comparehyp}
+    r_i^{2-m}\int_{D_{r_i}(y_i)\times D_4}
+                      |H_i|^2\,d\mu_{i,\sigma}=o(1).
+\end{equation}
+Then $A(r_i,s_i,y_i)-A(r_i,s'_i,y_i)\to0$.
+\end{lem}
+\begin{proof}
+Use the variables $Y=(y'-y_i)/r_i$, $Z=z/r_i$, rescale lengths by $1/r_i$, and denote the two rescaled weight measures by $\lambda_i,\lambda'_i$. In $D_1\times D_{4/r_i}$ their total masses are bounded by $C_K$ by \eqref{f:back}, and their total squared mean curvatures go to zero by \eqref{f:comparehyp}. This last assertion also holds for the ambient Euclidean mean curvatures. Indeed they differ by the trace on the plane of the second fundamental form of the ambient chart, which after this rescaling is bounded by $m r_i\,o(1)$. The measures in position and angle at the two times differ by $o_K(1)$ on product tests with fixed smooth angle factor and uniformly bounded spatial $C^1$ norm supported in this cylinder, by \eqref{f:timecost}.
+
+First localize in $Z$ by a fixed smooth bump of small fixed support, allowing arbitrary translations meeting $|Z|<2/r_i$. The difference of the two localized tests of the oriented form
+\[
+        \xi(Y)\chi(r_i Z) f(\theta)\,dY_1\wedge\cdots\wedge dY_m
+\]
+tends to zero \emph{uniformly over these translations}. Otherwise translate to a sequence of offending centers. Recenter also in the Euclidean embedding at the corresponding chart points. On any fixed smaller neighborhood of these supports the ambient graphs tend to a linear inclusion. The two integral varifolds have bounded local mass and first variation, so after passing to a subsequence they have integral varifold limits by Allard compactness \cite{All,Sim}. Extract also weak limits of the measures retaining angles and oriented planes. Pullbacks are identified in the converging smooth graph charts. The two position-angle marginals agree by \eqref{f:timecost}. In particular the two weight measures agree. Rectifiability of this common weight forces the same unoriented tangent plane almost everywhere for both limits. The limiting normalized volume form and the angle determine the orientation on this plane. Thus the entire limiting measures agree. The translated cutoffs $\chi(r_i Z)$ converge locally uniformly on a further subsequence. The asserted failure of the localized comparison is impossible.
+
+There may be unboundedly many translations in the expanding vertical region. To justify summation use a smooth partition of unity in $Z$ on a fixed fine grid, consisting of translates of one bump with supports in balls of radius $1/8$ and bounded overlap even when enlarged to radius $1/4$. Keep only indices contributing to $\chi(r_i Z)$. For each such index $j$ let $U_j$ be the product of $D_{1/4}$ and the support ball, and $U_j^+$ the product of $D_{1/2}$ and the enlarged ball. These enlarged sets lie in $D_1\times D_{4/r_i}$.
+
+For $m\ge2$ the Michael--Simon Sobolev inequality \cite{MS,Sim} applied to a spatial cutoff equal to one on $U_j$ and supported in $U_j^+$ gives
+\begin{equation}\label{f:ms}
+       \lambda_i(U_j)^{1-1/m}
+           \le C\left(\lambda_i(U_j^+)
+                    +\int_{U_j^+}|\bar H_i|\,d\lambda_i\right) ,
+\end{equation}
+where $\bar H_i$ is Euclidean mean curvature. The test has uniformly bounded tangential gradient in the rescaled graph chart. It may be extended to the Euclidean ambient space locally, since its support on the chart is compactly contained there. The same estimate holds for $\lambda'_i$. For any $\delta>0$ at most $C_K/\delta$ indices have one of $\lambda_i(U_j),\lambda'_i(U_j)$ at least $\delta$. For these, sum the uniform comparison just proved. For all other indices multiply \eqref{f:ms} by $\lambda_i(U_j)^{1/m}\le\delta^{1/m}$ and sum. Bounded overlap, the mass bound and Cauchy--Schwarz show that these terms have total mass at most $C_K\delta^{1/m}$, for each of the two times. This bounds the absolute contribution of all the remaining tests up to a fixed factor. Let $\delta\downarrow0$ after taking the limit in $i$.
+
+For $m=1$ each occupied $U_j$ already requires at least a fixed positive mass in $U_j^+$ for all large $i$. Indeed choose a point of density at least one there in $U_j$, and a Euclidean ball of fixed small radius $R$ about it contained in the enlarged chart region $U_j^+$ on the graph. The one-dimensional first variation inequality gives
+\[
+     2\le \lambda_i(B_R)/R+\int_{B_R}|\bar H_i|\,d\lambda_i .
+\]
+One can take a nearby regular radius if needed. This follows by integrating the radial monotonicity inequality: the error is bounded by
+$\int_0^R s^{-2}\int_{B_s}|x-x_0|\,|\bar H_i|\,d\lambda_i\,ds\le\int_{B_R}|\bar H_i|\,d\lambda_i$.
+The last integral tends uniformly to zero. Bounded overlap now bounds the number of occupied indices. Thus the summation is valid in all dimensions, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{f:end}]
+At the common time $s_1$, the signed densities converge in $L^1(D_2)$ to the constant $N_p$. To see this, the estimates for the unit scale give the same local weak limit \eqref{f:rootmass} of position-angle measures there. The local compactness argument in Lemma~\ref{f:compare} identifies their oriented limits since the curvature is small at $s_1$. The variation estimate in \eqref{f:almostint} on $D_2$ tends to zero by the global unit-scale bounds. Poincaré and testing against one smooth function of nonzero integral give the claimed $L^1$ convergence. Thus $k_1=N_p$ uniformly for $y\in G_i$ once $i$ is large.
+
+Apply Lemma~\ref{f:compare} to $s_r,s_{r/2}$. Condition \eqref{f:comparehyp} follows from \eqref{f:goodtime} on both tubes since $3r/2>r$. Therefore
+\[
+             |A(r,s_r,y)-A(r,s_{r/2},y)|=o_K(1)
+\]
+uniformly in $y\in G_i$ and all dyadic $r\le1$. Indeed any failure would give a contradicting sequence in that lemma. The two averages differ from $k_r,k_{r/2}$ respectively by $o_K(1)$ by \eqref{f:integer}, using the support of $\xi$. For large $i$ the difference of these integers has absolute value less than one. Hence
+\begin{equation}\label{f:constant}
+             k_r=N_p\quad\text{at every dyadic scale}.
+\end{equation}
+In particular no infinite series of scale errors is being estimated.
+
+For each fixed $i$ discard the null sets where $y$ is not a Lebesgue point of $n_0$ or the projected end-time measure $\pi_\#(\mathbf1_{C_{4,4}} |H_i|^2\mu_{i,0})$ has infinite upper $m$-density. Then
+\[
+ A(r,0,y)\longrightarrow n_0(y),\qquad
+     r^{2-m}\int_{D_r(y)\times D_4}|H_i|^2\,d\mu_{i,0}\longrightarrow0
+                       \quad (r\downarrow0).
+\]
+The second conclusion just multiplies a bounded density by $r^2$. These statements need no uniformity in $i$. Given any sequence of remaining $y_i\in G_i$, choose a sufficiently small dyadic $r_i$ that the two errors are at most $1/i$ there. Lemma~\ref{f:compare} applied to $0,s_{r_i}$, together with \eqref{f:integer} and \eqref{f:constant}, yields
+\[
+                 n_0(y)=N_p+o_K(1)\quad\text{on }G_i
+\]
+outside the discarded null sets, by the same sequential argument.
+
+Finally $\sigma_i=\pi_\#(f\chi\,\G_{i,0})$ is a positive measure with
+$\sigma_i(D_1)\to N_p|D_1|$ by \eqref{f:rootmass}. Since the comass of $\eta$ is at most $1+o(1)$, $|n_0|\,dy\le(1+o(1))\sigma_i$ on $D_1$. The mass on $G_i$ is at least $N_p|G_i|-o_K(1)$. Thus $\sigma_i(D_1\setminus G_i)\le C'/K+o_K(1)$, even though we started with only a Lebesgue measure estimate for the discarded set. It follows that $\int_{D_1} n_0\,dy$ tends to $N_p|D_1|$ by first taking $i\to\infty$ and then $K\to\infty$. Subtract from $\sigma_i(D_1)$ to obtain \eqref{f:noexcess}. Reversing the projection orientation gives the other case.
+\end{proof}

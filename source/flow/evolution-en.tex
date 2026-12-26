@@ -1,0 +1,61 @@
+\section{Finite length, cycles and phase measures}\label{f:evol}
+In this section the smooth flow is parametrized by normal velocity $H$. In particular
+\[
+        \partial_t\dvol_t=-|H|^2\dvol_t,\qquad
+        v'(t)=-h(t)^2 .
+\]
+For a grading the heat equation and maximum principle keep the angles in a fixed compact interval. The computations on the angle circle are the same, with periodic functions. Set
+\[
+       \alpha=1-\frac{1}{2m},\qquad d(s)=\dist(s,\V) .
+\]
+By Cauchy--Schwarz and Theorem~\ref{f:main},
+\begin{equation}\label{f:grad}
+       d(v)^\alpha\le C E \le C\sqrt v\,h.
+\end{equation}
+Since $\alpha<1$ and $\V$ is finite, $d^{-\alpha}$ is integrable on $[0,V]$.
+
+\begin{proof}[Length and rates in Theorem~\ref{f:flow}]
+On $d(v)>0$, \eqref{f:grad} gives $h\le C\sqrt V\,(-v')d(v)^{-\alpha}$. On the finitely many level sets $v\in\V$ the derivative $v'$ and $h$ vanish almost everywhere. Integrating by the change of variable for a monotone absolutely continuous function yields
+\[
+        \int_s^t h(\tau)\,d\tau
+         \ \le\ C\sqrt V\int_{v(t)}^{v(s)}d(u)^{-\alpha}\,du .
+\]
+Equivalently one can first truncate the singular integrand in the change of variable and then use monotone convergence. This proves \eqref{f:length}.
+
+For infinite time a sequence with $h\to0$ exists since $\int_0^\infty h^2\le V$. Hence $v_\infty\in\V$. Eventually $d(v)=e$, and integration gives $\int_t^\infty h\le C e(t)^{1-\alpha}$. Also $e'\le-c e^{2\alpha}$. When $m=1$ this is the exponential estimate. When $m>1$ integrate $(e^{1-2\alpha})'\ge c(2\alpha-1)$ while $e>0$, giving \eqref{f:rate}. If $e$ reaches zero it stays zero. Should $v_\infty=0$ with $v$ still positive, retain $\sqrt v$ in \eqref{f:grad}. Then $v'\le-c v^{2\alpha-1}=-c v^{1-1/m}$, forcing zero volume in finite further time. A nonempty smooth immersion cannot have zero volume.
+\end{proof}
+
+For $s<t$ the spacetime trace of the immersion in $X$ is an integral $(m+1)$-current with boundary $T_t-T_s$ and mass at most $\int_s^t E(\tau)\,d\tau$. Consequently
+\begin{equation}\label{f:trace}
+      \bF(T_t-T_s)\le\sqrt V\int_s^t h(\tau)\,d\tau.
+\end{equation}
+Along a sequence with $h\to0$ apply Proposition~\ref{f:small}. This identifies the ordinary current limit, proves flat convergence through all times by \eqref{f:trace}, and gives the remaining term in \eqref{f:tail}.
+
+\begin{lem}\label{f:transport}
+For a smooth spatial function $u$ and smooth angle function $a$,
+\begin{align}
+ \frac{d}{dt}\int u a(\theta)\,d\mu_t
+   =\int\left(
+        a\,du(H)-a'\langle\nabla_{L_t}u,\nabla_{L_t}\theta\rangle
+                    -u(a+a'')|H|^2\right)\,d\mu_t . \label{f:heat}
+\end{align}
+Here and below integration with angles means integration on sheets, or equivalently with respect to $\G_t$. In particular,
+\begin{equation}\label{f:transportest}
+ \left|\frac{d}{dt}\G_t(u a)\right|
+       \le C_a\int\big(|du|\,|H|+|u|\,|H|^2\big)\,d\mu_t .
+\end{equation}
+\end{lem}
+\begin{proof}
+Differentiate under the integral, use \eqref{f:h} and integrate $u a'\Delta\theta$ by parts. On the circle $d\theta$ is globally defined and the derivatives of $a$ are periodic, which suffices. The same computation for a smooth joint function $F(x,\theta)$ replaces $a\,du$ by $d_x F$, $a'\nabla u$ by the tangential projection of $\nabla_x\partial_\theta F$, and $u(a+a'')$ by $F+\partial_\theta^2F$.
+\end{proof}
+
+By \eqref{f:length} and $\int_t^\infty h^2=e(t)$, the position-angle measures have a unique weak limit, with the asserted estimate for smooth tests. The limit has the form
+\begin{equation}\label{f:marginal}
+       \lambda=\sum_{j=1}^N \|S_j\|\otimes\delta_{p_j}
+\end{equation}
+by Proposition~\ref{f:small}. A fixed phase together with the weight measure of a calibrated integral cycle determines that cycle uniquely. Indeed rectifiability determines its unoriented tangent almost everywhere, and the phase determines the orientation on that tangent. Thus the labeled cycles in \eqref{f:marginal} do not depend on the chosen sequence.
+
+\input{flow/cost-en}
+
+\subsection{Why one more step is needed}
+If the mass of the ordinary current limit equals $v_\infty$, disintegration and equality in the triangle inequality already give joint convergence. This includes the case of a fixed phase interval of length strictly less than $\pi$. In general opposite orientations with different labels can occur at one position. Their sum as a current may lose mass. Moreover, \eqref{f:length} does not bound $h(t)$ separately at arbitrary times. We next prove a local comparison that uses only the small \emph{spacetime} energy and finite curvature at the individual end slices.

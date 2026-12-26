@@ -1,0 +1,36 @@
+\section{Identification for arbitrary times}\label{f:limit}
+\begin{proof}[Completion of the proof of Theorem~\ref{f:flow}]
+Let $t_i\to\infty$ be arbitrary and extract a weak limit $\nu$ of $\G_{t_i}$. Compactness follows from the angle range and the volume bound. The position-angle marginal is \eqref{f:marginal}. Write $\lambda_X=\sum_j\|S_j\|$ and disintegrate $\nu$ over $\lambda_X$. The tangent of $\lambda_X$ exists almost everywhere and its density is integer valued. At almost every position $x$ all the cycles contributing positive density there have the same unoriented tangent plane $P_x$. This follows from rectifiability of their union and differentiation on that union. Their orientations are determined on $P_x$ by their labels.
+
+Here is the precise use of a tangent measure. Embed $X$ isometrically in a Euclidean space, choose coordinates by orthogonal projection to $T_xX$, and trivialize the tangent variables by the embedding. At $\lambda_X$-almost every $x$, for dilations by $1/\rho$ about $x$ with mass divided by $\rho^m$, the limit of $\nu$ in these variables is
+\begin{equation}\label{f:tan}
+      (\HH^m\llcorner P_x)\otimes \sigma_x .
+\end{equation}
+Here $\sigma_x$ is the conditional probability on labels and oriented planes multiplied by the density of $\lambda_X$ at $x$. To check this, apply differentiation to the conditional integrals of a countable uniformly dense family of continuous functions on the compact label and plane space. The spatial factor follows from the tangent measure theorem for rectifiable measures. Approximation on compact sets gives \eqref{f:tan}. Its angle marginal has weights equal to the integer densities of the $\|S_j\|$ at $x$.
+
+Fix such a point and let $\rho_k\downarrow0$. For each fixed $\rho_k$ pass far enough along $t_i$ that at the end time the rescaled measures approximate the rescaling of $\nu$ on the first $k$ tests of a countable dense family of compactly supported tests in the chart, with error at most $1/k$. Include spatial cutoffs bounding the masses on smaller compact sets. We may also require
+\[
+       \rho_k^{-m}\int_{t_i-\rho_k^2}^{t_i} h(s)^2\,ds
+                          \le 1/k ,
+\]
+since the total energy tail tends to zero. Choose the indices strictly increasing. Rescale the metric by $\rho_k^{-2}$, the volume form $\Omega$ by $\rho_k^{-m}$ and time by $\rho_k^{-2}$, translating these end times to zero. The angle is unchanged. The last display is a bound on the rescaled spacetime energy because mean curvature scales in norm by $\rho_k$ and $ds$ scales by $\rho_k^{-2}$. The phase boundary estimate \eqref{f:chain} and transport estimate \eqref{f:transportest} have the same form under these dilations. The chart graphs satisfy the hypotheses in Section~\ref{f:projection}.
+
+The endpoint joint limit of this diagonal sequence is \eqref{f:tan}. Take $P=P_x$ and apply Proposition~\ref{f:end} to each label of positive density at $x$, using the corresponding orientation. It follows for each label that the oriented unit $m$-vector has pairing one with its Euclidean oriented projection form almost surely. The only such vector is the orientation of $P_x$ selected by that label. Thus $\nu=\sum_j\G(S_j,p_j)$. Every converging subsequence gives this same measure, proving \eqref{f:joint}.
+\end{proof}
+
+\begin{cor}[Support of a smooth immortal flow]\label{f:support}
+For a nonempty smooth flow as in Theorem~\ref{f:flow}, the compact images converge in Hausdorff distance to $\bigcup_j\supp S_j$.
+\end{cor}
+\begin{proof}
+Weak convergence of the weight measures gives one inclusion in the limit, by positivity on every open ball centered in the limiting support and compactness. For the other, use the fixed Euclidean isometric embedding. The Euclidean normal velocity equals the Euclidean mean curvature plus a normal field bounded by a constant $B$ from the embedding. The backwards heat kernel centered at $a$ and time $t$ is
+\[
+     \rho(x,s)=(4\pi(t-s))^{-m/2}
+               \exp\big(-|x-a|^2/(4(t-s))\big),\qquad s<t .
+\]
+For completeness, the derivative of $\int\rho\,d\mu_s$ is the integral against $\rho\,d\mu_s$ of $-|W|^2-\langle W,F\rangle$, where $W=\bar H+(x-a)^\perp/(2(t-s))$, $\bar H$ is Euclidean mean curvature and $F$ the extra velocity. This follows by differentiating the kernel and the volume element, integrating the tangential divergence of $\rho(x-a)^T/(2(t-s))$, as in Huisken's formula \cite{Hui}. The expression is at most $B^2/4$. If $a$ lies on the image at time $t$, the limiting Gaussian integral from below is at least one by smoothness of a local sheet. Consequently for fixed $r>0$, $r^2<t$,
+\[
+    1\le e^{B^2r^2/4}(4\pi r^2)^{-m/2}
+                   \int \exp(-|x-a|^2/(4r^2))\,d\mu_{t-r^2}.
+\]
+If image points at times tending to infinity converged to a point off the limiting support, first pass to that limit for fixed $r$, then let $r\downarrow0$. The right side tends to zero, a contradiction. The two ambient distances induce the same uniform topology on the compact $X$.
+\end{proof}

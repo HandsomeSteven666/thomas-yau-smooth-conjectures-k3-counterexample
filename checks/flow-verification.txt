@@ -1,0 +1,6 @@
+m=1..500: tail exponents, length, extinction, parabolic scaling, BV powers OK
+opposite pair: Green kernel identity at 401 Fourier modes OK
+both languages: 16 numbered results, 66 labels, 14 cited entries OK
+arXiv 19 queries, 238 distinct versioned IDs
+GitHub 46 queries, 191 links, 166 distinct
+other service probes 22 including blocked or non-search responses

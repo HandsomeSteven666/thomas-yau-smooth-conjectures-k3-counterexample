@@ -1,0 +1,31 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\newcommand{\hdr}{Volume and Lagrangian mean curvature flow}
+\newcommand{\ftr}{Research manuscript\quad 26 December 2026\quad ·\quad Not peer reviewed}
+\input{flow/preamble}
+\hypersetup{pdftitle={A volume inequality and convergence of Lagrangian mean curvature flows}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-13pt plus -2pt minus -1pt}{6pt}{\large\sffamily\bfseries\color{deepblue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-10pt plus -2pt minus -1pt}{4pt}{\normalsize\sffamily\bfseries\color{accent}}}
+\makeatother
+\setlength{\parindent}{1.3em}
+\linespread{1.03}
+\begin{document}
+\input{flow/statement-en}
+\input{flow/phase-en}
+\input{flow/estimate-en}
+\input{flow/compactness-en}
+\input{flow/evolution-en}
+\input{flow/projection-en}
+\input{flow/limit-en}
+\input{flow/extensions-en}
+\input{flow/finite-en}
+\input{flow/cone-en}
+\clearpage
+\input{flow/references}
+\end{document}

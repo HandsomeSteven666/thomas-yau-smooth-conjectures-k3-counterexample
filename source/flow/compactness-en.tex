@@ -1,0 +1,26 @@
+\section{Compactness at small total mean curvature}\label{f:compact}
+We give the argument for measures of integer Lagrangian sheets with their stated phases. The hypotheses are those of Lemma~\ref{f:cut}. In particular all smooth immersions are included.
+
+\begin{prop}\label{f:small}
+Suppose $v_i\le V$, $E_i\to0$. Use either circle-valued angles or real angles in a fixed compact interval. After passage to a subsequence the measures $\G_i$ converge to a finite sum of $\G(S_p,p)$ with $S_p$ special Lagrangian integral cycles. The total limiting mass is the sum of the masses of these cycles. The ordinary currents converge in flat norm to their sum.
+\end{prop}
+\begin{proof}
+Use the finite list and cuts of Section~\ref{f:estimate}, repeating it on a bounded interval when working with real angles. For each center $p$, extract a joint weak limit $\G^p$ of the restrictions to its bands, whose endpoints may vary with $i$. There are finitely many restrictions, with no omitted mass. The compactness of the ambient position, angle and plane variables ensures existence of a common subsequence. By \eqref{f:second} the angle in $\G^p$ is $p$ almost everywhere.
+
+For this center the band currents have mass at most $V$ and boundary mass at most $2C_0E_i$. Federer--Fleming compactness gives, on a further common subsequence, flat limits $S_p$ which are integral cycles. Testing smooth forms identifies $S_p$ with the barycenter current of $\G^p$. Write $\lambda^p$ for its spatial marginal. For $\alpha_p=\re(e^{-\ii p}\Omega)$ and nonnegative smooth $u$ we have
+\[
+       S_p(u\alpha_p)=\int u\,d\lambda^p,\qquad
+       \|S_p\|\le\lambda^p.
+\]
+Comass at most one implies equality of measures, with $S_p$ calibrated. The equality also gives the full orientation assertion: at $\lambda^p$-almost every point a probability measure on unit $m$-vectors has as its mean the unit orientation vector of $S_p$. Its mean squared distance from that vector is zero. Hence $\G^p=\G(S_p,p)$, with both sides zero for a band of vanishing limiting mass. This proves the proposition.
+\end{proof}
+
+\begin{cor}\label{f:class}
+For a fixed $V$, the integral classes of closed oriented Lagrangian immersions of volume at most $V$ and sufficiently small $E$ are sums of classes of special Lagrangian integral cycles. The assertion includes torsion in the homology group. In particular, for any class not so expressible there is a positive lower bound on $E$ among its representatives with $v\le V$.
+\end{cor}
+\begin{proof}
+If this failed, take a sequence outside the indicated set with $E_i\to0$. Apply Proposition~\ref{f:small}. Flat convergence of integral cycles on the compact manifold implies eventual equality of integral homology classes. Indeed a small integral flat difference is a boundary plus a small integral cycle, which itself bounds by the small filling lemma in dimension $m+1$. Integral current homology agrees with integral singular homology on a smooth manifold \cite{FF,Fed}. This is a contradiction.
+\end{proof}
+
+\subsection{A geometric distinction}
+The fact that some immersion exists in a homology class does not supply the small-$E$ sequence in Corollary~\ref{f:class}. Nor does an arbitrary stationary singular Lagrangian need to satisfy \eqref{f:chain}. Applying \eqref{f:chain} when $H=0$ forces all phase slices at almost all cuts to be cycles, a substantial restriction on possible junctions.
