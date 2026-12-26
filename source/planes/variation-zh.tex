@@ -1,0 +1,66 @@
+\section{两个方向的度量变分}\label{p:variation}
+\begin{proof}[定理 \ref{p:main} 的证明]
+由命题 \ref{p:mass} 有 $E\ge0$。先忽略定向。取基 $e_1,\ldots,e_m,b_1,\ldots,b_m$。记其代数对偶基为 $\xi_i,\eta_j$，故 $\xi_i$ 在整个第二平面上为零，$\eta_j$ 在第一平面上为零。对 $i\ne j$ 考虑内积
+\[
+       g_t=g+t(\xi_i\otimes\eta_j+\eta_j\otimes\xi_i).
+\]
+两平面上的度量均未改变。下面会选取坐标轴的符号，这只改变变分的正负号。对 $h=a A_0+\epsilon b B_0$，我们将证明
+\begin{align}
+ \|h\|_{\M,g_t}&=M_0 &&(D_\epsilon>\pi), \label{p:strict}\\
+ \|h\|_{\M,g_t}&\ge M_0-C M_0 t^4 &&(D_\epsilon=\pi), \label{p:four}
+\end{align}
+对充分小的正负 $t$ 均成立。
+
+为证 \eqref{p:strict}，可以选取对应带符号奇异值的角度使其经排列后接近原角度。事实上交叉 Gram 矩阵为 $\diag(\cos\alpha_1,\ldots,\cos\alpha_m)+t E_{ij}$，其中 $E_{ij}$ 只在第 $i$ 行第 $j$ 列有一项 $1$。其行列式不变。奇异值连续变化。若行列式非零，则按原符号和行列式选定符号及顺序，使所取数值在零处连续。若行列式为零，则始终有零奇异值，所对应的零方向允许调整定向。两种情形下都能使两侧的正交换基保定向，因为同时反转两侧的同一基向量会同时反转两个行列式。所得带符号对角项严格介于 $-1$ 和 $1$ 之间。新第二基的各法向分量相互垂直，归一化后即得 $g_t$ 的 \eqref{p:axes}。于是 \eqref{p:D} 中的有限最小值仍严格大于 $\pi$，从而证明 \eqref{p:strict}。
+
+为证 \eqref{p:four}，先按某一极小集合翻转坐标，再将角度记成 $\alpha_i$。在这些坐标下有 $h=a A_0-b B_0$，且 $\sum_i\alpha_i=\pi$。记 $c_k=\cos\alpha_k$。此时关键不等式为
+\[
+                     c_i+c_j>0,
+\]
+因为 $m\ge3$ 及横截性给出 $\alpha_i+\alpha_j<\pi$。只对 $i,j$ 块作保定向正交换基。将其带符号奇异值 $d_i,d_j$ 分别标记在 $c_i,c_j$ 附近，可以使得
+\[
+ d_i+d_j=\sqrt{(c_i+c_j)^2+t^2},\qquad
+ d_i d_j=c_i c_j,\qquad |d_i-d_j|=\sqrt{(c_i-c_j)^2+t^2}.
+\]
+这由行列式和矩阵范数平方得到，其中和取正。一个奇异值为零或 $c_i=c_j$ 时也成立。特别地，
+\[
+       \arccos d_i+\arccos d_j
+                =\alpha_i+\alpha_j+O(t^2).
+\]
+当 $c_i,c_j$ 不同时每个数只变化 $O(t^2)$。相同时两者各变化 $O(|t|)$，但由和的公式知线性项相消至二阶。
+
+因而在扰动后的正交归一坐标中取复乘积形式，得到质量下界 $|a-b\exp(\ii(\pi+O(t^2)))|$。取其实部即证 \eqref{p:four}。这些度量变分无须保持原来的复结构或辛结构。所有测试均在同一个外幂中进行。
+
+对 $g$ 单位简单向量 $P$ 置 $u=\xi_i|_P$，$v=\eta_j|_P$，用限制度量把它们看成向量。其 $g_t$ 体积为
+\[
+    J_t(P)=\sqrt{\det(1+t(u v^{\mathsf T}+v u^{\mathsf T}))}
+          =\sqrt{(1+t\langle u,v\rangle)^2-t^2|u|^2|v|^2}.
+\]
+当 $|t|$ 小时两个数 $1\pm t\langle u,v\rangle$ 一致位于 $1/2$ 与 $3/2$ 之间。将根式与这个仿射式之差有理化，得到
+\[
+                     J_t(P)+J_{-t}(P)
+                         \le 2-c t^2 |u|^2 |v|^2,
+\]
+其中 $c$ 为某个正的数值常数。另一方面，三角不等式给出 $\int J_t\,\dd\mu\ge\|h\|_{\M,g_t}$。严格情形固定一个充分小的正 $t$，等号情形在 \eqref{p:four} 中用正负两种符号。得到
+\[
+  \int_G |\xi_i|_P^2\,|\eta_j|_P^2\,\dd\mu(P)
+     \le
+     \begin{cases}
+              C E & D_\epsilon>\pi,\\
+              C(E/t^2+M_0t^2) & D_\epsilon=\pi ,
+     \end{cases}
+\]
+其中 $|\xi_i|_P$ 表示限制后的范数。在第二行中取 $t^2=\sqrt{E/M_0}$，超过小的固定常数时改取该常数，$E=0$ 时令 $t\to0$。$M_0=0$ 时直接取固定常数。
+
+将被积函数对 $i\ne j$ 求和能控制到 $\{\pm A_0,\pm B_0\}$ 的距离平方。在 $A_0$ 或 $-A_0$ 附近，所有 $|\xi_i|_P$ 均有正下界，故此和控制 $\sum_j|\eta_j|_P^2$。以 $\eta_j$ 为分量的线性映射的核是第一平面，因此后一个和控制到该平面的主角正弦平方之和，从而控制所述距离平方。第二平面附近同理。在这些邻域以外，所述和不可能为零。否则若两类限制都有非零者，则非零者只能有同一个下标。两个余向量在 $m\ge3$ 时不能张成 $P^*$。再用紧性便得到所需的界。
+
+最后取 $A_0,\epsilon B_0$ 的一个共同校准 $\Phi$。则 $\int(1-\Phi(P))\,\dd\mu=E$。在两个定向不符的平面的充分小邻域内，此被积函数至少为一。加上这一估计就证明 \eqref{p:rigidity}。取等时支撑及向量积分给出所述系数。
+\end{proof}
+
+若只有一个平面，定向估计更简单。若 $\int P\,\dd\mu=aA_0$ 且 $a\ge0$，则
+\begin{equation}\label{p:pure}
+        \int |P-A_0|^2\,\dd\mu=2(\mu(G)-a).
+\end{equation}
+以上证明适用于平面测度，未对其支撑要求微分关系。
+
+即使对平面测度，维数条件也是必要的。在二维，$e_1\wedge e_2+f_1\wedge f_2$ 的质量为二，由两个对偶面积形式之和校准。对任一 $0<\gamma<\pi/2$，将两个标架换成 $(\cos\gamma\, e_i+\sin\gamma\, f_i)_{i=1,2}$ 与 $(-\sin\gamma\, e_i+\cos\gamma\, f_i)_{i=1,2}$。两者的单位二向量具有完全相同的和，故刚性不成立。这里 $\alpha_1+\alpha_2=\pi$，变分证明中两个余弦之和为正的条件失效。

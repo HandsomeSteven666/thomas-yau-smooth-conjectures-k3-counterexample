@@ -1,0 +1,84 @@
+\section{整数闭流与完整平移}\label{p:cycles}
+设 $X$ 为平坦环面，$A,B$ 为切空间互补的连通子环面。下一个结果不需要辛结构。使用 \eqref{p:axes} 的记号。对 $X\times G$ 上的测度 $\mu$ 记 $T_\mu(\zeta)=\int\zeta_x(P)\,\dd\mu(x,P)$。允许测度有抵消，只要求 $T_\mu$ 为整数闭流。对定向子环面或其平移 $S$，记 $\mu_S$ 为带单位定向切 $m$ 向量的体积测度。置
+\[
+  d_{\BL}(\mu,\nu)=
+  \sup_{\|f\|_\infty+\Lip f\le1}\left|\int f\,\dd(\mu-\nu)\right|,
+\]
+在乘积中使用平坦距离与外幂距离。
+
+\begin{prop}[整重数平移的定量恢复]\label{p:recover}
+固定 $m\ge2$ 和质量上界 $M$。给每种平面选定一个定向，以下仍记为 $A_0,B_0$。置
+\begin{equation}\label{p:tau}
+           \tau=\int\dist(P,\{A_0,B_0\})\,\dd\mu(x,P).
+\end{equation}
+假设 $\mu(X\times G)\le M$，且 $T_\mu$ 是同调类为 $r[A]+s[B]$ 的整数闭流，$r,s\in\R$。则 $\tau$ 充分小时 $r,s$ 是非负整数，且存在平移 $A_i,B_j$ 使
+\begin{equation}\label{p:BL}
+ d_{\BL}\left(\mu,\sum_{i=1}^r\mu_{A_i}
+                          +\sum_{j=1}^s\mu_{B_j}\right)\le C\tau .
+\end{equation}
+常数可依赖平坦环面、两个子环面以及 $M$。各和中的平移可以重复。
+\end{prop}
+\begin{proof}
+先设 $X=A\times B$，平坦度量可以使两个因子不正交。用乘积坐标定义两个投影。记相应位置为 $x,y$。令 $\alpha,\beta$ 分别为带选定定向的两个单位体积形式的拉回，在 $A_0,B_0$ 上的值分别为 $(1,0)$ 和 $(0,1)$。记 $\tau(P)=\dist(P,\{A_0,B_0\})$。对于以上定义中取上确界的函数 $f$，有
+\begin{equation}\label{p:replace}
+ | f(x,y,P)-\alpha(P) f(x,y,A_0)-\beta(P) f(x,y,B_0)|
+                         \le C\tau(P),
+\end{equation}
+因为左端在两个平面上为零且有一致 Lipschitz 界。特别地 $\max(0,-\alpha(P))\le C\tau(P)$。
+
+沿到 $A$ 的投影对 $T_\mu$ 切片。对几乎处处的 $x$，带符号切片 $S_x$ 是 $B$ 中的整数零维流，系数总和为 $r$，且
+\[
+ \int_A S_x(f(x,\cdot))\,\dd x
+                    =\int \alpha(P)f(x,y)\,\dd\mu,\qquad
+ \int_A S_x^-(B)\,\dd x\le C\tau .
+\]
+这里 $\dd x$ 是 $A$ 的黎曼体积，$S_x^-$ 是负部。这些性质来自整数流切片 \cite[\S 4.3]{Fe}，也可用可求长流的带符号面积公式。系数总和恒定由向 $A$ 投影及常值定理得到。即使 $\mu$ 中有抵消，最后的估计仍成立，因为具有切片 $S_x$ 的测度的负部不超过 $\alpha(P)$ 负部的积分。特别地 $r$ 是整数。
+
+对 $B$ 上满足 $\Lip g\le1$ 的光滑函数 $g$，$S_x(g)$ 关于 $x$ 的分布导数的全变差由同一个测度
+\[
+             \nu=C(\pr_A)_*(\tau(P)\,\mu)
+\]
+控制。事实上对 $A$ 上的常单位切向量场 $v$ 和光滑测试 $\psi$，用 $T_\mu(\dd(\psi g\,\iota_v\alpha))=0$，其中收缩在 $A$ 上先于拉回进行。含 $\dd\psi$ 的项给出导数配对。含 $\dd g$ 的项中有来自 $A$ 的 $m-1$ 次形式和来自 $B$ 的一次形式，故因 $m\ge2$ 而在两平面上均为零。其取值受 $C|\psi|\tau(P)$ 控制。这证明了所述支配。
+
+对 $B$ 上总质量为零的带符号测度 $\lambda$，将 $\sup_{\Lip g\le1}|\lambda(g)|$ 记作 $\|\lambda\|_{\KR}$。则
+\begin{equation}\label{p:average}
+              \int_{A\times A}\|S_x-S_{x'}\|_{\KR}\,\dd x\,\dd x'
+                            \le C\tau .
+\end{equation}
+为核实积分内部的上确界，对切片在 $x$ 变量用非负光滑逼近恒等核 $\rho$ 作卷积。每个光滑化配对的梯度逐点由 $\rho*\nu$ 控制。对固定有界基本域中的 $h$，沿 $x$ 到 $x+h$ 的线段积分。所得界与 $g$ 无关，由 Lipschitz 函数的光滑逼近也能控制上确界。对 $x,h$ 积分并用平移不变性，得 $C\nu(A)$。取极限时，用带固定加法归一化的可数稠密光滑 Lipschitz 测试族，其卷积的几乎处处收敛及 Fatou 引理给出 \eqref{p:average}。
+
+由于负部质量为整数，$\tau$ 很小时至少一半的 $x$ 有非负切片。由 \eqref{p:average} 可在其中选取 $x_0$，使
+\begin{equation}\label{p:choose}
+   S_{x_0}=\sum_{i=1}^r\delta_{y_i},
+                  \qquad \int_A\|S_x-S_{x_0}\|_{\KR}\,\dd x\le C\tau .
+\end{equation}
+这证明 $r\ge0$。代入 \eqref{p:replace}，就可以用位于 $y_i$ 的 $r$ 个平移替换含 $\alpha$ 的项，误差至多为 $C\tau$。另一项作对称论证，即证乘积上的 \eqref{p:BL}。
+
+一般地，取加法覆盖 $\hX=A\times B\to X$，将度量、平面测度及流拉回到所有片。其覆盖变换群 $H$ 的阶为 $N=|A\cap B|$，作用由平移给出，到两因子的投影均为单射。覆盖上的质量界和倾斜界均乘以 $N$。因每个平移的原像是 $N$ 个平移之并，且各自等距地映到它，故覆盖上的计数为 $Nr,Ns$。上述带符号切片对每个 $g\in H$ 几乎处处满足 $S_{x+g_A}=(g_B)_* S_x$，其中 $g_A,g_B$ 表示相应平移。对在覆盖上所选的 $S=S_{x_0}$，由 \eqref{p:choose} 和积分可得
+\[
+                    \|S-(g_B)_* S\|_{\KR}\le C\tau
+                                    \quad\text{对所有 }g .
+\]
+以下允许 $C$ 吸收 $N$。
+
+具体说明如何保证重数为整数。对两个等质量的正整点测度，其差的上述范数等于计入副本的匹配的最小总距离。这是有限指派问题的对偶性。给定对偶势 $u_i+v_j\le d(y_i,z_j)$，则 $1$-Lipschitz 函数 $\min_j(d(\cdot,z_j)-v_j)$ 在 $y_i$ 处至少为 $u_i$，在 $z_j$ 处至多为 $-v_j$。反之一个 Lipschitz 常数至多为一的函数给出可行势。双随机矩阵可行集的顶点是排列矩阵，因为正元的环容许交替扰动，而在森林中删去叶子即可由边际约束得到匹配。
+
+在所有平移 $(g_B)_*S$ 的多重集中，将距离至多为 $C\tau$ 的点连边，包括重合的副本。刚得到的匹配沿这些边进行。每个连通分支中来自 $S$ 的点数与来自其每个平移的点数相同。点的总数只依赖 $M$ 和固定数据而有界，因为切片次数是用固定形式测试后除以 $v_A$ 得到的。故各分支直径均为 $O(\tau)$。当 $\tau$ 足够小时，除恒等元外的群元都不能保持一个分支，因为在 $B$ 中所有非平凡群平移的位移有固定正下界。若 $H$ 平凡则无需调整。否则在每个轨道的一个分支上选一点，在其余分支上取相应平移，重数取为各分支中来自 $S$ 的点数。这样将 $S$ 的原子移动 $O(\tau)$ 的距离就得到不变的正整点测度。$\tau=0$ 和零测度时也适用。\eqref{p:choose} 仍然成立。对 $B$ 上的切片也作同样构造。两族不变的平移下降成 $r,s$ 个整重数平移，对提升的函数测试并除以 $N$ 即得 \eqref{p:BL}。
+\end{proof}
+
+\begin{cor}\label{p:quant}
+设 $m\ge3$ 且 $D_\epsilon\ge\pi$，同调类为 $r[A]+\epsilon s[B]$，$r,s\ge0$。记 $E=\mu(X\times G)-r v_A-s v_B$。在同一固定质量界下，若 $E$ 充分小，则计数 $r,s$ 是整数，取相应定向后，当 $D_\epsilon>\pi$ 时，\eqref{p:BL} 的右端可取 $C E^{1/2}$，当 $D_\epsilon=\pi$ 时可取 $C E^{1/4}$。只有一个非零系数时，无角度条件也有 $C E^{1/2}$ 的估计。
+\end{cor}
+\begin{proof}
+将定理 \ref{p:main} 或 \eqref{p:pure} 用于平面边际测度，再用 Cauchy--Schwarz 不等式及命题 \ref{p:recover}。由常系数形式的识别，向量积分就是所给同调类。
+\end{proof}
+
+\begin{proof}[定理 \ref{p:central} 的证明]
+设 $T$ 为所述闭流，取其质量及定向近似切平面给出的平面测度。校准性给出
+\[
+               \M(T)=|T(\Omega)|\le\|[T]\|_{\M}\le\M(T).
+\]
+若同调类为零，则流为零。纯类型时用 \eqref{p:pure} 及命题 \ref{p:recover}。混合类则在必要时反转整体符号，写成向量 $h=aA_0+\epsilon bB_0$，$a,b>0$。若 $D_\epsilon<\pi$，\eqref{p:sign} 表明极小翻转集合为空或为全集，但这时 $D_\epsilon$ 等于 $\Theta$ 或 $m\pi-\Theta$，与 \eqref{p:middle} 矛盾。故 $D_\epsilon\ge\pi$，$\epsilon e^{\ii\Theta}=1$，且推论 \ref{p:quant} 中的超额为零。由该推论即得带重数的整个流。
+
+最后，在乘积覆盖上使用整坐标 $x_i,y_j$，其微分在底空间有有理周期。对拉格朗日闭流用所有常系数 $(m-2)$ 形式测试，可知其类被 $\omega=\sum_{i,j}C_{ij}\dd x_i\wedge\dd y_j$ 收缩后为零。因同调类有理，$C_{ij}$ 的有理独立性给出每个 $\dd x_i\wedge\dd y_j$ 单独收缩均为零。在外代数的基中，对每个混合单项式选取其中的一对下标，读取相应收缩中其余下标的系数即可单独检出该项。故只剩下两个纯类所张成的空间。
+\end{proof}

@@ -1,0 +1,63 @@
+\section{The exact mass and an explicit decomposition}\label{p:norm}
+The vectors \eqref{p:axes} span an oriented two-dimensional problem in an exterior power. The mass norm on that span depends on the sign of the coefficients. For an overall negative sign reverse the resulting vector.
+
+\begin{prop}\label{p:mass}
+For $a,b\ge0$ put $h=aA_0+\epsilon b B_0$. Then
+\begin{equation}\label{p:massformula}
+           \|h\|_{\M}^2=a^2+b^2-2ab\cos\big(\min\{D_\epsilon,\pi\}\big).
+\end{equation}
+If $D_\epsilon<\pi$, a minimizing decomposition uses at most $m$ simple vectors. All its summands are calibrated for the same orthogonal complex structure and phase.
+\end{prop}
+
+\subsection{The common calibration}
+Let $u_i(x)=\cos x\,e_i+\sin x\, f_i$. We recall the torus lemma in the form we need \cite{Mo,N}. If a real alternating $m$-form has only terms with one covector from each two-plane $\langle e_i,f_i\rangle$, its comass is its maximum absolute value on
+$\bigwedge_i u_i(x_i)$. To check this, induct on $m$. Take an orthonormal frame of a test plane for which the projections to the first two-plane are zero except possibly for the first two frame vectors, and these projections are orthogonal. If their lengths are $c_1,c_2$, the corresponding projections to the complement are orthogonal of lengths $s_i=\sqrt{1-c_i^2}$ and are orthogonal to the remaining frame vectors. Expanding at the first two-plane and applying induction to the contractions with unit vectors there bounds the evaluation by the stated maximum times
+$c_1s_2+c_2s_1\le1$. The case $m=1$ is immediate.
+
+For unit imaginary quaternions $q_i$ define the form of Nance by real multilinear expansion of
+\[
+   \Phi\left(\bigwedge_i u_i(x_i)\right)
+      =\re\prod_{i=1}^m(\cos x_i+q_i\sin x_i)
+\]
+in the stated order, zero on coordinate terms of other types. Its comass is one by the lemma, since each factor has norm one and $\Phi(A_0)=1$. The attainable products at $x_i=\alpha_i$ are exactly the endpoints in the unit three-sphere of successive steps of spherical length $\alpha_i$ starting at $1$: multiplication by a unit quaternion is an isometry and the possible next factors form the whole distance sphere.
+
+Here is a direct check of the endpoint criterion, allowing either endpoint sign. Write $d_+,d_-$ for the minima of the angle sums in \eqref{p:D} over, respectively, even and odd numbers of flips, for the steps taken so far. The attainable spherical distances from $1$ fill
+\[
+             [\,\max(0,\pi-d_-),\,\min(\pi,d_+)\,].
+\]
+For one step this is the singleton of its length. From distance $x$, a step of length $c$ gives all distances in $[|x-c|,\pi-|\pi-x-c|]$ by varying the direction on a great two-sphere. As $x$ runs through an interval $[l,u]$, the union is connected by continuity of the endpoints, with extremes $\dist(c,[l,u])$ and $\pi-\dist(\pi-c,[l,u])$. Substitution gives the asserted formula, since the two new minima are
+\[
+     \min(d_++c,d_-+\pi-c),\qquad
+     \min(d_-+c,d_++\pi-c).
+\]
+Thus the product can be $\epsilon$ if $D_\epsilon\ge\pi$. The resulting form calibrates $A_0,\epsilon B_0$, proving \eqref{p:massformula} in this case. This is the sufficient direction of the classical angle criterion. The mass in the other case also proves necessity for a constant common calibration.
+
+\subsection{Below the threshold}
+Suppose $D=D_\epsilon<\pi$ and $a,b>0$. Choose a minimizing set $I$ and replace $f_i$ by $-f_i$ and $b_i$ by $-b_i$ for $i\in I$. In the new axes the angles $\gamma_i$ are $\pi-\alpha_i$ on $I$ and $\alpha_i$ elsewhere. Put $P_j$ equal to the product of the new $b_i$ for $i\le j$ and $e_i$ for $i>j$, in increasing order. Then $P_0=A_0$ and $h=aP_0-bP_m$.
+
+The complex product volume form $\Omega'$ in the new axes has $|\Omega'(P)|\le1$ for any $P\in G$, by the complex determinant inequality applied to its orthonormal frame. Its evaluations on $P_j$ are $e^{\ii s_j}$, with $s_j=\sum_{i\le j}\gamma_i$. Write
+\[
+   a-b e^{\ii D}=R e^{-\ii p},\qquad 0<p<\pi-D,
+        \qquad c_j=\frac{a\sin p}{\sin(p+s_j)} .
+\]
+In particular $c_0=a$ and $c_m=b$. We claim the telescoping identity
+\begin{equation}\label{p:tel}
+                       h=\sum_{j=1}^m(c_{j-1}P_{j-1}-c_jP_j)
+\end{equation}
+is minimizing. Each summand is simple, with all but the $j$-th factor shared, and the modulus of its $\Omega'$ evaluation equals its length, by the two-dimensional Euclidean norm in that factor. After multiplication by $e^{\ii p}$ the imaginary part of the evaluation is zero and the real part is
+\[
+                 a\sin p\,
+                 \frac{\sin\gamma_j}{\sin(p+s_{j-1})\sin(p+s_j)}>0.
+\]
+The sum of the lengths is therefore $R$, which also bounds the mass from below. This finishes Proposition~\ref{p:mass}, the cases $a b=0$ being immediate.
+
+\subsection{Two consequences of the formula}
+First, for $\Omega$ in the \emph{original} axes, if $a,b>0$ and $D_\epsilon<\pi$, then
+\begin{equation}\label{p:sign}
+        |\Omega(h)|=\|h\|_{\M}
+          \quad\Longrightarrow\quad I=\varnothing
+                                \quad\text{or}\quad I=\{1,\ldots,m\}.
+\end{equation}
+Indeed $\Omega(P_m)=\exp(\ii\sum_i\pm\gamma_i)$, with minus on $I$. If both signs occur the absolute value of that signed sum is strictly smaller than $D_\epsilon$, and the modulus of $a-b\Omega(P_m)$ is strictly smaller than $R$. For $D_\epsilon=\pi$ this same argument applies to equality $|\Omega(h)|=a+b$. For $D_\epsilon\ge\pi$ the period attains $a+b$ precisely when $\epsilon e^{\ii\Theta}=1$.
+
+Second, on a flat torus identify real homology with the exterior algebra of the translation space by pairing with constant forms. In particular $[A]=v_A A_0$, $[B]=v_B B_0$. Every current in a given class has mass at least its vector mass by the dual norm for constant forms. This value is attained among real normal currents by integrating the constant multivector against probability Haar measure. The result is closed by integration of derivatives and has the prescribed class. Equivalently every closed test form can first be averaged over translations without changing its cohomology class or increasing its comass. The diffuse minimizer need not be rectifiable. In \eqref{p:tel} neither the rationality of the summand planes in the torus nor integer weights on closed leaves follow from the identity.

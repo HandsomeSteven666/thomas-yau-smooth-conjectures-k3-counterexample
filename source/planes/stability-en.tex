@@ -1,0 +1,67 @@
+\section{Forced stability in the full ambient category}\label{p:stability}
+We turn to the other angular range. Set $0<\Theta<\pi$ and
+\[
+      \sigma=\Theta/\pi,\qquad a=\sigma-1,\quad b=0,\qquad
+      U=A,\qquad V=B[-1].
+\]
+Here $U,V$ denote affine branes and their classes are $[A],-[B]$. We distinguish translates or local systems by subscripts. The shift $[1]$ increases the real phase in units of $\pi$ by one. Use the following precise inputs.
+\begin{enumerate}
+\item A triangulated category with a Bridgeland stability condition \cite{Br} has a homomorphism $\cl:K_0\to H_m(X;\Z)$ giving the brane classes, with $Z=\int_{\cl(\cdot)}\Omega$. Write $\cP(u)$ for its slices.
+\item The affine branes with fixed rank-one trivial coefficients, constant spin framings and the chosen lifts are present with their ordinary Floer morphisms. In particular $U_i\in\cP(b)$ and $V_j\in\cP(a)$ by the special-phase requirement. We use translates with arbitrarily many distinct cosets in each family.
+\item Each nonzero semistable object $D$ of phase $u$ has, for arbitrarily small $\delta>0$, a positive measure of Lagrangian planes at angle distance at most $\delta$ from $\pi u$, inducing a closed integral current of class $\cl D$ as in Section~\ref{p:approx}. This follows from (c)$'$ for representatives that carry their class in this sense, and also from (c) with such representatives.
+\end{enumerate}
+These are consequences one would need from the stated version of the conjecture. In the proof we do not first restrict the stability condition to a subcategory. Such restrictions do not in general exist.
+
+\begin{lem}\label{p:gap}
+Suppose the real span of $[A],[B]$ contains all integral middle-dimensional classes annihilated by contraction with $\omega$. Under the preceding inputs every nonzero semistable has class in
+\[
+       \R_{\ge0}[A]+\R_{\ge0}(-[B])\quad\text{or its negative}.
+\]
+There are no nonzero semistables of phases in $(b,a+1)+\Z$. The extension category $\cP([a,b])$ is an abelian heart of finite length. All $U_i,V_j$ are simple objects in this full heart.
+\end{lem}
+\begin{proof}
+Write the class of a semistable as $x[A]+y[B]$ by the contraction hypothesis and input 3. Its vector mass equals its absolute period, by the same projection estimate as in Proposition~\ref{p:hd}, independent of the angle range. Replace just the $i$-th complex covector in the volume form in adapted axes by its conjugate. This new complex form has modulus at most one on unit simple vectors, and hence
+\[
+       |xv_A+yv_B e^{\ii(\Theta-2\alpha_i)}|
+                              \le |xv_A+yv_B e^{\ii\Theta}|.
+\]
+Subtracting the squares gives $4xyv_Av_B\sin\alpha_i\sin(\Theta-\alpha_i)\le0$, so $xy\le0$. The original charge is nonzero on nonzero semistables. The two closed sectors of charges give the asserted gaps.
+
+In particular $\cP([a,b])=\cP((b-1,b])$, a bounded heart. The coordinates of all its objects on $[A],-[B]$ are nonnegative by additivity over their Harder--Narasimhan filtrations. They lie in $\frac1N\Z^2$ by pairing with the two tori, since their absolute intersection is $N=|A\cap B|$. The sum of the coordinates is positive on every nonzero heart object and additive. It thus bounds lengths of strict filtrations after multiplication by $N$. Each of $[A],[B]$ is individually primitive in integral homology: the lattice of a connected subtorus is saturated and a basis extends to a lattice basis of $X$. Any subobject and quotient of a heart object on a coordinate ray must both lie on that ray. Primitivity therefore proves simplicity for each indicated affine brane.
+\end{proof}
+
+\begin{prop}\label{p:graph}
+Take $r$ distinct translates $U_i$ and $t$ distinct translates $V_j$, with $r,t\ge1$. For a morphism
+\[
+         f:\bigoplus_{i=1}^r U_i\longrightarrow
+                               \bigoplus_{j=1}^t V_j[1]
+\]
+write $E_f$ for the middle object of the triangle with subobject term $\bigoplus V_j$ and quotient term $\bigoplus U_i$. For each subset $I$ of the $U$ indices let $J_f(I)$ consist of the $V$ indices incident with at least one nonzero entry from $I$. Under the assumptions of Lemma~\ref{p:gap}, $E_f$ is stable if and only if
+\begin{equation}\label{p:graphcond}
+              t|I|<r |J_f(I)|
+\end{equation}
+for every nonempty $I$ for which $(I,J_f(I))$ is not the pair of full sets. For semistability replace $<$ by $\le$. In particular taking all entries nonzero gives stable objects for all $r,t$.
+\end{prop}
+\begin{proof}
+The extension is short exact in the heart of Lemma~\ref{p:gap}. Different translates within each list are disjoint and have zero Hom, so the simple objects in a list are pairwise nonisomorphic. A subobject of either direct sum is a sum of a subset of the indicated summands, since the sum is semisimple with multiplicity one.
+
+For an arbitrary subobject $F\subset E_f$ in the full heart, take its image in $\bigoplus U_i$ and intersection with $\bigoplus V_j$. They are indexed by subsets $I,J$ as above. Pull the extension back to the first sum over $I$ and push it out by the projection to the second sum over the complement of $J$. It must split, since the image of $F$ supplies a section. This is equivalent to $J_f(I)\subset J$, by the natural identification between heart extensions and degree-one morphisms. Conversely if this inclusion holds, use a splitting of that pushed-out extension and take the inverse image of its section in the pullback extension. This constructs a subobject with exactly those subsets. Thus no other type of subobject is omitted.
+
+A nonzero subobject with $I$ empty has the lower phase. Otherwise the phase of $|I|Z(U)+|J|Z(V)$ is strictly increasing with $|I|/|J|$, including the convention $+\infty$ for zero denominator, because the two rays differ by strictly less than $\pi$. The largest phase for given $I$ uses the smallest allowed $J$. Comparing with $r/t$ proves the criterion. Every entry can be taken nonzero because
+\[
+     \Hom(U_i,V_j[1])=\HF^0(A_i,B_j)\cong K^{N}
+\]
+over the Floer coefficient field $K$. The $N$ transverse intersection points have degree $(\Theta+0-\Theta)/\pi=0$ by \cite[(2.13)]{J}. There is no differential between them. The affine branes are unobstructed since they have vanishing relative $\pi_2$. If all entries are nonzero then $J_f(I)$ is the entire second list for each nonempty $I$, so \eqref{p:graphcond} follows.
+\end{proof}
+
+In particular, the extension closure of the affine simples in this heart is closed under all ambient subobjects and quotients, by induction on a composition series. Their generated triangulated category inherits the stability condition: it consists precisely of the objects whose finitely many heart cohomologies belong to this Serre subcategory, by truncation and the long exact sequences. The Harder--Narasimhan filtrations of heart objects in it stay there, and the same follows for all objects using shifts of the heart. This conclusion uses the gap deduction, not an assumption about ambient generation.
+
+\begin{proof}[Proof of Theorem~\ref{p:outer}]
+First take a torus whose cross pairings are rationally independent. The final argument of Theorem~\ref{p:central} applies to the kernel condition in Lemma~\ref{p:gap}. The class of the stable object in Proposition~\ref{p:graph} with all entries nonzero is $r[A]-t[B]$. Its period is nonzero because the two rays differ by less than $\pi$. Input 3 produces closed integral currents of this fixed class of masses bounded by $|Z|/\cos\delta$. Integral compactness \cite[\S 4.2]{Fe} gives a limiting integral cycle of the same class, since integration against closed forms passes to the limit and a torus has torsion-free homology. Its mass is at most $|Z|$ by lower semicontinuity, and at least $|Z|$ by the original period. Equality calibrates it by the real part of the rotated holomorphic form. The calibrated planes are exactly the special Lagrangian planes of the specified phase \cite{HL}.
+
+Now keep the real torus, the two subtori and their bases fixed. Write $\omega=\sum C_{ij}\dd x_i\wedge\dd y_j$ on the product cover. Choose nonsingular $C_n\to C$ with rationally independent entries by avoiding countably many proper linear subspaces. On the translation space use
+\[
+                   L_n(x,y)=(x,C^{-1}C_n y)
+\]
+and pull back all constant tensors by this linear map. They descend by translation invariance without requiring $L_n$ to preserve the lattice. The resulting flat structures converge to the original and the maps preserve the two tangent spaces and their orientations for large $n$. Thus the positive angles are unchanged. The assumed general statement gives the preceding conclusion for each of these tori. In the original metric the masses of their integral cycles tend to the original absolute period by uniform equivalence of the metrics tending to equality. Compactness and calibration give the desired integral cycle as before. In reverse order use the angles $\pi-\alpha_i$, replacing the second oriented plane in that order by $(-1)^m A_0$ relative to $B_0$. This proves the last assertion.
+\end{proof}

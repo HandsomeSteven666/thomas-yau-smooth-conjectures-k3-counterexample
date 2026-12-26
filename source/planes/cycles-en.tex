@@ -1,0 +1,84 @@
+\section{Integral cycles and entire translates}\label{p:cycles}
+Let $X$ be a flat torus with complementary connected subtori $A,B$. For the next result no symplectic structure is needed. We use the notation of \eqref{p:axes}. For a measure $\mu$ on $X\times G$ write $T_\mu(\zeta)=\int\zeta_x(P)\,\dd\mu(x,P)$. We allow a measure with cancellation, requiring only that $T_\mu$ be a closed integral current. For an oriented subtorus $S$ or translate write $\mu_S$ for its volume measure with its unit oriented tangent $m$-vector. Write
+\[
+  d_{\BL}(\mu,\nu)=
+  \sup_{\|f\|_\infty+\Lip f\le1}\left|\int f\,\dd(\mu-\nu)\right|
+\]
+using the flat distance and the exterior power distance in the product.
+
+\begin{prop}[Quantitative recovery of integral translates]\label{p:recover}
+Fix $m\ge2$ and an upper mass bound $M$. Choose one orientation for each type of plane, denoted below simply by $A_0,B_0$. Set
+\begin{equation}\label{p:tau}
+           \tau=\int\dist(P,\{A_0,B_0\})\,\dd\mu(x,P).
+\end{equation}
+Assume $\mu(X\times G)\le M$ and $T_\mu$ is a closed integral current of class $r[A]+s[B]$ for $r,s\in\R$. For $\tau$ sufficiently small, $r,s$ are nonnegative integers and there are translates $A_i,B_j$ such that
+\begin{equation}\label{p:BL}
+ d_{\BL}\left(\mu,\sum_{i=1}^r\mu_{A_i}
+                          +\sum_{j=1}^s\mu_{B_j}\right)\le C\tau .
+\end{equation}
+Constants may depend on the flat torus, the two subtori and $M$. Translates in either sum may be repeated.
+\end{prop}
+\begin{proof}
+First take the case $X=A\times B$ with a possibly oblique flat metric. Use the product coordinates for the two projections. Write $x,y$ for the respective positions. Let $\alpha,\beta$ be the pullbacks of the respective unit volume forms with their chosen orientations. Their values on $A_0,B_0$ are $(1,0)$ and $(0,1)$. Define $\tau(P)=\dist(P,\{A_0,B_0\})$. For $f$ in the supremum above,
+\begin{equation}\label{p:replace}
+ | f(x,y,P)-\alpha(P) f(x,y,A_0)-\beta(P) f(x,y,B_0)|
+                         \le C\tau(P)
+\end{equation}
+by equality on the two planes and a uniform Lipschitz bound. In particular $\max(0,-\alpha(P))\le C\tau(P)$.
+
+Slice $T_\mu$ by projection to $A$. For almost every $x$ the signed slice $S_x$ is an integral zero-current in $B$, of total coefficient $r$, and
+\[
+ \int_A S_x(f(x,\cdot))\,\dd x
+                    =\int \alpha(P)f(x,y)\,\dd\mu,\qquad
+ \int_A S_x^-(B)\,\dd x\le C\tau .
+\]
+Here $\dd x$ is Riemannian volume on $A$ and $S_x^-$ the negative part. These properties follow from integral slicing \cite[\S 4.3]{Fe} or the signed area formula on the rectifiable current. The constant total coefficient follows by projecting the current to $A$ and using the constancy theorem. The last estimate holds even if $\mu$ has cancellations, since the negative part of the measure with slices $S_x$ is bounded by the integral of the negative part of $\alpha(P)$. In particular $r$ is an integer.
+
+For a smooth $g$ on $B$ with $\Lip g\le1$, the distributional derivatives in $x$ of $S_x(g)$ are dominated in total variation by the same measure
+\[
+             \nu=C(\pr_A)_*(\tau(P)\,\mu)
+\]
+for every such $g$. Indeed for a constant unit tangent field $v$ on $A$ and a smooth test $\psi$ on $A$, use $T_\mu(\dd(\psi g\,\iota_v\alpha))=0$, with the contraction taken on $A$ before pullback. The term with $\dd\psi$ gives the derivative pairing. The term with $\dd g$ contains an $A$-form of degree $m-1$ and a $B$-form of degree one and thus vanishes on both planes since $m\ge2$. Its evaluation is bounded by $C|\psi|\tau(P)$. This proves the asserted domination.
+
+For a zero-total-mass signed measure $\lambda$ on $B$ denote $\sup_{\Lip g\le1}|\lambda(g)|$ by $\|\lambda\|_{\KR}$. Then
+\begin{equation}\label{p:average}
+              \int_{A\times A}\|S_x-S_{x'}\|_{\KR}\,\dd x\,\dd x'
+                            \le C\tau .
+\end{equation}
+To verify the supremum inside the integral, convolve the slices in $x$ with a nonnegative smooth approximate identity $\rho$. The gradient of every smoothed pairing is bounded pointwise by $\rho*\nu$. Integrate along the segment from $x$ to $x+h$ for $h$ in a fixed bounded fundamental domain. The resulting bound, independent of $g$, also bounds the supremum by smooth approximation of Lipschitz functions. Integration in $x,h$ and translation invariance give $C\nu(A)$. For the limit take a countable dense family of smooth Lipschitz tests with a fixed additive normalization. Almost everywhere convergence of their convolutions and Fatou's lemma give \eqref{p:average}.
+
+Since the negative mass is integer, when $\tau$ is small at least half the $x$ have nonnegative slice. By \eqref{p:average} choose such an $x_0$ with
+\begin{equation}\label{p:choose}
+   S_{x_0}=\sum_{i=1}^r\delta_{y_i},
+                  \qquad \int_A\|S_x-S_{x_0}\|_{\KR}\,\dd x\le C\tau .
+\end{equation}
+This proves $r\ge0$. Substituting in \eqref{p:replace} replaces the first term with coefficient $\alpha$ by the $r$ translates at $y_i$ up to an error $C\tau$. The symmetric argument for the other term proves \eqref{p:BL} on the product.
+
+In general take the covering $\hX=A\times B\to X$ given by addition and pull back the metric, plane measure and current to all sheets. Its deck group $H$ has order $N=|A\cap B|$. It acts by translations, with both projections injective. The mass and tilt bounds upstairs are multiplied by $N$. Since the inverse image of each translate is a union of $N$ translates mapping isometrically to it, the counts upstairs are $Nr,Ns$. The signed slices above satisfy $S_{x+g_A}=(g_B)_* S_x$ almost everywhere for each $g\in H$, where $g_A,g_B$ denote the translations. For $S=S_{x_0}$ chosen upstairs, \eqref{p:choose} and integration give
+\[
+                    \|S-(g_B)_* S\|_{\KR}\le C\tau
+                                    \quad\text{for all }g .
+\]
+Here and below $C$ can absorb $N$.
+
+For clarity we record the integer rounding. For two positive integer point measures of the same mass, the displayed norm of their difference is the least total distance of a matching, counting copies. This is the finite assignment duality: the dual potentials $u_i+v_j\le d(y_i,z_j)$ give a $1$-Lipschitz function $\min_j(d(\cdot,z_j)-v_j)$ at least $u_i$ at $y_i$ and at most $-v_j$ at $z_j$. Conversely a Lipschitz function gives admissible potentials. The doubly stochastic feasible set has permutation vertices, since a cycle of positive entries allows alternating perturbations and in a forest the marginal constraints force a matching by deleting leaves.
+
+In the multiset of all translates $(g_B)_*S$, join points of distance at most $C\tau$, including coincident copies. The matchings just obtained are along edges. Every component contains equal numbers of points from $S$ and from each translate of $S$. The total number of points is bounded in terms of $M$ and the fixed data, since the slice degree is the evaluation of a fixed form divided by $v_A$. Thus component diameters are $O(\tau)$. For sufficiently small $\tau$ no nonidentity group element can preserve a component, since all its nontrivial translations in $B$ have a fixed positive minimum displacement. For trivial $H$ no rounding is needed. Otherwise choose a point in one component of each orbit and take its translates in the other components, with multiplicity the number of points from $S$ in each component. We obtain an invariant positive integer point measure by moving the atoms of $S$ through distances $O(\tau)$. This works also for $\tau=0$ and the zero measure. The estimate \eqref{p:choose} persists. Apply the same construction to the slices over $B$. The two invariant families of translates descend to $r,s$ integral translates, and testing by lifted functions and dividing by $N$ gives \eqref{p:BL}.
+\end{proof}
+
+\begin{cor}\label{p:quant}
+For $m\ge3$ and $D_\epsilon\ge\pi$, suppose the class is $r[A]+\epsilon s[B]$, $r,s\ge0$. Write $E=\mu(X\times G)-r v_A-s v_B$. Under the same fixed mass bound, if $E$ is sufficiently small, the counts $r,s$ are integers and the right side in \eqref{p:BL}, with the matching orientations, can be taken to be $C E^{1/2}$ for $D_\epsilon>\pi$ and $C E^{1/4}$ for $D_\epsilon=\pi$. For only one nonzero coefficient the estimate $C E^{1/2}$ holds without an angle condition.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{p:main} or \eqref{p:pure} to the plane marginal, then Cauchy--Schwarz and Proposition~\ref{p:recover}. The mean vector is the class by the constant-form identification.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{p:central}]
+Let $T$ be such a cycle, with plane measure its mass and oriented approximate tangents. Calibration gives
+\[
+               \M(T)=|T(\Omega)|\le\|[T]\|_{\M}\le\M(T).
+\]
+If the class is zero, the current vanishes. For a pure class use \eqref{p:pure} and Proposition~\ref{p:recover}. For a mixed class reverse the overall sign if necessary and write its vector as $h=aA_0+\epsilon bB_0$, $a,b>0$. If $D_\epsilon<\pi$, \eqref{p:sign} says the minimizing flip is empty or full, but then $D_\epsilon$ equals $\Theta$ or $m\pi-\Theta$, contrary to \eqref{p:middle}. Hence $D_\epsilon\ge\pi$, $\epsilon e^{\ii\Theta}=1$, and the excess in Corollary~\ref{p:quant} is zero. That corollary gives the entire current with multiplicities.
+
+Finally use integral coordinates $x_i,y_j$ on the product covering. Their differentials have rational periods downstairs. For a Lagrangian cycle the contraction of its class by $\omega=\sum_{i,j}C_{ij}\dd x_i\wedge\dd y_j$ is zero, as seen by testing against all constant $(m-2)$-forms. Independence of the $C_{ij}$ implies that contraction by each $\dd x_i\wedge\dd y_j$ vanishes, since the class is rational. In the exterior basis each mixed coefficient can be isolated in one such contraction, by choosing a pair in that monomial and reading off the remaining indices. This leaves only the span of the two pure classes, as asserted.
+\end{proof}

@@ -1,0 +1,19 @@
+\section{Closing a real decomposition on the torus}\label{p:boundary}
+Here is one family in which the class conclusion of Theorem~\ref{p:outer} can be realized directly. It also illustrates the lattice issue in \eqref{p:tel}. Take the product of $m$ flat two-tori with lattices generated in their own planes by $L_i e_i$ and $H_i b_i$, where $L_i,H_i>0$ and the angles in \eqref{p:axes} satisfy $\Theta<\pi$. Let $A,B$ be the corresponding products of circles. Let $T_j$ be the product using the second circles for the first $j$ factors and the first circles for the others. Its unit vector is $P_j$ of \eqref{p:tel} with no flips, and its volume is
+\[
+                        W_j=\prod_{i\le j} H_i\prod_{i>j} L_i .
+\]
+Take $a=rW_0$, $b=tW_m$ with positive integers $r,t$ in that formula. If the numbers $k_j=c_j/W_j$ are integers, including $k_0=r,\ k_m=t$, then each term in \eqref{p:tel} is realized by an integral flat cycle. Indeed its homology class is
+\[
+                         k_{j-1}[T_{j-1}]-k_j[T_j].
+\]
+Take the shared product factors and in the $j$-th factor take the straight closed curve of lattice vector $k_{j-1}L_j e_j-k_j H_j b_j$, counted with the multiplicity of that vector. These products are Lagrangian, and the computation following \eqref{p:tel} shows that they all have the desired phase. Their sum represents $r[A]-t[B]$.
+
+For any given angles in this range, $r,t$ and $p\in(0,\pi-\Theta)$, choose arbitrary positive intermediate integers $k_j$ and impose
+\[
+       \frac{H_j}{L_j}=
+         \frac{k_{j-1}\sin(p+s_{j-1})}{k_j\sin(p+s_j)} .
+\]
+Multiplication gives $k_j W_j\sin(p+s_j)=r W_0\sin p$ for each $j$, in particular exactly the required total phase relation at $j=m$. Thus the construction is nonempty with arbitrary end counts. For example all $\alpha_i=\pi/(m+1)$ and $p=\pi/(2(m+1))$ with all $k_j=1$ give $W_m=W_0$.
+
+This explicit construction does not identify any prescribed Fukaya extension. For arbitrary lattices the intermediate products need not be closed and the ratios need not be integral. Even where this particular decomposition does not close, it is only one decomposition of the real vector. Failure of these arithmetic conditions does not exclude an integral special Lagrangian cycle of a different form.

@@ -1,0 +1,37 @@
+\section{Narrow phase intervals and uniqueness}\label{p:approx}
+We explain what can be obtained from approximate representatives alone. For a smooth immersed presentation let $\mu_L$ be the measure on position and oriented tangent plane, counting sheets, and $T_L=T_{\mu_L}$. All statements on approximation in this section also hold for a finite positive plane measure whose induced current is a closed integral current of the given class, with the angle bound holding almost everywhere on its Lagrangian planes. For a real phase lift include the angle in the joint measure if desired.
+
+\begin{prop}\label{p:hd}
+Assume \eqref{p:middle}, $m\ge3$, and fix a nonzero class $h$ in the indicated real span and a real angle $\theta_0$. Suppose it has representatives as above of angles in $[\theta_0-\delta,\theta_0+\delta]$ for arbitrarily small $\delta>0$. Then $h$ is a nonnegative integral sum of classes of the two types oriented to have angle $\theta_0$; a type not admitting that angle has coefficient zero. For every such representative with sufficiently small $\delta$, there is a sum $U$ of translates with those counts and orientations such that
+\[
+  d_{\BL}(\mu_L,\mu_U)\le C\delta^\kappa,\qquad
+  d_{\mathrm H}(\supp\mu_L^X,\supp\mu_U^X)
+                        \le C\delta^{\kappa/(m+1)} ,
+\]
+where $\mu^X$ denotes the position marginal, $d_{\mathrm H}$ the Hausdorff distance, and $\kappa=1$ except that one may take $\kappa=1/2$ for a mixed class at either endpoint of \eqref{p:middle}. The first bound also holds for the joint measures including the real angle.
+\end{prop}
+\begin{proof}
+Writing $Z(h)=\int_h\Omega$ and $M_L=\mu_L(X\times G)$ gives
+\[
+     \cos\delta\, M_L\le\re(e^{-\ii\theta_0}Z(h))
+           \le |Z(h)|\le\|h\|_{\M}\le M_L .
+\]
+Consequently $|Z(h)|=\|h\|_{\M}>0$, its argument is $\theta_0$ modulo $2\pi$, and $M_L-\|h\|_{\M}\le C\delta^2$. The algebra in the proof of Theorem~\ref{p:central} gives the required alignment. When $D_\epsilon=\pi$ and both coefficients occur, \eqref{p:sign} at equality forces the minimizing flip to be empty or full, so this case occurs only at an endpoint. Apply Corollary~\ref{p:quant}. Including the angle costs at most $\delta M_L$ in the test estimate.
+
+For the Hausdorff assertion there is a uniform lower volume bound $c\rho^m$ in small balls of radius $\rho$ centred in the position support, for both measures. For $L$ write $w(\rho)=\mu_L^X(B_\rho)$. At almost every small radius the integral boundary of the restriction of $T_L$ to the ball has mass at most $w'(\rho)$, by slicing and $\|T_L\|\le\mu_L^X$. Fill this boundary in the Euclidean ball with mass at most $C w'(\rho)^{m/(m-1)}$ by the isoperimetric inequality \cite[\S 4.2]{Fe} and nearest-point projection onto the closed ball. The filling and the restriction have equal integrals of the locally exact form $\re(e^{-\ii\theta_0}\Omega)$. Hence
+\[
+                  \cos\delta\,w(\rho)\le C w'(\rho)^{m/(m-1)} .
+\]
+The function is positive at every positive radius about a support point. Integrating the resulting almost everywhere lower derivative bound for the monotone $w^{1/m}$ proves the claim. The same argument works for $U$. If a support point is at distance $d>0$ from the other support, test with a distance tent function $(\rho-\dist(x,\cdot))_+$ of radius $\rho$ at most $d/2$ and below the fixed small radius. Its integral on the first measure is at least $c'\rho^{m+1}$ by using the half-radius ball. The bounded Lipschitz estimate first excludes fixed positive separation and then gives the stated rate.
+\end{proof}
+
+It follows that every sequence with $\delta\to0$ has a subsequence converging jointly and in position support to an integral sum of the prescribed translates. Compactness of their parameter tori suffices. The following distinction between a limit count and a limit position is useful.
+
+\begin{prop}[One direction of support]\label{p:uni}
+Suppose only one type occurs in the conclusion of Proposition~\ref{p:hd}. In an additive category with a class map, fix one isomorphism class of objects with such approximate representatives. Assume that a representative separated into finitely many disjoint compact parts in disjoint open sets splits as the direct sum of the objects of these parts with the corresponding integral classes. Assume also that disjoint representatives have vanishing morphisms in both directions. Then the limiting current and the joint limit are unique among all these sequences.
+\end{prop}
+\begin{proof}
+Take two subsequential limits. Among the finitely many distinct parallel translates occurring in either one, choose mutually disjoint tubular neighbourhoods. The Hausdorff conclusion puts each of the two sequences eventually in their union. On each neighbourhood, the class of the restricted current is an integer multiple of the class of the central translate, by retraction. It is eventually its limiting multiple: test against a smooth volume form from the retraction normalized to give integral one, with a cut-off supported in this neighbourhood and equal to one near the limiting translate. The integrals converge and are integers eventually. The object isomorphism and its inverse between a late member of each sequence are block diagonal by disjointness. Thus the objects in each tube are isomorphic and their classes agree. This includes an empty tube by the zero-object convention. The counts therefore agree on every translate. The joint limits agree as well. Since every sequence has such a subsequential limit, this proves uniqueness.
+\end{proof}
+
+For example, the two categorical hypotheses hold for finite triangular presentations by closed embedded branes with ordinary transverse Floer cochains as in \cite{S}. For disjoint parts one may use the zero Hamiltonian on the pairs between parts, so the cross complexes vanish. Alternatively their cohomology vanishes and the finite extension filtration splits between parts by the long exact sequences. More general singular data require their own justification. For mixed supports the parallel-tube argument alone does not apply.

@@ -1,0 +1,15 @@
+m=3  1000 angle lists  300 decompositions  280 metric pairs: OK
+m=4  10000 angle lists  300 decompositions  280 metric pairs: OK
+m=5  150 angle lists  300 decompositions  280 metric pairs: OK
+m=6  150 angle lists  300 decompositions  280 metric pairs: OK
+m=7  150 angle lists  300 decompositions  280 metric pairs: OK
+m=8  150 angle lists  300 decompositions  280 metric pairs: OK
+r=1 t=1  unstable, strictly semistable, stable: [1, 0, 1]
+r=1 t=2  unstable, strictly semistable, stable: [3, 0, 1]
+r=1 t=3  unstable, strictly semistable, stable: [7, 0, 1]
+r=2 t=1  unstable, strictly semistable, stable: [3, 0, 1]
+r=2 t=2  unstable, strictly semistable, stable: [9, 6, 1]
+r=2 t=3  unstable, strictly semistable, stable: [51, 0, 13]
+r=3 t=1  unstable, strictly semistable, stable: [7, 0, 1]
+r=3 t=2  unstable, strictly semistable, stable: [51, 0, 13]
+r=3 t=3  unstable, strictly semistable, stable: [265, 213, 34]

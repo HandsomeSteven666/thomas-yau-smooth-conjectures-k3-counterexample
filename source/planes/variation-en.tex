@@ -1,0 +1,66 @@
+\section{Two metric variations}\label{p:variation}
+\begin{proof}[Proof of Theorem~\ref{p:main}]
+By Proposition~\ref{p:mass}, $E\ge0$. We first allow either orientation of each of the two planes. Use the basis $e_1,\ldots,e_m,b_1,\ldots,b_m$ of the full space. Let $\xi_i,\eta_j$ be its algebraic dual basis, so $\xi_i$ annihilates the entire second plane and $\eta_j$ the first. For $i\ne j$ consider the inner products
+\[
+       g_t=g+t(\xi_i\otimes\eta_j+\eta_j\otimes\xi_i).
+\]
+Both plane metrics are unchanged. We choose signs of axes below, which only change the sign of a variation. With $h=a A_0+\epsilon b B_0$ we show
+\begin{align}
+ \|h\|_{\M,g_t}&=M_0 &&(D_\epsilon>\pi), \label{p:strict}\\
+ \|h\|_{\M,g_t}&\ge M_0-C M_0 t^4 &&(D_\epsilon=\pi) \label{p:four}
+\end{align}
+for both signs of sufficiently small $t$.
+
+For \eqref{p:strict} the signed angles can be chosen to stay close to the original ones, up to permutation. Indeed, the cross Gram matrix has entries $\diag(\cos\alpha_1,\ldots,\cos\alpha_m)+t E_{ij}$, where $E_{ij}$ has its single unit entry in row $i$, column $j$. Its determinant is unchanged. The singular values vary continuously. If the determinant is nonzero, assign their signs and ordering continuously at $0$ in value, using the original signs and the determinant. If it is zero, there is always a zero singular value, whose null direction permits either orientation adjustment. In either case both orthogonal changes of basis can be taken orientation preserving: a simultaneous sign change of the same basis vector on both sides reverses both determinants. The resulting signed diagonal entries lie strictly between $-1$ and $1$. The normal components of the new second basis are mutually perpendicular, so normalization gives \eqref{p:axes} for $g_t$. The finite minimum in \eqref{p:D} remains strictly above $\pi$, proving \eqref{p:strict}.
+
+For \eqref{p:four} first perform the flips of a minimizing set, now writing the angles as $\alpha_i$ again. Thus $h=a A_0-b B_0$ in these axes and $\sum_i\alpha_i=\pi$. Write $c_k=\cos\alpha_k$. The crucial inequality
+\[
+                     c_i+c_j>0
+\]
+holds because $\alpha_i+\alpha_j<\pi$, by $m\ge3$ and transversality. Reduce just the $i,j$ block by oriented orthogonal changes of basis. Its signed singular values $d_i,d_j$, labelled near $c_i,c_j$, may be taken with
+\[
+ d_i+d_j=\sqrt{(c_i+c_j)^2+t^2},\qquad
+ d_i d_j=c_i c_j,\qquad |d_i-d_j|=\sqrt{(c_i-c_j)^2+t^2}.
+\]
+These formulas follow from the determinant and squared matrix norm, choosing the positive sum. They are valid when a singular value vanishes and when $c_i=c_j$. In particular
+\[
+       \arccos d_i+\arccos d_j
+                =\alpha_i+\alpha_j+O(t^2).
+\]
+For distinct $c_i,c_j$ each value changes by $O(t^2)$. For equal ones both change by $O(|t|)$ and the linear terms cancel to order two by the formula for the sum.
+
+Taking the complex product form in the perturbed orthonormal axes therefore gives a lower bound $|a-b\exp(\ii(\pi+O(t^2)))|$ for the mass. Taking its real part proves \eqref{p:four}. These metric variations need not preserve the original complex or symplectic structure. All tests are on a fixed exterior power.
+
+For a $g$-unit simple $P$ put $u=\xi_i|_P$, $v=\eta_j|_P$, identified with vectors by the restricted metric. Its $g_t$-volume is
+\[
+    J_t(P)=\sqrt{\det(1+t(u v^{\mathsf T}+v u^{\mathsf T}))}
+          =\sqrt{(1+t\langle u,v\rangle)^2-t^2|u|^2|v|^2}.
+\]
+For small $|t|$ both $1\pm t\langle u,v\rangle$ stay between $1/2$ and $3/2$ uniformly. Rationalizing the difference of the square root from this affine expression gives
+\[
+                     J_t(P)+J_{-t}(P)
+                         \le 2-c t^2 |u|^2 |v|^2
+\]
+with a positive numerical $c$. On the other hand, $\int J_t\,\dd\mu\ge\|h\|_{\M,g_t}$ by the triangle inequality. In the strict case fix a sufficiently small positive $t$ and in the equality case use both signs in \eqref{p:four}. We get
+\[
+  \int_G |\xi_i|_P^2\,|\eta_j|_P^2\,\dd\mu(P)
+     \le
+     \begin{cases}
+              C E & D_\epsilon>\pi,\\
+              C(E/t^2+M_0t^2) & D_\epsilon=\pi ,
+     \end{cases}
+\]
+where $|\xi_i|_P$ denotes the norm of the restriction. In the second line take $t^2=\sqrt{E/M_0}$ capped at a small fixed constant, with the limiting argument $t\to0$ if $E=0$. If $M_0=0$ use the fixed constant directly.
+
+The sum over $i\ne j$ of the integrands controls distance squared to $\{\pm A_0,\pm B_0\}$. Near $A_0$ or $-A_0$, all $|\xi_i|_P$ are bounded below, so the sum dominates $\sum_j|\eta_j|_P^2$. The linear map with components $\eta_j$ has kernel the first plane, hence this last sum controls the sum of squared sines of the principal angles from that plane, and thus the stated distance squared. The same proof works at the second plane. Away from these neighbourhoods the sum cannot vanish: if both kinds of restrictions occur, the only possible nonzero ones would have a single common index. Two covectors cannot span $P^*$ in dimension $m\ge3$. Compactness now gives the bound.
+
+Finally let $\Phi$ be a common calibration of $A_0,\epsilon B_0$. Then $\int(1-\Phi(P))\,\dd\mu=E$. The integrand is at least one on sufficiently small neighbourhoods of the two incorrectly oriented planes. Adding this estimate proves \eqref{p:rigidity}. For equality the support and the mean vector give the asserted coefficients.
+\end{proof}
+
+For a single plane the oriented bound is simpler. If $\int P\,\dd\mu=aA_0$ with $a\ge0$, then
+\begin{equation}\label{p:pure}
+        \int |P-A_0|^2\,\dd\mu=2(\mu(G)-a).
+\end{equation}
+These proofs work for plane measures without any differential relation on their supports.
+
+The dimension condition is essential already for the plane measure. In dimension two the sum $e_1\wedge e_2+f_1\wedge f_2$ has mass two, calibrated by the sum of the two dual area forms. For any $0<\gamma<\pi/2$, replace the two frames by $(\cos\gamma\, e_i+\sin\gamma\, f_i)_{i=1,2}$ and $(-\sin\gamma\, e_i+\cos\gamma\, f_i)_{i=1,2}$. Their unit two-vectors have the very same sum, violating rigidity. Here $\alpha_1+\alpha_2=\pi$ and the positive-sum condition on the two cosines in the variation proof fails.

@@ -1,0 +1,61 @@
+\section{精确质量与显式分解}\label{p:norm}
+向量 \eqref{p:axes} 在外幂中张成一个二维空间。其上的质量范数依赖系数的相对符号。要改变整体符号，只需反转所得向量。
+
+\begin{prop}\label{p:mass}
+设 $a,b\ge0$，令 $h=aA_0+\epsilon b B_0$。则
+\begin{equation}\label{p:massformula}
+           \|h\|_{\M}^2=a^2+b^2-2ab\cos\big(\min\{D_\epsilon,\pi\}\big).
+\end{equation}
+若 $D_\epsilon<\pi$，则存在至多用 $m$ 个简单向量的极小分解。其所有项由同一个正交复结构及相位校准。
+\end{prop}
+
+\subsection{共同校准}
+令 $u_i(x)=\cos x\,e_i+\sin x\, f_i$。先回顾所需的环面引理 \cite{Mo,N}。若实交错 $m$ 形式的每项都恰从每个二维平面 $\langle e_i,f_i\rangle$ 取一个余向量，则其余质量范数等于在 $\bigwedge_i u_i(x_i)$ 上取值的绝对值的最大值。对 $m$ 归纳。给测试平面取正交归一标架，使到第一个二维平面的投影除了前两个向量外均为零，且前两个投影互相垂直。若其长度为 $c_1,c_2$，则相应的正交补投影互相垂直，长度为 $s_i=\sqrt{1-c_i^2}$，且与其余标架向量正交。沿第一个二维平面展开，对用该平面单位向量收缩所得的形式作归纳，得到取值的绝对值至多为所述最大值乘以 $c_1s_2+c_2s_1\le1$。$m=1$ 显然。
+
+对单位纯虚四元数 $q_i$，将
+\[
+   \Phi\left(\bigwedge_i u_i(x_i)\right)
+      =\re\prod_{i=1}^m(\cos x_i+q_i\sin x_i)
+\]
+按所示次序作实多线性展开，在其他类型的坐标项上置零，即得 Nance 的形式。各因子模为一且 $\Phi(A_0)=1$，故由引理知其余质量范数为一。当 $x_i=\alpha_i$ 时，乘积所能达到的点正是单位三维球面上从 $1$ 出发按球面长度 $\alpha_i$ 逐步行走的所有终点。乘单位四元数为等距映射，下一因子的取值覆盖相应的整个等距球面。
+
+以下直接检验终点判据，容许任一终点符号。对目前已走的步，记 \eqref{p:D} 中偶数次、奇数次翻转的角和最小值分别为 $d_+,d_-$。可以达到的距 $1$ 的球面距离填满
+\[
+             [\,\max(0,\pi-d_-),\,\min(\pi,d_+)\,].
+\]
+只有一步时，区间只含其长度。从距离 $x$ 处走长度 $c$ 的一步，在大二球面上改变方向，得到 $[|x-c|,\pi-|\pi-x-c|]$ 中所有距离。当 $x$ 取遍区间 $[l,u]$，由端点的连续性，所得并集连通，两端为 $\dist(c,[l,u])$ 和 $\pi-\dist(\pi-c,[l,u])$。代入即得所述公式，因为两个新最小值分别为
+\[
+     \min(d_++c,d_-+\pi-c),\qquad
+     \min(d_-+c,d_++\pi-c).
+\]
+于是 $D_\epsilon\ge\pi$ 时可使乘积等于 $\epsilon$。所构造的形式校准 $A_0,\epsilon B_0$，在这种情形下证明了 \eqref{p:massformula}。这就是经典角度判据的充分性方向。另一情形的质量也给出存在常系数共同校准的必要性。
+
+\subsection{阈值以下}
+设 $D=D_\epsilon<\pi$ 且 $a,b>0$。选取达到最小值的集合 $I$，对 $i\in I$ 将 $f_i,b_i$ 同时换成 $-f_i,-b_i$。新坐标中的角度 $\gamma_i$ 在 $I$ 上为 $\pi-\alpha_i$，其余为 $\alpha_i$。令 $P_j$ 为依下标递增将前 $j$ 个新 $b_i$ 与后面 $i>j$ 的 $e_i$ 作外乘所得向量。则 $P_0=A_0$，且 $h=aP_0-bP_m$。
+
+取新坐标中的复乘积体积形式 $\Omega'$。由对正交归一标架应用复行列式不等式，对任意 $P\in G$ 有 $|\Omega'(P)|\le1$。其在 $P_j$ 上的取值为 $e^{\ii s_j}$，其中 $s_j=\sum_{i\le j}\gamma_i$。记
+\[
+   a-b e^{\ii D}=R e^{-\ii p},\qquad 0<p<\pi-D,
+        \qquad c_j=\frac{a\sin p}{\sin(p+s_j)} .
+\]
+特别地 $c_0=a$ 且 $c_m=b$。我们断言逐项相消的恒等式
+\begin{equation}\label{p:tel}
+                       h=\sum_{j=1}^m(c_{j-1}P_{j-1}-c_jP_j)
+\end{equation}
+就是极小分解。每个括号中除了第 $j$ 因子外均相同，故差是简单向量。由该因子中的二维欧氏范数可知 $\Omega'$ 在差上的取值的模等于其长度。将取值乘以 $e^{\ii p}$ 后虚部为零，实部为
+\[
+                 a\sin p\,
+                 \frac{\sin\gamma_j}{\sin(p+s_{j-1})\sin(p+s_j)}>0.
+\]
+故长度之和为 $R$，它也是质量的下界。$ab=0$ 的情形显然，命题 \ref{p:mass} 得证。
+
+\subsection{公式的两个推论}
+第一，对\emph{原坐标}的 $\Omega$，若 $a,b>0$ 且 $D_\epsilon<\pi$，则
+\begin{equation}\label{p:sign}
+        |\Omega(h)|=\|h\|_{\M}
+          \quad\Longrightarrow\quad I=\varnothing
+                                \quad\text{或}\quad I=\{1,\ldots,m\}.
+\end{equation}
+事实上 $\Omega(P_m)=\exp(\ii\sum_i\pm\gamma_i)$，其中在 $I$ 上取负号。若两种符号都出现，则该带符号角和的绝对值严格小于 $D_\epsilon$，故 $a-b\Omega(P_m)$ 的模严格小于 $R$。当 $D_\epsilon=\pi$ 且 $|\Omega(h)|=a+b$ 时同一论证也适用。当 $D_\epsilon\ge\pi$ 时，周期模等于 $a+b$ 当且仅当 $\epsilon e^{\ii\Theta}=1$。
+
+第二，在平坦环面上，用与常系数形式的配对，将实同调等同于平移空间的外代数。特别地 $[A]=v_A A_0$，$[B]=v_B B_0$。由常系数形式的对偶范数知，给定类中每个流的质量至少为向量质量。以 Haar 概率测度对常多向量积分，在实系数正规流中就能取到此值。由导数积分为零，所得流闭且具有指定的类。等价地，每个闭测试形式都能先作平移平均而不改变其上同调类，也不增加余质量范数。弥散的极小流未必可求长（rectifiable）。\eqref{p:tel} 本身既不保证各项平面相对于环面格有理，也不保证在闭叶上具有整数权重。

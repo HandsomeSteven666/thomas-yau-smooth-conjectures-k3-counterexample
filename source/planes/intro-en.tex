@@ -1,0 +1,64 @@
+\noindent{\color{accent}\sffamily\small GEOMETRIC MEASURE THEORY\enspace / \enspace SYMPLECTIC GEOMETRY}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\LARGE Two-plane rigidity and forced\\[2pt] special Lagrangian classes}\par
+\titleline
+\noindent\textbf{Abstract.}
+We prove a quantitative rigidity estimate for decompositions of the sum of two transverse oriented planes satisfying the Lawlor--Nance criterion, including equality. The proof varies the ambient inner product in rank-two directions. For integral cycles on a flat torus, a slicing and finite covering argument gives approximation by entire affine tori with integer multiplicities. This classifies special Lagrangian integral cycles in a two-dimensional space of classes throughout a closed range of geometric angles. In the remaining range we show that Joyce's conjecture would force integral calibrated representatives in every positive integral combination of two suitably oriented classes, including nonprimitive combinations. We control subobjects in the entire proposed ambient heart without assuming that the two families generate. Real mass minimization is solved explicitly for both ranges. It leaves an integral existence problem.
+
+\section{Two planes and two questions}\label{p:intro}
+Write $G$ for the oriented Grassmannian of $m$-planes in a Euclidean space of dimension $2m$, realized by unit simple $m$-vectors. We use the Euclidean norm on exterior powers for distances, and write $\|\cdot\|_{\M}$ for the mass norm, whose unit ball is the convex hull of $G$. Fix two transverse members
+\begin{equation}\label{p:axes}
+ A_0=e_1\wedge\cdots\wedge e_m,\qquad
+ B_0=b_1\wedge\cdots\wedge b_m,\qquad
+ b_i=\cos\alpha_i\,e_i+\sin\alpha_i\,f_i,
+\end{equation}
+where $e_1,\ldots,e_m,f_1,\ldots,f_m$ are orthonormal and $0<\alpha_i<\pi$. This form follows from a singular value decomposition allowing signs on the diagonal. It is also the usual positive-angle presentation for two transverse Lagrangian planes, with $f_i=Je_i$ and the corresponding choice of orientation on $B_0$. In this presentation set
+\begin{equation}\label{p:D}
+ \Theta=\sum_i\alpha_i,\quad
+ D_\epsilon=\min_{I:\,(-1)^{|I|}=-\epsilon}
+ \left(\sum_{i\notin I}\alpha_i+\sum_{i\in I}(\pi-\alpha_i)\right),
+ \qquad \epsilon\in\{1,-1\}.
+\end{equation}
+The common calibration criterion for $A_0,\epsilon B_0$ is $D_\epsilon\ge\pi$. We give details, including the quaternion construction of Nance \cite{N} and the relation with the angle criterion \cite{La}.
+
+\begin{thm}[Rigidity at and above the angle threshold]\label{p:main}
+Let $m\ge3$ and $D_\epsilon\ge\pi$. Let $\mu$ be a finite positive measure on $G$ with
+\[
+             \int_G P\,\dd\mu(P)=a A_0+\epsilon b B_0,
+       \qquad a,b\ge0,\qquad M_0=a+b,\qquad E=\mu(G)-M_0 .
+\]
+Then $E\ge0$ and, with $C$ depending only on the two planes,
+\begin{equation}\label{p:rigidity}
+ \int_G\dist(P,\{A_0,\epsilon B_0\})^2\,\dd\mu(P)
+ \ \le\
+ \begin{cases}
+       C E & D_\epsilon>\pi,\\
+       C(E+\sqrt{M_0 E}) & D_\epsilon=\pi .
+ \end{cases}
+\end{equation}
+In particular the only measure with $E=0$ is $a\delta_{A_0}+b\delta_{\epsilon B_0}$.
+\end{thm}
+
+The statement concerns the \emph{mean vector} of a plane measure, rather than the set of planes calibrated by a single form. At equality in the angle criterion that latter set can be very large. The theorem is also distinct from classification with a two-plane tangent cone at infinity, as in \cite{LW}.
+
+Now let $X$ be a flat Calabi--Yau torus of complex dimension $m$, with parallel data $\omega,J,\Omega$ and the usual normalization of the holomorphic volume form. Suppose $A,B\subset X$ are connected transverse Lagrangian subtori through zero with the orientations above. Their positive volumes are $v_A,v_B$. Normalize so that $\Omega(A_0)=1$, $\Omega(B_0)=e^{\ii\Theta}$.
+
+\begin{thm}[Central range]\label{p:central}
+Suppose $m\ge3$ and
+\begin{equation}\label{p:middle}
+                         \pi\le\Theta\le(m-1)\pi .
+\end{equation}
+Every special Lagrangian integral cycle with class in $\R[A]+\R[B]$ is a finite sum of entire translates of $A$ and $B$ with integer multiplicities and the orientations dictated by its phase. If $\Theta/\pi$ is not an integer, at most one type occurs. This holds for singular cycles. All Lagrangian integral classes lie in the indicated plane if, in integral bases of the two subtori, the $m^2$ cross pairings of $\omega$ are linearly independent over $\Q$.
+\end{thm}
+
+We also give quantitative estimates on position, tangent planes and multiplicities, and a uniqueness consequence for approximating representatives. No stability condition is assumed for Theorems~\ref{p:main} or~\ref{p:central}.
+
+\begin{thm}[A necessary consequence of the general conjecture]\label{p:outer}
+Suppose the charge and special-phase requirements of Joyce \cite[Conjecture 3.2(a),(b)]{J} and the approximate requirement (c)$'$ hold on all flat Calabi--Yau tori of a fixed dimension $m\ge3$. Here it suffices to require (b) on affine branes, with their ordinary Floer morphisms, and to require that approximate representatives carry their integral class by closed Lagrangian currents with multiplicities, as specified in Section~\ref{p:stability}. Then for \emph{every} such pair on a flat torus with $0<\Theta<\pi$ and for all integers $r,t>0$, there exists a special Lagrangian integral cycle in
+\[
+                             r[A]-t[B].
+\]
+For $(m-1)\pi<\Theta<m\pi$ use the reversed order of the planes with the corresponding orientations.
+\end{thm}
+
+In fact the categorical argument works on a single torus under the independence condition. It forces explicit extensions to be stable even in the enlarged category, by excluding a whole interval of semistable phases. The general implication then follows by deformation and compactness. The theorem is conditional. It does not assert that the required integral cycles exist for arbitrary pairs. The mass formula below explains a limitation of attempts to rule them out by real calibrations.

@@ -10,6 +10,10 @@ The manuscript addresses Thomas’s [Conjecture 5.2](https://arxiv.org/pdf/math/
 
 ## 允许奇异代表的后续研究
 
+**双平面刚性与特殊拉格朗日代表的必要条件**　[中文稿](two-plane-rigidity-zh.pdf) · [English manuscript](two-plane-rigidity-en.pdf) · [逐步复核及文献](planes-review-zh.md) · [分节源码](source/planes/)
+
+定理 1 在 Lawlor–Nance 角度判据的整个范围内给出定量刚性。定理 2 分类对应平坦环面上的特殊拉格朗日整数闭流，包括临界角和奇异闭流。定理 3 对一般 Joyce 猜想导出外侧角度范围内任意正重数的必要存在条件。无需假定两族仿射膜生成整个扩充范畴。实系数下界可以精确达到，任意格的整数代表问题仍待解决。
+
 **平坦环面上的稳定性与特殊代表**　[中文稿](torus-stability-zh.pdf) · [English manuscript](torus-stability-en.pdf) · [逐步核查及文献](slicing-review-zh.md) · [分节源码](source/slicing/)
 
 定理 3 给出一般三角范畴的两因子判据。定理 1 处理两组横截平移和有理线性无关配对的平坦环面，在由满足无圆盘条件的嵌入膜生成的范畴证明生成性及确定稳定性。在指定角度范围，半稳定性等价于存在特殊拉格朗日三角表示，诱导的积分流唯一。定理 2 给出正交情形的最小体积公式和长时流推论。未覆盖任意浸入边界上链。

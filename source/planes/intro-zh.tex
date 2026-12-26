@@ -1,0 +1,64 @@
+\noindent{\color{accent}\sffamily\small 几何测度论\enspace / \enspace 辛几何}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\LARGE 双平面刚性与特殊拉格朗日代表的必要条件}\par
+\titleline
+\noindent\textbf{摘要}\quad
+对满足 Lawlor--Nance 角度判据的两个横截定向平面之和，我们用环境内积的秩二变分证明关于其分解的定量刚性估计，含判据取等的情形。在平坦环面上，切片和有限覆盖论证进一步给出用整重数的完整仿射环面逼近整数闭流的估计。这使我们能在一个闭的角度范围内分类同调类属于给定二维空间的所有特殊拉格朗日整数闭流。在其余角度范围，我们证明 Joyce 猜想会迫使两个取向适当的类的每个正整数组合都存在整数校准代表，包括非本原的组合。我们直接控制所设环境心中的全部子对象，无需假设两族对象生成。两个范围内的实系数质量极小问题均可显式求解，整数代表的存在性仍需另证。
+
+\section{两个平面和两个问题}\label{p:intro}
+记 $G$ 为 $2m$ 维欧氏空间中由单位简单 $m$ 向量实现的定向 $m$ 平面 Grassmann 流形。距离使用外幂上的欧氏范数，另记 $\|\cdot\|_{\M}$ 为质量范数，其单位球是 $G$ 的凸包。固定其中两个横截元素
+\begin{equation}\label{p:axes}
+ A_0=e_1\wedge\cdots\wedge e_m,\qquad
+ B_0=b_1\wedge\cdots\wedge b_m,\qquad
+ b_i=\cos\alpha_i\,e_i+\sin\alpha_i\,f_i,
+\end{equation}
+其中 $e_1,\ldots,e_m,f_1,\ldots,f_m$ 正交归一，$0<\alpha_i<\pi$。这一表示来自容许对角项带符号的奇异值分解。对两个横截拉格朗日平面，取 $f_i=Je_i$ 和 $B_0$ 上相应的定向，这也是通常的正角表示。置
+\begin{equation}\label{p:D}
+ \Theta=\sum_i\alpha_i,\quad
+ D_\epsilon=\min_{I:\,(-1)^{|I|}=-\epsilon}
+ \left(\sum_{i\notin I}\alpha_i+\sum_{i\in I}(\pi-\alpha_i)\right),
+ \qquad \epsilon\in\{1,-1\}.
+\end{equation}
+$A_0,\epsilon B_0$ 有共同校准的判据为 $D_\epsilon\ge\pi$。下文给出细节，包括 Nance 的四元数构造 \cite{N} 及其与角度判据 \cite{La} 的关系。
+
+\begin{thm}[角度阈值及其上方的刚性]\label{p:main}
+设 $m\ge3$ 且 $D_\epsilon\ge\pi$。设 $\mu$ 为 $G$ 上有限正测度，满足
+\[
+             \int_G P\,\dd\mu(P)=a A_0+\epsilon b B_0,
+       \qquad a,b\ge0,\qquad M_0=a+b,\qquad E=\mu(G)-M_0 .
+\]
+则 $E\ge0$，且存在仅依赖两个平面的 $C$，使
+\begin{equation}\label{p:rigidity}
+ \int_G\dist(P,\{A_0,\epsilon B_0\})^2\,\dd\mu(P)
+ \ \le\
+ \begin{cases}
+       C E & D_\epsilon>\pi,\\
+       C(E+\sqrt{M_0 E}) & D_\epsilon=\pi .
+ \end{cases}
+\end{equation}
+特别地，满足 $E=0$ 的测度只有 $a\delta_{A_0}+b\delta_{\epsilon B_0}$。
+\end{thm}
+
+这里对平面测度的\emph{向量积分}作了要求。只看单个形式所校准的所有平面时，在角度判据取等处这个集合可能很大。本结论与 \cite{LW} 中指定无穷远双平面切锥的分类也有不同。
+
+现设 $X$ 为复维 $m$ 的平坦 Calabi--Yau 环面，$\omega,J,\Omega$ 平行，全纯体积形式按通常方式归一化。设 $A,B\subset X$ 为过原点、连通且横截的拉格朗日子环面，定向取如上。其正体积为 $v_A,v_B$。归一化使 $\Omega(A_0)=1$，$\Omega(B_0)=e^{\ii\Theta}$。
+
+\begin{thm}[中央范围]\label{p:central}
+设 $m\ge3$ 且
+\begin{equation}\label{p:middle}
+                         \pi\le\Theta\le(m-1)\pi .
+\end{equation}
+每个同调类属于 $\R[A]+\R[B]$ 的特殊拉格朗日整数闭流均为有限个 $A,B$ 的完整平移按整数重数之和，定向由其相位指定。若 $\Theta/\pi$ 不是整数，则至多出现一种类型。结论容许奇异闭流。若在两个子环面的整基中，$\omega$ 的 $m^2$ 个交叉配对数在 $\Q$ 上线性无关，则所有拉格朗日整数同调类都落在所述平面内。
+\end{thm}
+
+我们还给出关于位置、切平面和重数的定量估计，以及逼近代表的一个唯一性推论。定理 \ref{p:main} 与 \ref{p:central} 均未假设稳定性条件。
+
+\begin{thm}[一般猜想的必要推论]\label{p:outer}
+设 Joyce \cite[猜想 3.2(a)、(b)]{J} 的中心荷、特殊相位要求以及 (c)$'$ 的近似要求对固定复维 $m\ge3$ 的所有平坦 Calabi--Yau 环面成立。这里只需 (b) 对仿射膜成立并保有其通常的 Floer 态射，且近似代表以带重数的拉格朗日整数闭流承载其整类，确切要求见第 \ref{p:stability} 节。则对平坦环面上满足 $0<\Theta<\pi$ 的\emph{每一对}这样的子环面，以及所有正整数 $r,t$，存在同调类为
+\[
+                             r[A]-t[B]
+\]
+的特殊拉格朗日整数闭流。对 $(m-1)\pi<\Theta<m\pi$ 则取相反次序及相应定向。
+\end{thm}
+
+实际上在有理独立条件下，范畴论证只用单个环面。通过排除一整段半稳定相位，它迫使显式构造的扩张在扩充后的范畴中仍稳定。再用形变和紧性即得一般推论。这是条件性定理，尚未对任意一对环面证明所需的整数闭流存在。下文的质量公式说明了用实系数校准排除它们的局限。
